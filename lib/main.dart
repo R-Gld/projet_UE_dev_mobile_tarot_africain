@@ -1,4 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Card;
+import 'package:projet_dev_mobile/cards/card.dart';
+import 'package:projet_dev_mobile/cards/card_widget.dart';
+
+import 'cards/ordinary_card.dart';
 
 void main() {
   runApp(const MyApp());
@@ -30,6 +34,7 @@ class MyHomePage extends StatefulWidget {
 
 class _MyHomePageState extends State<MyHomePage> {
   int _counter = 0;
+  Card card = OrdinaryCard(color: CardColor.hearts, value: CardValue.queen);
 
   void _incrementCounter() {
     setState(() {
@@ -53,6 +58,10 @@ class _MyHomePageState extends State<MyHomePage> {
               '$_counter',
               style: Theme.of(context).textTheme.headlineMedium,
             ),
+            PlayingCardView(
+                front: card.frontImageAsset,
+                back: card.backImageAsset,
+            )
           ],
         ),
       ),
