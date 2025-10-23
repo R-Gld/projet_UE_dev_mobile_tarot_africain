@@ -1,6 +1,5 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart' hide Card;
-import 'card.dart';
 
 class CardFlipController extends ChangeNotifier {
   bool _isFront = true;
