@@ -1,6 +1,6 @@
 import 'card.dart';
 
-// Représente un joueur (humain ou robot)
+/// Représente un joueur (humain ou robot)
 class Player {
   final String name;
   final bool isHuman;
@@ -9,13 +9,14 @@ class Player {
   int? currentBid; // Annonce pour le tour actuel
   int tricksWon = 0; // Plis gagnés dans le tour actuel
 
+  /// Constructeur
   Player({
     required this.name,
     required this.isHuman,
     this.score = 13, // Score initial (Roi)
   });
 
-  // Trie la main du joueur
+  /// Trie la main du joueur
   void sortHand() {
     hand.sort((a, b) {
       // Atouts à la fin
@@ -42,7 +43,7 @@ class Player {
     });
   }
 
-  // Réinitialise pour un nouveau tour
+  /// Réinitialise pour un nouveau tour
   void resetForRound() {
     hand.clear();
     currentBid = null;

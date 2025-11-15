@@ -1,4 +1,9 @@
-enum CardSuit { hearts, diamonds, clubs, spades }
+enum CardSuit {
+  hearts,    // Coeurs ♥
+  diamonds,  // Carreaux ♦
+  clubs,     // Trèfles ♣
+  spades     // Piques ♠
+}
 
 // Classe abstraite de base pour toutes les cartes
 abstract class Card {
@@ -8,18 +13,23 @@ abstract class Card {
   // Indique si c'est l'Excuse (joker spécial)
   bool get isFool;
 
-  // Chemin vers l'image de la carte
+  // Chemin vers l'image de la carte (inspiré de lib/cards/card.dart)
   String get imagePath;
 
+  // Chemin vers l'image du dos de carte (commun à toutes les cartes)
+  String get backImagePath => 'assets/images/cards/CaJ-TaroTv1-Dos.png';
+
   // Compare deux cartes pour déterminer laquelle gagne
-  // Retourne un nombre positif si cette carte gagne, négatif sinon
   int compareTo(Card other, {CardSuit? leadSuit});
+
+  // Nom d'affichage de la carte
+  String get displayName;
 }
 
 // Carte ordinaire (2 à As dans les 4 couleurs)
 class OrdinaryCard extends Card {
   final CardSuit suit;
-  final int rank; // 2 à 14 (As = 14, mais affiché comme 1)
+  final int rank; // 2 à 14 (As = 14)
 
   OrdinaryCard(this.suit, this.rank);
 
@@ -31,67 +41,59 @@ class OrdinaryCard extends Card {
 
   @override
   String get imagePath {
-    String suitCode = _getSuitCode();
-    String rankCode = _getRankCode();
-    return 'assets/images/cards/CaJ-TaroTv1-$suitCode$rankCode.png';
-  }
+    // Format inspiré de lib/cards/ordinary_card.dart
+    String colorLetter = switch(suit) {
+      CardSuit.hearts => 'C',    // Coeur
+      CardSuit.diamonds => 'K',  // Carreau
+      CardSuit.clubs => 'T',     // Trèfle
+      CardSuit.spades => 'P',    // Pique
+    };
 
-  String _getSuitCode() {
-    switch (suit) {
-      case CardSuit.hearts: return 'Co';
-      case CardSuit.diamonds: return 'Ca';
-      case CardSuit.clubs: return 'Tr';
-      case CardSuit.spades: return 'Pi';
-    }
-  }
+    String valueLetter = switch(rank) {
+      14 => 'A',  // As
+      11 => 'V',  // Valet
+      12 => 'C',  // Cavalier (correspond à Dame dans le tarot)
+      13 => 'R',  // Roi
+      _ => rank.toString(),
+    };
 
-  String _getRankCode() {
-    if (rank == 14) return '01'; // As
-    if (rank == 11) return 'Va';
-    if (rank == 12) return 'Da';
-    if (rank == 13) return 'Ro';
-    return rank.toString().padLeft(2, '0');
+    return 'assets/images/cards/CaJ-TaroTv1-$valueLetter$colorLetter.png';
   }
 
   @override
   int compareTo(Card other, {CardSuit? leadSuit}) {
-    // L'Excuse ne gagne jamais
     if (other.isFool) return 1;
-
-    // Un atout bat toujours une carte ordinaire
     if (other.isTrump) return -1;
 
     if (other is OrdinaryCard) {
-      // Seules les cartes de la couleur demandée peuvent gagner
       if (leadSuit != null && suit != leadSuit) return -1;
       if (leadSuit != null && other.suit != leadSuit) return 1;
 
-      // Si même couleur, comparer les rangs
       if (suit == other.suit) {
         return rank.compareTo(other.rank);
       }
 
-      // Cartes de couleurs différentes : celle de la couleur demandée gagne
       return suit == leadSuit ? 1 : -1;
     }
 
     return -1;
   }
 
+  @override
   String get displayName {
     String rankName = rank == 14 ? 'As' :
     rank == 11 ? 'Valet' :
-    rank == 12 ? 'Dame' :
+    rank == 12 ? 'Cavalier' :
     rank == 13 ? 'Roi' :
     rank.toString();
-    String suitName = suit == CardSuit.hearts ? '♥' :
+    String suitSymbol = suit == CardSuit.hearts ? '♥' :
     suit == CardSuit.diamonds ? '♦' :
     suit == CardSuit.clubs ? '♣' : '♠';
-    return '$rankName$suitName';
+    return '$rankName$suitSymbol';
   }
 }
 
-// Carte atout (1 à 21)
+
 class TrumpCard extends Card {
   final int value; // 1 à 21
 
@@ -105,18 +107,15 @@ class TrumpCard extends Card {
 
   @override
   String get imagePath {
-    return 'assets/images/cards/CaJ-TaroTv1-At${value.toString().padLeft(2, '0')}.png';
+    // Format inspiré de lib/cards/trump_card.dart
+    return 'assets/images/cards/CaJ-TaroTv1-${value}AT.png';
   }
 
   @override
   int compareTo(Card other, {CardSuit? leadSuit}) {
-    // L'Excuse ne gagne jamais
     if (other.isFool) return 1;
-
-    // Atout vs carte ordinaire : atout gagne toujours
     if (!other.isTrump) return 1;
 
-    // Atout vs atout : comparer les valeurs
     if (other is TrumpCard) {
       return value.compareTo(other.value);
     }
@@ -124,6 +123,7 @@ class TrumpCard extends Card {
     return 1;
   }
 
+  @override
   String get displayName => 'Atout $value';
 }
 
@@ -137,14 +137,15 @@ class FoolCard extends Card {
 
   @override
   String get imagePath {
-    return 'assets/images/cards/CaJ-TaroTv1-Excuse.png';
+    // Format inspiré de lib/cards/fool_card.dart
+    return 'assets/images/cards/CaJ-TaroTv1-Exc.png';
   }
 
   @override
   int compareTo(Card other, {CardSuit? leadSuit}) {
-    // L'Excuse ne gagne jamais
-    return -1;
+    return -1; // L'Excuse ne gagne jamais
   }
 
+  @override
   String get displayName => 'Excuse';
 }

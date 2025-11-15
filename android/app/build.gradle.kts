@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "fr.Rgld_.projet_dev_mobile"
+    namespace = "fr.rgld.projet_dev_mobile"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 

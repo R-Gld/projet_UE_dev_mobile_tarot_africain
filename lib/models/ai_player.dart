@@ -39,9 +39,7 @@ class AIPlayer {
 
   // Choisit une carte à jouer
   Card chooseCard(Player player, GameState gameState) {
-    List<Card> playableCards = player.hand.where((card) {
-      return gameState.canPlayCard(player, card);
-    }).toList();
+    List<Card> playableCards = player.hand;
 
     if (playableCards.isEmpty) {
       return player.hand[0]; // Ne devrait pas arriver

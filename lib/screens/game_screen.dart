@@ -7,7 +7,6 @@ import '../widgets/playing_card_view.dart';
 import '../widgets/bid_dialog.dart';
 import '../widgets/score_board.dart';
 
-// Écran principal du jeu
 class GameScreen extends StatefulWidget {
   final int numberOfPlayers;
 
@@ -44,7 +43,6 @@ class _GameScreenState extends State<GameScreen> {
       selectedCard = null;
     });
 
-    // Si dernier tour, montrer les cartes
     if (gameState.isLastRound) {
       gameState.showingCardsBeforeBid = true;
       Future.delayed(const Duration(seconds: 3), () {
@@ -60,7 +58,6 @@ class _GameScreenState extends State<GameScreen> {
 
   void _processBidding() {
     if (bids.length == gameState.numberOfPlayers) {
-      // Annonces terminées
       setState(() {
         biddingPhase = false;
         gameState.currentPlayerIndex = (gameState.dealerIndex + 1) % gameState.numberOfPlayers;
@@ -74,7 +71,6 @@ class _GameScreenState extends State<GameScreen> {
     if (currentPlayer.isHuman) {
       _showBidDialog();
     } else {
-      // IA fait son annonce
       Future.delayed(const Duration(milliseconds: 500), () {
         int bid = aiPlayer.makeBid(
           currentPlayer,
@@ -116,7 +112,6 @@ class _GameScreenState extends State<GameScreen> {
 
   void _processNextPlay() {
     if (gameState.currentTrick >= gameState.getCardsPerRound()) {
-      // Tour terminé
       gameState.updateScores();
 
       if (gameState.currentRound >= 5) {
@@ -134,7 +129,6 @@ class _GameScreenState extends State<GameScreen> {
     }
 
     if (gameState.currentTrickCards.length == gameState.numberOfPlayers) {
-      // Pli terminé
       Future.delayed(const Duration(seconds: 2), () {
         setState(() {
           gameState.completeTrick();
@@ -152,7 +146,6 @@ class _GameScreenState extends State<GameScreen> {
         selectedCard = null;
       });
     } else {
-      // IA joue
       Future.delayed(const Duration(milliseconds: 800), () {
         Card card = aiPlayer.chooseCard(currentPlayer, gameState);
         setState(() {
@@ -166,18 +159,6 @@ class _GameScreenState extends State<GameScreen> {
 
   void _onCardTapped(Card card) {
     if (!waitingForHumanPlay) return;
-
-    Player human = gameState.players.firstWhere((p) => p.isHuman);
-
-    if (!gameState.canPlayCard(human, card)) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Vous ne pouvez pas jouer cette carte !'),
-          duration: Duration(seconds: 1),
-        ),
-      );
-      return;
-    }
 
     setState(() {
       selectedCard = card;
@@ -240,21 +221,18 @@ class _GameScreenState extends State<GameScreen> {
         backgroundColor: Colors.green.shade700,
         foregroundColor: Colors.white,
       ),
-      body: Column(
-        children: [
-          // Tableau des scores
-          ScoreBoard(players: gameState.players),
-
-          const SizedBox(height: 10),
-
-          // Zone de jeu centrale
-          Expanded(
-            child: _buildGameArea(),
-          ),
-
-          // Main du joueur humain
-          _buildHumanHand(),
-        ],
+      body: SafeArea(
+        bottom: true,
+        child: Column(
+          children: [
+            ScoreBoard(players: gameState.players),
+            const SizedBox(height: 10),
+            Expanded(
+              child: _buildGameArea(),
+            ),
+            _buildHumanHand(),
+          ],
+        ),
       ),
     );
   }
@@ -290,7 +268,6 @@ class _GameScreenState extends State<GameScreen> {
       );
     }
 
-    // Affichage des cartes jouées
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -302,6 +279,7 @@ class _GameScreenState extends State<GameScreen> {
           const SizedBox(height: 20),
           Wrap(
             spacing: 10,
+            runSpacing: 10,
             children: gameState.currentTrickCards.asMap().entries.map((entry) {
               int idx = entry.key;
               Card card = entry.value;
@@ -311,12 +289,13 @@ class _GameScreenState extends State<GameScreen> {
                 children: [
                   Text(
                     gameState.players[playerIdx].name,
-                    style: const TextStyle(fontSize: 12),
+                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
                   ),
+                  const SizedBox(height: 4),
                   PlayingCardView(
                     card: card,
                     showFront: true,
-                    width: 60,
+                    width: 70,
                   ),
                 ],
               );
@@ -335,7 +314,16 @@ class _GameScreenState extends State<GameScreen> {
     }
 
     return Container(
-      color: Colors.green.shade100,
+      decoration: BoxDecoration(
+        color: Colors.green.shade100,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withAlpha(25), // 10% opacity
+            blurRadius: 8,
+            offset: const Offset(0, -2),
+          ),
+        ],
+      ),
       padding: const EdgeInsets.all(10),
       child: Column(
         children: [
@@ -349,12 +337,16 @@ class _GameScreenState extends State<GameScreen> {
             child: Row(
               children: human.hand.map((card) {
                 bool isSelected = card == selectedCard;
-                bool canPlay = waitingForHumanPlay && gameState.canPlayCard(human, card);
+                bool canPlay = waitingForHumanPlay;
 
                 return GestureDetector(
                   onTap: () => _onCardTapped(card),
-                  child: Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 2),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    margin: EdgeInsets.symmetric(
+                      horizontal: 2,
+                      vertical: isSelected ? 0 : 10,
+                    ),
                     decoration: BoxDecoration(
                       border: isSelected
                           ? Border.all(color: Colors.blue, width: 3)
@@ -376,13 +368,15 @@ class _GameScreenState extends State<GameScreen> {
           ),
           if (waitingForHumanPlay && selectedCard != null) ...[
             const SizedBox(height: 10),
-            ElevatedButton(
+            ElevatedButton.icon(
               onPressed: _onPlaySelectedCard,
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.blue,
                 foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
               ),
-              child: const Text('Jouer la carte'),
+              icon: const Icon(Icons.play_arrow),
+              label: const Text('Jouer la carte', style: TextStyle(fontSize: 16)),
             ),
           ],
         ],

@@ -26,17 +26,20 @@ class GameState {
     shuffleDeck();
   }
 
+  /// Initialise les joueurs (1 humain + x robots où x = numberOfPlayers - 1)
   void _initializePlayers() {
     players = [
       Player(name: 'Vous', isHuman: true),
     ];
-
-    List<String> botNames = ['Bot Alice', 'Bot Bob', 'Bot Charlie'];
+    Random rdm = Random();
+    List<String> names = ['Alice', 'Bob', 'Charlie', 'Alex', 'Charlie', 'Camille', 'Robin', 'Maxime', 'Sasha', 'Jade', 'Léo', 'Noa', 'Émilie', 'Théo', 'Manon', 'Lucas', 'Zoé', 'Eliott', 'Anaïs', 'Maël', 'Chloé', 'Enzo', 'Lyana', 'Timéo', 'Aaron', 'Léna', 'Mila', 'Nolan', 'Sarah', 'Hugo', 'Inès', 'Lou', 'Adrian'];
     for (int i = 1; i < numberOfPlayers; i++) {
-      players.add(Player(name: botNames[i - 1], isHuman: false));
+      String name = names.removeAt(rdm.nextInt(names.length));
+      players.add(Player(name: "Bot $name", isHuman: false));
     }
   }
 
+  /// Initialise le paquet de cartes
   void _initializeDeck() {
     deck.clear();
 
@@ -56,14 +59,18 @@ class GameState {
     deck.add(FoolCard());
   }
 
+  /// Mélange le paquet de cartes
   void shuffleDeck() {
     deck.shuffle(Random());
   }
 
+  /// Retourne le nombre de cartes à distribuer par joueur selon le tour actuel
   int getCardsPerRound() {
     return 6 - currentRound; // 5, 4, 3, 2, 1
   }
 
+  /// Distribue les cartes aux joueurs
+  /// Chaque joueur reçoit un nombre de cartes selon le tour actuel
   void dealCards() {
     int cardsPerPlayer = getCardsPerRound();
     int cardIndex = 0;
@@ -77,6 +84,7 @@ class GameState {
     }
   }
 
+  /// Passe au tour suivant
   void nextRound() {
     currentRound++;
     currentTrick = 0;
@@ -93,6 +101,7 @@ class GameState {
     }
   }
 
+  /// Vérifie si le jeu est terminé
   void checkGameOver() {
     // Vérifier si quelqu'un a atteint 0 ou moins
     Player? loser;
@@ -110,6 +119,7 @@ class GameState {
     }
   }
 
+  /// Met à jour les scores des joueurs à la fin du tour
   void updateScores() {
     for (var player in players) {
       if (player.currentBid != null) {
@@ -119,51 +129,6 @@ class GameState {
         }
       }
     }
-  }
-
-  bool canPlayCard(Player player, Card card) {
-    if (currentTrickCards.isEmpty) {
-      return true; // Premier à jouer, peut jouer n'importe quoi
-    }
-
-    Card leadCard = currentTrickCards[0];
-
-    // L'Excuse peut toujours être jouée
-    if (card.isFool) return true;
-
-    // Si atout demandé
-    if (leadCard.isTrump && !leadCard.isFool) {
-      // Doit jouer un atout si possible
-      bool hasTrump = player.hand.any((c) => c.isTrump);
-      if (hasTrump) {
-        return card.isTrump;
-      }
-      return true; // Pas d'atout, peut jouer ce qu'on veut
-    }
-
-    // Si carte ordinaire demandée
-    if (leadCard is OrdinaryCard) {
-      CardSuit leadSuit = leadCard.suit;
-      bool hasSuit = player.hand.any((c) => c is OrdinaryCard && c.suit == leadSuit);
-
-      if (hasSuit) {
-        // Doit suivre la couleur
-        if (card is OrdinaryCard) {
-          return card.suit == leadSuit;
-        }
-        return false; // Ne peut pas jouer un atout si on a la couleur
-      }
-
-      // Pas la couleur : doit jouer un atout si possible
-      bool hasTrump = player.hand.any((c) => c.isTrump);
-      if (hasTrump) {
-        return card.isTrump;
-      }
-
-      return true; // Ni couleur ni atout, peut jouer ce qu'on veut
-    }
-
-    return true;
   }
 
   void playCard(Player player, Card card) {
