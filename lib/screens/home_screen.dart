@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'game_screen.dart';
 import '../models/strategy/ai_strategy.dart';
 import '../widgets/difficulty_selector.dart';
+import '../widgets/theme_selector.dart';
+import '../services/theme_service.dart';
+import '../themes/app_themes.dart';
 
 /// Écran d'accueil pour choisir le nombre de joueurs et la difficulté
 class HomeScreen extends StatefulWidget {
@@ -17,14 +21,13 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final themeService = Provider.of<ThemeService>(context);
+    final isDark = themeService.isDarkMode(context);
+
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Colors.green.shade700, Colors.green.shade300],
-          ),
+          gradient: AppThemes.getHomeGradient(context, isDark),
         ),
         child: SafeArea(
           child: Center(
@@ -33,6 +36,25 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
+                  // Bouton de thème en haut à droite
+                  Align(
+                    alignment: Alignment.topRight,
+                    child: IconButton(
+                      onPressed: () {
+                        showDialog(
+                          context: context,
+                          builder: (context) => const ThemeSelector(),
+                        );
+                      },
+                      icon: Icon(
+                        isDark ? Icons.dark_mode : Icons.light_mode,
+                        color: Colors.white,
+                        size: 28,
+                      ),
+                      tooltip: 'Changer le thème',
+                    ),
+                  ),
+
                   const Text(
                     'Tarot Africain',
                     style: TextStyle(
@@ -74,9 +96,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      _buildPlayerButton(3),
+                      _buildPlayerButton(3, isDark),
                       const SizedBox(width: 20),
-                      _buildPlayerButton(4),
+                      _buildPlayerButton(4, isDark),
                     ],
                   ),
 
@@ -140,7 +162,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildPlayerButton(int players) {
+  Widget _buildPlayerButton(int players, bool isDark) {
     bool isSelected = selectedPlayers == players;
 
     return InkWell(
@@ -154,7 +176,9 @@ class _HomeScreenState extends State<HomeScreen> {
         width: 120,
         height: 120,
         decoration: BoxDecoration(
-          color: isSelected ? Colors.white : Colors.white.withAlpha(230),
+          color: isSelected
+              ? Colors.white
+              : (isDark ? Colors.white.withAlpha(204) : Colors.white.withAlpha(230)),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: isSelected ? Colors.amber : Colors.transparent,

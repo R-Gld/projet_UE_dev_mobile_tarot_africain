@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart' hide Card;
+import 'package:provider/provider.dart';
 import '../models/player.dart';
+import '../services/theme_service.dart';
 
 class ScoreBoard extends StatelessWidget {
   final List<Player> players;
@@ -17,8 +19,9 @@ class ScoreBoard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Provider.of<ThemeService>(context).isDarkMode(context);
     return Container(
-      color: Colors.grey.shade200,
+      color: isDark ? Colors.grey.shade800 : Colors.grey.shade200,
       padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 5),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,

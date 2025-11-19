@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart' hide Card;
+import 'package:provider/provider.dart';
 import 'package:projet_dev_mobile/services/sound_service.dart';
 import '../models/game_state.dart';
 import '../models/ai_player.dart';
@@ -9,6 +10,7 @@ import '../widgets/playing_card_view.dart';
 import '../widgets/bid_dialog.dart';
 import '../widgets/excuse_value_dialog.dart';
 import '../widgets/score_board.dart';
+import '../services/theme_service.dart';
 
 class GameScreen extends StatefulWidget {
   final int numberOfPlayers;
@@ -103,35 +105,32 @@ class _GameScreenState extends State<GameScreen> {
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (context) => PopScope(
-        canPop: false,  // ici on empêche de fermer le dialogue sans choisir
-        child: BidDialog(
-          maxBid: gameState.getCardsPerRound(),
-          existingBids: bids,
-          totalCards: gameState.getCardsPerRound(),
-          onBidSelected: (bid) {
-            setState(() {
-              gameState.players[biddingPlayerIndex].currentBid = bid;
-              bids.add(bid);
-              biddingPlayerIndex = (biddingPlayerIndex + 1) % gameState.numberOfPlayers;
-              SoundService.playBid();
-            });
-            _processBidding();
-          },
-        ),
-      ),
+      builder: (context) =>
+          PopScope(
+            canPop: false,
+            child: BidDialog(
+              maxBid: gameState.getCardsPerRound(),
+              existingBids: bids,
+              totalCards: gameState.getCardsPerRound(),
+              onBidSelected: (bid) {
+                setState(() {
+                  gameState.players[biddingPlayerIndex].currentBid = bid;
+                  bids.add(bid);
+                  biddingPlayerIndex = (biddingPlayerIndex + 1) % gameState.numberOfPlayers;
+                  SoundService.playBid();
+                });
+                _processBidding();
+              },
+            ),
+          ),
     );
   }
 
-
   void _processNextPlay() {
-    // Vérifier si tous les plis du tour sont terminés
     if (gameState.currentTrick >= gameState.getCardsPerRound()) {
-      // Mettre à jour les scores
       gameState.updateScores();
       gameState.checkGameOver();
 
-      // Vérifier si quelqu'un est éliminé
       if (gameState.gameOver) {
         Future.delayed(const Duration(milliseconds: 500), () {
           _showGameOverDialog();
@@ -139,14 +138,12 @@ class _GameScreenState extends State<GameScreen> {
         return;
       }
 
-      // Passer au tour suivant
       gameState.dealerIndex = (gameState.dealerIndex + 1) % gameState.numberOfPlayers;
       gameState.nextRound();
       _startNewRound();
       return;
     }
 
-    // Si le pli actuel est complet
     if (gameState.currentTrickCards.length == gameState.numberOfPlayers) {
       Future.delayed(const Duration(seconds: 2), () {
         setState(() {
@@ -168,7 +165,6 @@ class _GameScreenState extends State<GameScreen> {
       Future.delayed(const Duration(milliseconds: 800), () {
         Card card = aiPlayer.chooseCard(currentPlayer, gameState);
 
-        // Si l'IA joue l'Excuse, choisir sa valeur
         if (card.isFool && card is FoolCard) {
           int excuseValue = aiPlayer.chooseExcuseValue(currentPlayer, gameState);
           card.setValue(excuseValue);
@@ -196,7 +192,6 @@ class _GameScreenState extends State<GameScreen> {
 
     Player human = gameState.players.firstWhere((p) => p.isHuman);
 
-    // Si c'est l'Excuse, demander la valeur
     if (selectedCard!.isFool) {
       _showExcuseValueDialog(human, selectedCard as FoolCard);
     } else {
@@ -214,28 +209,27 @@ class _GameScreenState extends State<GameScreen> {
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (context) => PopScope(
-        canPop: false, // ici on empêche de fermer le dialogue sans choisir
-        child: ExcuseValueDialog(
-          onValueSelected: (value) {
-            foolCard.setValue(value);
-            setState(() {
-              gameState.playCard(human, foolCard);
-              gameState.currentPlayerIndex =
-                  (gameState.currentPlayerIndex + 1) % gameState.numberOfPlayers;
-              waitingForHumanPlay = false;
-              selectedCard = null;
-            });
-            _processNextPlay();
-          },
-        ),
-      ),
+      builder: (context) =>
+          PopScope(
+            canPop: false,
+            child: ExcuseValueDialog(
+              onValueSelected: (value) {
+                foolCard.setValue(value);
+                setState(() {
+                  gameState.playCard(human, foolCard);
+                  gameState.currentPlayerIndex = (gameState.currentPlayerIndex + 1) % gameState.numberOfPlayers;
+                  waitingForHumanPlay = false;
+                  selectedCard = null;
+                });
+                _processNextPlay();
+              },
+            ),
+          ),
     );
   }
 
-
   void _showGameOverDialog() {
-    if(gameState.winner!.isHuman) {
+    if (gameState.winner!.isHuman) {
       SoundService.playWin();
     } else {
       SoundService.playGameOver();
@@ -243,33 +237,34 @@ class _GameScreenState extends State<GameScreen> {
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (context) => AlertDialog(
-        title: const Text('Partie terminée !'),
-        content: Text(
-          '${gameState.winner!.name} gagne avec ${gameState.winner!.score} points !',
-          style: const TextStyle(fontSize: 18),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-              Navigator.pop(context);
-            },
-            child: const Text('Retour au menu'),
+      builder: (context) =>
+          AlertDialog(
+            title: const Text('Partie terminée !'),
+            content: Text(
+              '${gameState.winner!.name} gagne avec ${gameState.winner!.score} points !',
+              style: const TextStyle(fontSize: 18),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                  Navigator.pop(context);
+                },
+                child: const Text('Retour au menu'),
+              ),
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                  setState(() {
+                    gameState = GameState(numberOfPlayers: widget.numberOfPlayers);
+                    aiPlayer = AIPlayer(difficulty: widget.difficulty);
+                    _startNewRound();
+                  });
+                },
+                child: const Text('Nouvelle partie'),
+              ),
+            ],
           ),
-          ElevatedButton(
-            onPressed: () {
-              Navigator.pop(context);
-              setState(() {
-                gameState = GameState(numberOfPlayers: widget.numberOfPlayers);
-                aiPlayer = AIPlayer(difficulty: widget.difficulty);
-                _startNewRound();
-              });
-            },
-            child: const Text('Nouvelle partie'),
-          ),
-        ],
-      ),
     );
   }
 
@@ -288,6 +283,8 @@ class _GameScreenState extends State<GameScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Provider.of<ThemeService>(context).isDarkMode(context);
+
     return Scaffold(
       appBar: AppBar(
         title: Row(
@@ -297,7 +294,9 @@ class _GameScreenState extends State<GameScreen> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
-                color: Colors.white.withAlpha(51),
+                color: isDark
+                    ? Colors.white.withAlpha(26)
+                    : Colors.white.withAlpha(51),
                 borderRadius: BorderRadius.circular(15),
               ),
               child: Text(
@@ -307,7 +306,12 @@ class _GameScreenState extends State<GameScreen> {
             ),
           ],
         ),
-        backgroundColor: Colors.green.shade700,
+        backgroundColor: isDark
+            ? Theme
+            .of(context)
+            .appBarTheme
+            .backgroundColor
+            : Colors.green.shade700,
         foregroundColor: Colors.white,
       ),
       body: SafeArea(
@@ -317,9 +321,9 @@ class _GameScreenState extends State<GameScreen> {
             ScoreBoard(players: gameState.players),
             const SizedBox(height: 10),
             Expanded(
-              child: _buildGameArea(),
+              child: _buildGameArea(isDark),
             ),
-            _buildHumanHand(),
+            _buildHumanHand(isDark),
           ],
         ),
       ),
@@ -341,18 +345,25 @@ class _GameScreenState extends State<GameScreen> {
     return [];
   }
 
-  Widget _buildGameArea() {
+  Widget _buildGameArea(bool isDark) {
     if (biddingPhase) {
       return Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text(
+            Text(
               'Phase d\'annonces',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                color: isDark ? Colors.white : Colors.black,
+              ),
             ),
             const SizedBox(height: 20),
-            ...gameState.players.asMap().entries.map((entry) {
+            ...gameState.players
+                .asMap()
+                .entries
+                .map((entry) {
               int idx = entry.key;
               Player player = entry.value;
               return Padding(
@@ -361,8 +372,12 @@ class _GameScreenState extends State<GameScreen> {
                   '${player.name}: ${player.currentBid ?? "..."}',
                   style: TextStyle(
                     fontSize: 18,
-                    fontWeight: idx == biddingPlayerIndex ? FontWeight.bold : FontWeight.normal,
-                    color: idx == biddingPlayerIndex ? Colors.green : Colors.black,
+                    fontWeight: idx == biddingPlayerIndex
+                        ? FontWeight.bold
+                        : FontWeight.normal,
+                    color: idx == biddingPlayerIndex
+                        ? Colors.green
+                        : (isDark ? Colors.white70 : Colors.black),
                   ),
                 ),
               );
@@ -378,13 +393,20 @@ class _GameScreenState extends State<GameScreen> {
         children: [
           Text(
             'Pli ${gameState.currentTrick + 1}/${gameState.getCardsPerRound()}',
-            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: isDark ? Colors.white : Colors.black,
+            ),
           ),
           const SizedBox(height: 20),
           Wrap(
             spacing: 10,
             runSpacing: 10,
-            children: gameState.currentTrickCards.asMap().entries.map((entry) {
+            children: gameState.currentTrickCards
+                .asMap()
+                .entries
+                .map((entry) {
               int idx = entry.key;
               Card card = entry.value;
               int playerIdx = gameState.currentTrickPlayerIndices[idx];
@@ -393,7 +415,11 @@ class _GameScreenState extends State<GameScreen> {
                 children: [
                   Text(
                     gameState.players[playerIdx].name,
-                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      color: isDark ? Colors.white : Colors.black,
+                    ),
                   ),
                   const SizedBox(height: 4),
                   Container(
@@ -417,7 +443,7 @@ class _GameScreenState extends State<GameScreen> {
     );
   }
 
-  Widget _buildHumanHand() {
+  Widget _buildHumanHand(bool isDark) {
     Player human = gameState.players.firstWhere((p) => p.isHuman);
 
     if (human.hand.isEmpty) {
@@ -426,14 +452,21 @@ class _GameScreenState extends State<GameScreen> {
 
     return Container(
       width: double.infinity,
-      color: waitingForHumanPlay ? Colors.green.shade300 : Colors.green.shade200,
+      color: waitingForHumanPlay
+          ? (isDark ? Colors.green.shade800 : Colors.green.shade300)
+          : (isDark ? Colors.green.shade900 : Colors.green.shade200),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            'Votre annonce: ${human.currentBid ?? "?"} - Plis: ${human.tricksWon}',
-            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+            'Votre annonce: ${human.currentBid ?? "?"} - Plis: ${human
+                .tricksWon}',
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.bold,
+              color: isDark ? Colors.white : Colors.black,
+            ),
           ),
           const SizedBox(height: 8),
           SizedBox(
@@ -460,7 +493,8 @@ class _GameScreenState extends State<GameScreen> {
                       ),
                       child: PlayingCardView(
                         card: card,
-                        showFront: !gameState.isLastRound || !gameState.showingCardsBeforeBid,
+                        showFront: !gameState.isLastRound ||
+                            !gameState.showingCardsBeforeBid,
                         width: 70,
                       ),
                     ),
@@ -478,11 +512,13 @@ class _GameScreenState extends State<GameScreen> {
               child: ElevatedButton.icon(
                 onPressed: _onPlaySelectedCard,
                 icon: const Icon(Icons.play_arrow, size: 20),
-                label: const Text('Jouer la carte', style: TextStyle(fontSize: 15)),
+                label: const Text(
+                    'Jouer la carte', style: TextStyle(fontSize: 15)),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.blue,
                   foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 20, vertical: 10),
                   minimumSize: const Size(0, 40),
                 ),
               ),
