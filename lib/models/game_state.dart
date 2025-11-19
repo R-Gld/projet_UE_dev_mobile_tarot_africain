@@ -32,23 +32,16 @@ class GameState {
       Player(name: 'Vous', isHuman: true),
     ];
     Random rdm = Random();
-    List<String> names = ['Alice', 'Bob', 'Charlie', 'Alex', 'Charlie', 'Camille', 'Robin', 'Maxime', 'Sasha', 'Jade', 'Léo', 'Noa', 'Émilie', 'Théo', 'Manon', 'Lucas', 'Zoé', 'Eliott', 'Anaïs', 'Maël', 'Chloé', 'Enzo', 'Lyana', 'Timéo', 'Aaron', 'Léna', 'Mila', 'Nolan', 'Sarah', 'Hugo', 'Inès', 'Lou', 'Adrian'];
+    List<String> names = ['Alice', 'Bob', 'Charlie', 'Alex', 'Camille', 'Robin', 'Maxime', 'Sasha', 'Jade', 'Léo', 'Noa', 'Émilie', 'Théo', 'Manon', 'Lucas', 'Zoé', 'Eliott', 'Anaïs', 'Maël', 'Chloé', 'Enzo', 'Lyana', 'Timéo', 'Aaron', 'Léna', 'Mila', 'Nolan', 'Sarah', 'Hugo', 'Inès', 'Lou', 'Adrian'];
     for (int i = 1; i < numberOfPlayers; i++) {
       String name = names.removeAt(rdm.nextInt(names.length));
-      players.add(Player(name: "Bot $name", isHuman: false));
+      players.add(Player(name: name, isHuman: false));
     }
   }
 
-  /// Initialise le paquet de cartes
+  /// Initialise le paquet de cartes (uniquement Atouts et Excuse)
   void _initializeDeck() {
     deck.clear();
-
-    // Cartes ordinaires (2 à As dans chaque couleur)
-    for (var suit in CardSuit.values) {
-      for (int rank = 2; rank <= 14; rank++) {
-        deck.add(OrdinaryCard(suit, rank));
-      }
-    }
 
     // Atouts (1 à 21)
     for (int value = 1; value <= 21; value++) {
@@ -92,13 +85,21 @@ class GameState {
     currentTrickCards.clear();
     currentTrickPlayerIndices.clear();
 
+    // Si on a dépassé le tour 5, on recommence au tour 1
     if (currentRound > 5) {
-      checkGameOver();
-    } else {
-      isLastRound = currentRound == 5;
-      shuffleDeck();
-      dealCards();
+      currentRound = 1;
     }
+
+    isLastRound = currentRound == 5;
+    shuffleDeck();
+    dealCards();
+  }
+
+  /// Termine le jeu et détermine le gagnant
+  void _endGame() {
+    gameOver = true;
+    // Le gagnant est celui avec le plus de points
+    winner = players.reduce((a, b) => a.score > b.score ? a : b);
   }
 
   /// Vérifie si le jeu est terminé
@@ -140,18 +141,14 @@ class GameState {
   int determineTrickWinner() {
     if (currentTrickCards.isEmpty) return currentPlayerIndex;
 
-    Card leadCard = currentTrickCards[0];
-    CardSuit? leadSuit;
-
-    if (leadCard is OrdinaryCard && !leadCard.isFool) {
-      leadSuit = leadCard.suit;
-    }
-
     int winnerIndex = 0;
     Card winningCard = currentTrickCards[0];
 
+    // Avec uniquement Atouts et Excuse, l'Atout le plus fort gagne
+    // L'Excuse ne gagne jamais (compareTo retourne toujours -1)
     for (int i = 1; i < currentTrickCards.length; i++) {
-      if (currentTrickCards[i].compareTo(winningCard, leadSuit: leadSuit) > 0) {
+      // Comparer sans leadSuit car pas de cartes ordinaires
+      if (currentTrickCards[i].compareTo(winningCard, leadSuit: null) > 0) {
         winningCard = currentTrickCards[i];
         winnerIndex = i;
       }
