@@ -118,7 +118,7 @@ class _GameScreenState extends State<GameScreen> {
       gameState.updateScores();
       gameState.checkGameOver();
 
-      // IMPORTANT : Vérifier IMMÉDIATEMENT si quelqu'un est éliminé
+      // Vérifier si quelqu'un est éliminé
       if (gameState.gameOver) {
         Future.delayed(const Duration(milliseconds: 500), () {
           _showGameOverDialog();
@@ -374,52 +374,54 @@ class _GameScreenState extends State<GameScreen> {
     }
 
     return Container(
-      height: 213, // Magic number to fit card height + padding
       width: double.infinity,
       color: waitingForHumanPlay ? Colors.green.shade300 : Colors.green.shade200,
-      padding: const EdgeInsets.all(10),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
             'Votre annonce: ${human.currentBid ?? "?"} - Plis: ${human.tricksWon}',
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 8),
 
           // Main du joueur
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: human.hand.map((card) {
-                bool isSelected = card == selectedCard;
+          SizedBox(
+            height: 118, // Hauteur fixe pour les cartes (70 * 1.4 = 98 + marges)
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: human.hand.map((card) {
+                  bool isSelected = card == selectedCard;
 
-                return GestureDetector(
-                  onTap: () => _onCardTapped(card),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
-                    margin: EdgeInsets.symmetric(
-                      horizontal: 2,
-                      vertical: isSelected ? 0 : 10,
+                  return GestureDetector(
+                    onTap: () => _onCardTapped(card),
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 200),
+                      margin: EdgeInsets.symmetric(
+                        horizontal: 2,
+                        vertical: isSelected ? 0 : 10,
+                      ),
+                      decoration: BoxDecoration(
+                        border: isSelected
+                            ? Border.all(color: Colors.blue, width: 3)
+                            : null,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: PlayingCardView(
+                        card: card,
+                        showFront: !gameState.isLastRound || !gameState.showingCardsBeforeBid,
+                        width: 70,
+                      ),
                     ),
-                    decoration: BoxDecoration(
-                      border: isSelected
-                          ? Border.all(color: Colors.blue, width: 3)
-                          : null,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: PlayingCardView(
-                      card: card,
-                      showFront: !gameState.isLastRound || !gameState.showingCardsBeforeBid,
-                      width: 70,
-                    ),
-                  ),
-                );
-              }).toList(),
+                  );
+                }).toList(),
+              ),
             ),
           ),
 
-          const SizedBox(height: 10),
+          const SizedBox(height: 8),
 
           // Bouton jouer la carte
           AnimatedOpacity(
@@ -429,12 +431,13 @@ class _GameScreenState extends State<GameScreen> {
               ignoring: !(waitingForHumanPlay && selectedCard != null),
               child: ElevatedButton.icon(
                 onPressed: _onPlaySelectedCard,
-                icon: const Icon(Icons.play_arrow),
-                label: const Text('Jouer la carte', style: TextStyle(fontSize: 16)),
+                icon: const Icon(Icons.play_arrow, size: 20),
+                label: const Text('Jouer la carte', style: TextStyle(fontSize: 15)),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.blue,
                   foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                  minimumSize: const Size(0, 40),
                 ),
               ),
             ),
