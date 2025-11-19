@@ -1,8 +1,11 @@
+import 'package:projet_dev_mobile/models/strategy/ai_strategy.dart';
+
 import 'card.dart';
 
 /// Représente un joueur (humain ou robot)
 class Player {
   final String name;
+  final DifficultyLevel? difficulty; // Null pour les joueurs humains
   final bool isHuman;
   List<Card> hand = [];
   int score;
@@ -14,6 +17,7 @@ class Player {
     required this.name,
     required this.isHuman,
     this.score = 13, // Score initial (Roi)
+    this.difficulty,
   });
 
   /// Trie la main du joueur

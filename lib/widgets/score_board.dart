@@ -41,7 +41,7 @@ class ScoreBoard extends StatelessWidget {
                   ),
                   const SizedBox(height: 5),
 
-            /*// --- mini carte remplaçant PlayingCardView ---
+                  /*
                   Container(
                     width: 50,
                     height: 70,
@@ -78,7 +78,7 @@ class ScoreBoard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Text(
-                      rankText, //'''${player.score}',
+                      rankText,
                       style: const TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.bold,

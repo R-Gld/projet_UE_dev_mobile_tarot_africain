@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart' hide Card;
+import 'package:projet_dev_mobile/services/sound_service.dart';
 import '../models/game_state.dart';
 import '../models/ai_player.dart';
+import '../models/strategy/ai_strategy.dart';
 import '../models/player.dart';
 import '../models/card.dart';
 import '../widgets/playing_card_view.dart';
@@ -10,8 +12,13 @@ import '../widgets/score_board.dart';
 
 class GameScreen extends StatefulWidget {
   final int numberOfPlayers;
+  final DifficultyLevel difficulty;
 
-  const GameScreen({super.key, required this.numberOfPlayers});
+  const GameScreen({
+    super.key,
+    required this.numberOfPlayers,
+    this.difficulty = DifficultyLevel.medium,
+  });
 
   @override
   State<GameScreen> createState() => _GameScreenState();
@@ -30,7 +37,7 @@ class _GameScreenState extends State<GameScreen> {
   void initState() {
     super.initState();
     gameState = GameState(numberOfPlayers: widget.numberOfPlayers);
-    aiPlayer = AIPlayer();
+    aiPlayer = AIPlayer(difficulty: widget.difficulty);
     _startNewRound();
   }
 
@@ -78,6 +85,7 @@ class _GameScreenState extends State<GameScreen> {
           gameState.getCardsPerRound(),
           bids,
           gameState.getCardsPerRound(),
+          gameState,
         );
 
         setState(() {
@@ -104,6 +112,7 @@ class _GameScreenState extends State<GameScreen> {
             gameState.players[biddingPlayerIndex].currentBid = bid;
             bids.add(bid);
             biddingPlayerIndex = (biddingPlayerIndex + 1) % gameState.numberOfPlayers;
+            SoundService.playBid();
           });
           _processBidding();
         },
@@ -112,6 +121,7 @@ class _GameScreenState extends State<GameScreen> {
   }
 
   void _processNextPlay() {
+    SoundService.playCard();
     // Vérifier si tous les plis du tour sont terminés
     if (gameState.currentTrick >= gameState.getCardsPerRound()) {
       // Mettre à jour les scores
@@ -126,7 +136,7 @@ class _GameScreenState extends State<GameScreen> {
         return;
       }
 
-      // Passer au tour suivant (peut revenir au tour 1 si on était au tour 5)
+      // Passer au tour suivant
       gameState.dealerIndex = (gameState.dealerIndex + 1) % gameState.numberOfPlayers;
       gameState.nextRound();
       _startNewRound();
@@ -217,6 +227,11 @@ class _GameScreenState extends State<GameScreen> {
   }
 
   void _showGameOverDialog() {
+    if(gameState.winner!.isHuman) {
+      SoundService.playWin();
+    } else {
+      SoundService.playGameOver();
+    }
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -239,6 +254,7 @@ class _GameScreenState extends State<GameScreen> {
               Navigator.pop(context);
               setState(() {
                 gameState = GameState(numberOfPlayers: widget.numberOfPlayers);
+                aiPlayer = AIPlayer(difficulty: widget.difficulty);
                 _startNewRound();
               });
             },
@@ -249,11 +265,40 @@ class _GameScreenState extends State<GameScreen> {
     );
   }
 
+  String _getDifficultyLabel() {
+    switch (widget.difficulty) {
+      case DifficultyLevel.easy:
+        return 'Facile';
+      case DifficultyLevel.medium:
+        return 'Moyen';
+      case DifficultyLevel.hard:
+        return 'Difficile';
+      case DifficultyLevel.expert:
+        return 'Expert';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Tour ${gameState.currentRound}/5'),
+        title: Row(
+          children: [
+            Text('Tour ${gameState.currentRound}/5'),
+            const Spacer(),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                color: Colors.white.withOpacity(0.2),
+                borderRadius: BorderRadius.circular(15),
+              ),
+              child: Text(
+                _getDifficultyLabel(),
+                style: const TextStyle(fontSize: 14),
+              ),
+            ),
+          ],
+        ),
         backgroundColor: Colors.green.shade700,
         foregroundColor: Colors.white,
       ),
@@ -287,7 +332,6 @@ class _GameScreenState extends State<GameScreen> {
     }
     return [];
   }
-
 
   Widget _buildGameArea() {
     if (biddingPhase) {
@@ -356,7 +400,6 @@ class _GameScreenState extends State<GameScreen> {
                       width: 70,
                     ),
                   ),
-
                 ],
               );
             }).toList(),
@@ -385,10 +428,8 @@ class _GameScreenState extends State<GameScreen> {
             style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
-
-          // Main du joueur
           SizedBox(
-            height: 118, // Hauteur fixe pour les cartes (70 * 1.4 = 98 + marges)
+            height: 118,
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(
@@ -420,10 +461,7 @@ class _GameScreenState extends State<GameScreen> {
               ),
             ),
           ),
-
           const SizedBox(height: 8),
-
-          // Bouton jouer la carte
           AnimatedOpacity(
             duration: const Duration(milliseconds: 200),
             opacity: (waitingForHumanPlay && selectedCard != null) ? 1.0 : 0.0,
@@ -446,5 +484,4 @@ class _GameScreenState extends State<GameScreen> {
       ),
     );
   }
-
 }

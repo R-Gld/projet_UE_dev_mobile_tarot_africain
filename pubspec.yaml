@@ -30,9 +30,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_svg: ^2.0.7
+  audioplayers: ^6.0.0
   cupertino_icons: ^1.0.8
-  provider: ^6.1.2
 
 dev_dependencies:
   flutter_test:
@@ -57,7 +56,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/cards/
-    - assets/images/theme/
+    - assets/sounds/
 
   # To add assets to your application, add an assets section, like this:
   # assets:
