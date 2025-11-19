@@ -82,7 +82,7 @@ class DifficultySelector extends StatelessWidget {
         width: double.infinity,
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: isSelected ? Colors.white : Colors.white.withOpacity(0.9),
+          color: isSelected ? Colors.white : Colors.white.withAlpha(230),
           borderRadius: BorderRadius.circular(15),
           border: Border.all(
             color: isSelected ? color : Colors.transparent,
@@ -90,7 +90,7 @@ class DifficultySelector extends StatelessWidget {
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.2),
+              color: Colors.black.withAlpha(51),
               blurRadius: 8,
               offset: const Offset(0, 4),
             ),
@@ -101,7 +101,7 @@ class DifficultySelector extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: color.withOpacity(0.2),
+                color: color.withAlpha(51),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Icon(

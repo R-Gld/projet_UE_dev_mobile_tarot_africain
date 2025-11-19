@@ -48,6 +48,17 @@ class _HomeScreenState extends State<HomeScreen> {
                       ],
                     ),
                   ),
+                  const SizedBox(height: 20),
+
+                  const Text(
+                    'Projet Développement Mobile - Master 1 ISL',
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w400,
+                      color: Colors.white70,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
                   const SizedBox(height: 40),
 
                   // Sélection du nombre de joueurs
@@ -88,8 +99,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     duration: const Duration(milliseconds: 300),
                     opacity: selectedPlayers != null ? 1.0 : 0.5,
                     child: ElevatedButton.icon(
-                      onPressed: selectedPlayers != null
-                          ? () {
+                      onPressed: selectedPlayers != null ? () {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
@@ -99,8 +109,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                           ),
                         );
-                      }
-                          : null,
+                      } : null,
                       icon: const Icon(Icons.play_arrow, size: 28),
                       label: const Text(
                         'Jouer',
@@ -145,7 +154,7 @@ class _HomeScreenState extends State<HomeScreen> {
         width: 120,
         height: 120,
         decoration: BoxDecoration(
-          color: isSelected ? Colors.white : Colors.white.withOpacity(0.9),
+          color: isSelected ? Colors.white : Colors.white.withAlpha(230),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: isSelected ? Colors.amber : Colors.transparent,
@@ -153,7 +162,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.2),
+              color: Colors.black.withAlpha(51),
               blurRadius: 8,
               offset: const Offset(0, 4),
             ),

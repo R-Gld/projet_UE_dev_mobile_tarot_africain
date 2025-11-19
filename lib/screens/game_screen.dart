@@ -297,7 +297,7 @@ class _GameScreenState extends State<GameScreen> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.2),
+                color: Colors.white.withAlpha(51),
                 borderRadius: BorderRadius.circular(15),
               ),
               child: Text(
@@ -331,8 +331,8 @@ class _GameScreenState extends State<GameScreen> {
       return [
         BoxShadow(
           color: card.chosenValue == 22
-              ? Colors.green.withOpacity(0.7)
-              : Colors.red.withOpacity(0.7),
+              ? Colors.green.withAlpha(179)
+              : Colors.red.withAlpha(179),
           blurRadius: 20,
           spreadRadius: 5,
         ),
