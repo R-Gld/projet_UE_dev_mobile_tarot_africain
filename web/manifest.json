@@ -1,11 +1,11 @@
 {
-    "name": "projet_dev_mobile",
-    "short_name": "projet_dev_mobile",
+    "name": "Tarot Africain",
+    "short_name": "Tarot Africain",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Projet de dev Flutter - M1 ISL",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
