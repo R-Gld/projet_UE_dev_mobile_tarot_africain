@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart' hide Card;
-import 'package:projet_dev_mobile/widgets/theme_switch_button.dart';
 import '../models/game_state.dart';
 import '../models/ai_player.dart';
 import '../models/player.dart';
@@ -257,9 +256,6 @@ class _GameScreenState extends State<GameScreen> {
         title: Text('Tour ${gameState.currentRound}/5'),
         backgroundColor: Colors.green.shade700,
         foregroundColor: Colors.white,
-        actions: [
-          ThemeSwitchButton(),
-        ],
       ),
       body: SafeArea(
         bottom: true,
@@ -378,7 +374,7 @@ class _GameScreenState extends State<GameScreen> {
     }
 
     return Container(
-      height: 211, // Magic number to fit card height + padding
+      height: 213, // Magic number to fit card height + padding
       width: double.infinity,
       color: waitingForHumanPlay ? Colors.green.shade300 : Colors.green.shade200,
       padding: const EdgeInsets.all(10),

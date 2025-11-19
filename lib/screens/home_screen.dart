@@ -1,29 +1,13 @@
 import 'package:flutter/material.dart';
 import 'game_screen.dart';
-import '../widgets/theme_switch_button.dart'; // ← N’OUBLIE PAS CET IMPORT
 
+// Écran d'accueil pour choisir le nombre de joueurs
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        title: const Text(
-          'Tarot Africain',
-          style: TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        centerTitle: true,
-        actions: const [
-          ThemeSwitchButton(),
-        ],
-      ),
-      extendBodyBehindAppBar: true,
       body: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
@@ -36,12 +20,11 @@ class HomeScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const SizedBox(height: 100), // espace sous l'appbar
-
               const Text(
-                'Choisissez le nombre de joueurs',
+                'Tarot Africain',
                 style: TextStyle(
-                  fontSize: 20,
+                  fontSize: 48,
+                  fontWeight: FontWeight.bold,
                   color: Colors.white,
                   shadows: [
                     Shadow(
@@ -52,7 +35,14 @@ class HomeScreen extends StatelessWidget {
                   ],
                 ),
               ),
-
+              const SizedBox(height: 20),
+              const Text(
+                'Choisissez le nombre de joueurs',
+                style: TextStyle(
+                  fontSize: 20,
+                  color: Colors.white,
+                ),
+              ),
               const SizedBox(height: 50),
               _buildPlayerButton(context, 3),
               const SizedBox(height: 20),
