@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart' hide Card;
+import 'package:projet_dev_mobile/widgets/theme_switch_button.dart';
 import '../models/game_state.dart';
 import '../models/ai_player.dart';
 import '../models/player.dart';
 import '../models/card.dart';
 import '../widgets/playing_card_view.dart';
 import '../widgets/bid_dialog.dart';
+import '../widgets/excuse_value_dialog.dart';
 import '../widgets/score_board.dart';
 
 class GameScreen extends StatefulWidget {
@@ -111,23 +113,28 @@ class _GameScreenState extends State<GameScreen> {
   }
 
   void _processNextPlay() {
+    // Vérifier si tous les plis du tour sont terminés
     if (gameState.currentTrick >= gameState.getCardsPerRound()) {
+      // Mettre à jour les scores
       gameState.updateScores();
+      gameState.checkGameOver();
 
-      if (gameState.currentRound >= 5) {
-        gameState.checkGameOver();
-        if (gameState.gameOver) {
+      // IMPORTANT : Vérifier IMMÉDIATEMENT si quelqu'un est éliminé
+      if (gameState.gameOver) {
+        Future.delayed(const Duration(milliseconds: 500), () {
           _showGameOverDialog();
-          return;
-        }
+        });
+        return;
       }
 
+      // Passer au tour suivant (peut revenir au tour 1 si on était au tour 5)
       gameState.dealerIndex = (gameState.dealerIndex + 1) % gameState.numberOfPlayers;
       gameState.nextRound();
       _startNewRound();
       return;
     }
 
+    // Si le pli actuel est complet
     if (gameState.currentTrickCards.length == gameState.numberOfPlayers) {
       Future.delayed(const Duration(seconds: 2), () {
         setState(() {
@@ -148,6 +155,13 @@ class _GameScreenState extends State<GameScreen> {
     } else {
       Future.delayed(const Duration(milliseconds: 800), () {
         Card card = aiPlayer.chooseCard(currentPlayer, gameState);
+
+        // Si l'IA joue l'Excuse, choisir sa valeur
+        if (card.isFool && card is FoolCard) {
+          int excuseValue = aiPlayer.chooseExcuseValue(currentPlayer, gameState);
+          card.setValue(excuseValue);
+        }
+
         setState(() {
           gameState.playCard(currentPlayer, card);
           gameState.currentPlayerIndex = (gameState.currentPlayerIndex + 1) % gameState.numberOfPlayers;
@@ -170,14 +184,37 @@ class _GameScreenState extends State<GameScreen> {
 
     Player human = gameState.players.firstWhere((p) => p.isHuman);
 
-    setState(() {
-      gameState.playCard(human, selectedCard!);
-      gameState.currentPlayerIndex = (gameState.currentPlayerIndex + 1) % gameState.numberOfPlayers;
-      waitingForHumanPlay = false;
-      selectedCard = null;
-    });
+    // Si c'est l'Excuse, demander la valeur
+    if (selectedCard!.isFool) {
+      _showExcuseValueDialog(human, selectedCard as FoolCard);
+    } else {
+      setState(() {
+        gameState.playCard(human, selectedCard!);
+        gameState.currentPlayerIndex = (gameState.currentPlayerIndex + 1) % gameState.numberOfPlayers;
+        waitingForHumanPlay = false;
+        selectedCard = null;
+      });
+      _processNextPlay();
+    }
+  }
 
-    _processNextPlay();
+  void _showExcuseValueDialog(Player human, FoolCard foolCard) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => ExcuseValueDialog(
+        onValueSelected: (value) {
+          foolCard.setValue(value);
+          setState(() {
+            gameState.playCard(human, foolCard);
+            gameState.currentPlayerIndex = (gameState.currentPlayerIndex + 1) % gameState.numberOfPlayers;
+            waitingForHumanPlay = false;
+            selectedCard = null;
+          });
+          _processNextPlay();
+        },
+      ),
+    );
   }
 
   void _showGameOverDialog() {
@@ -220,6 +257,9 @@ class _GameScreenState extends State<GameScreen> {
         title: Text('Tour ${gameState.currentRound}/5'),
         backgroundColor: Colors.green.shade700,
         foregroundColor: Colors.white,
+        actions: [
+          ThemeSwitchButton(),
+        ],
       ),
       body: SafeArea(
         bottom: true,
@@ -236,6 +276,22 @@ class _GameScreenState extends State<GameScreen> {
       ),
     );
   }
+
+  List<BoxShadow> _buildExcuseGlow(Card card) {
+    if (card is FoolCard && card.chosenValue != null) {
+      return [
+        BoxShadow(
+          color: card.chosenValue == 22
+              ? Colors.green.withOpacity(0.7)
+              : Colors.red.withOpacity(0.7),
+          blurRadius: 20,
+          spreadRadius: 5,
+        ),
+      ];
+    }
+    return [];
+  }
+
 
   Widget _buildGameArea() {
     if (biddingPhase) {
@@ -292,11 +348,19 @@ class _GameScreenState extends State<GameScreen> {
                     style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 4),
-                  PlayingCardView(
-                    card: card,
-                    showFront: true,
-                    width: 70,
+                  Container(
+                    padding: const EdgeInsets.all(4),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(8),
+                      boxShadow: _buildExcuseGlow(card),
+                    ),
+                    child: PlayingCardView(
+                      card: card,
+                      showFront: true,
+                      width: 70,
+                    ),
                   ),
+
                 ],
               );
             }).toList(),
@@ -314,30 +378,25 @@ class _GameScreenState extends State<GameScreen> {
     }
 
     return Container(
-      decoration: BoxDecoration(
-        color: Colors.green.shade100,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withAlpha(25), // 10% opacity
-            blurRadius: 8,
-            offset: const Offset(0, -2),
-          ),
-        ],
-      ),
+      height: 211, // Magic number to fit card height + padding
+      width: double.infinity,
+      color: waitingForHumanPlay ? Colors.green.shade300 : Colors.green.shade200,
       padding: const EdgeInsets.all(10),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
           Text(
             'Votre annonce: ${human.currentBid ?? "?"} - Plis: ${human.tricksWon}',
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 10),
+
+          // Main du joueur
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
               children: human.hand.map((card) {
                 bool isSelected = card == selectedCard;
-                bool canPlay = waitingForHumanPlay;
 
                 return GestureDetector(
                   onTap: () => _onCardTapped(card),
@@ -353,34 +412,40 @@ class _GameScreenState extends State<GameScreen> {
                           : null,
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: Opacity(
-                      opacity: canPlay || !waitingForHumanPlay ? 1.0 : 0.5,
-                      child: PlayingCardView(
-                        card: card,
-                        showFront: !gameState.isLastRound || !gameState.showingCardsBeforeBid,
-                        width: 70,
-                      ),
+                    child: PlayingCardView(
+                      card: card,
+                      showFront: !gameState.isLastRound || !gameState.showingCardsBeforeBid,
+                      width: 70,
                     ),
                   ),
                 );
               }).toList(),
             ),
           ),
-          if (waitingForHumanPlay && selectedCard != null) ...[
-            const SizedBox(height: 10),
-            ElevatedButton.icon(
-              onPressed: _onPlaySelectedCard,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.blue,
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+
+          const SizedBox(height: 10),
+
+          // Bouton jouer la carte
+          AnimatedOpacity(
+            duration: const Duration(milliseconds: 200),
+            opacity: (waitingForHumanPlay && selectedCard != null) ? 1.0 : 0.0,
+            child: IgnorePointer(
+              ignoring: !(waitingForHumanPlay && selectedCard != null),
+              child: ElevatedButton.icon(
+                onPressed: _onPlaySelectedCard,
+                icon: const Icon(Icons.play_arrow),
+                label: const Text('Jouer la carte', style: TextStyle(fontSize: 16)),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.blue,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                ),
               ),
-              icon: const Icon(Icons.play_arrow),
-              label: const Text('Jouer la carte', style: TextStyle(fontSize: 16)),
             ),
-          ],
+          ),
         ],
       ),
     );
   }
+
 }

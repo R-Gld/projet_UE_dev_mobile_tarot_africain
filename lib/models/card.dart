@@ -113,7 +113,13 @@ class TrumpCard extends Card {
 
   @override
   int compareTo(Card other, {CardSuit? leadSuit}) {
-    if (other.isFool) return 1;
+    if (other.isFool) {
+      // Comparer avec la valeur de l'Excuse (0 ou 22)
+      if (other is FoolCard && other.chosenValue != null) {
+        return value.compareTo(other.chosenValue!);
+      }
+      return 1; // Par défaut, l'atout gagne si l'Excuse n'a pas de valeur
+    }
     if (!other.isTrump) return 1;
 
     if (other is TrumpCard) {
@@ -127,8 +133,12 @@ class TrumpCard extends Card {
   String get displayName => 'Atout $value';
 }
 
-// L'Excuse (joker spécial)
+// L'Excuse (joker spécial avec choix de valeur 0 ou 22)
 class FoolCard extends Card {
+  int? chosenValue; // null = pas encore choisi, 0 = faible, 22 = fort
+
+  FoolCard({this.chosenValue});
+
   @override
   bool get isTrump => false;
 
@@ -143,9 +153,32 @@ class FoolCard extends Card {
 
   @override
   int compareTo(Card other, {CardSuit? leadSuit}) {
-    return -1; // L'Excuse ne gagne jamais
+    // Si la valeur n'est pas encore choisie, l'Excuse perd par défaut
+    if (chosenValue == null) return -1;
+
+    // Si l'Excuse vaut 0, elle perd toujours
+    if (chosenValue == 0) return -1;
+
+    // Si l'Excuse vaut 22, elle gagne toujours
+    if (chosenValue == 22) return 1;
+
+    return -1;
   }
 
   @override
-  String get displayName => 'Excuse';
+  String get displayName {
+    if (chosenValue == null) return 'Excuse';
+    return 'Excuse ($chosenValue)';
+  }
+
+  // Réinitialise la valeur de l'Excuse
+  void resetValue() {
+    chosenValue = null;
+  }
+
+  // Définit la valeur de l'Excuse
+  void setValue(int value) {
+    assert(value == 0 || value == 22, 'La valeur doit être 0 ou 22');
+    chosenValue = value;
+  }
 }

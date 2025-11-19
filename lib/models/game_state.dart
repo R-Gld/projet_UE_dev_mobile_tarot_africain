@@ -161,6 +161,13 @@ class GameState {
     int winnerIndex = determineTrickWinner();
     players[winnerIndex].tricksWon++;
 
+    // Réinitialiser les valeurs des Excuses jouées
+    for (var card in currentTrickCards) {
+      if (card is FoolCard) {
+        card.resetValue();
+      }
+    }
+
     currentTrickCards.clear();
     currentTrickPlayerIndices.clear();
     currentPlayerIndex = winnerIndex;
