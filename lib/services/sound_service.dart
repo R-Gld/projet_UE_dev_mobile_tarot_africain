@@ -4,8 +4,9 @@ class SoundService {
   static final AudioPlayer _player = AudioPlayer();
 
   static Future<void> play(String file) async {
+    if (_player.state == PlayerState.playing) { return; }
     await _player.play(
-      AssetSource("assets/sounds/$file"),
+      AssetSource("sounds/$file"),
       volume: 1.0,
     );
   }

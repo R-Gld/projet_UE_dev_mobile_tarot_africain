@@ -1,4 +1,5 @@
 import 'dart:math';
+import '../services/sound_service.dart';
 import 'card.dart';
 import 'player.dart';
 
@@ -133,6 +134,9 @@ class GameState {
   }
 
   void playCard(Player player, Card card) {
+    if(player.isHuman) {
+      SoundService.playCard();
+    }
     currentTrickCards.add(card);
     currentTrickPlayerIndices.add(players.indexOf(player));
     player.hand.remove(card);

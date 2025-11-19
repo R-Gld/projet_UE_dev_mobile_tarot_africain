@@ -103,25 +103,28 @@ class _GameScreenState extends State<GameScreen> {
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (context) => BidDialog(
-        maxBid: gameState.getCardsPerRound(),
-        existingBids: bids,
-        totalCards: gameState.getCardsPerRound(),
-        onBidSelected: (bid) {
-          setState(() {
-            gameState.players[biddingPlayerIndex].currentBid = bid;
-            bids.add(bid);
-            biddingPlayerIndex = (biddingPlayerIndex + 1) % gameState.numberOfPlayers;
-            SoundService.playBid();
-          });
-          _processBidding();
-        },
+      builder: (context) => PopScope(
+        canPop: false,  // ici on empêche de fermer le dialogue sans choisir
+        child: BidDialog(
+          maxBid: gameState.getCardsPerRound(),
+          existingBids: bids,
+          totalCards: gameState.getCardsPerRound(),
+          onBidSelected: (bid) {
+            setState(() {
+              gameState.players[biddingPlayerIndex].currentBid = bid;
+              bids.add(bid);
+              biddingPlayerIndex = (biddingPlayerIndex + 1) % gameState.numberOfPlayers;
+              SoundService.playBid();
+            });
+            _processBidding();
+          },
+        ),
       ),
     );
   }
 
+
   void _processNextPlay() {
-    SoundService.playCard();
     // Vérifier si tous les plis du tour sont terminés
     if (gameState.currentTrick >= gameState.getCardsPerRound()) {
       // Mettre à jour les scores
@@ -211,20 +214,25 @@ class _GameScreenState extends State<GameScreen> {
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (context) => ExcuseValueDialog(
-        onValueSelected: (value) {
-          foolCard.setValue(value);
-          setState(() {
-            gameState.playCard(human, foolCard);
-            gameState.currentPlayerIndex = (gameState.currentPlayerIndex + 1) % gameState.numberOfPlayers;
-            waitingForHumanPlay = false;
-            selectedCard = null;
-          });
-          _processNextPlay();
-        },
+      builder: (context) => PopScope(
+        canPop: false, // ici on empêche de fermer le dialogue sans choisir
+        child: ExcuseValueDialog(
+          onValueSelected: (value) {
+            foolCard.setValue(value);
+            setState(() {
+              gameState.playCard(human, foolCard);
+              gameState.currentPlayerIndex =
+                  (gameState.currentPlayerIndex + 1) % gameState.numberOfPlayers;
+              waitingForHumanPlay = false;
+              selectedCard = null;
+            });
+            _processNextPlay();
+          },
+        ),
       ),
     );
   }
+
 
   void _showGameOverDialog() {
     if(gameState.winner!.isHuman) {
