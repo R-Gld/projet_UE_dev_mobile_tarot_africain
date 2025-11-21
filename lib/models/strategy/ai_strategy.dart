@@ -23,7 +23,7 @@ abstract class AIStrategy {
 
     Card winner = gameState.currentTrickCards[0];
     for (int i = 1; i < gameState.currentTrickCards.length; i++) {
-      if (gameState.currentTrickCards[i].compareTo(winner, leadSuit: null) > 0) {
+      if (gameState.currentTrickCards[i].compareTo(winner) > 0) {
         winner = gameState.currentTrickCards[i];
       }
     }
