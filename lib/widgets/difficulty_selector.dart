@@ -37,15 +37,6 @@ class DifficultySelector extends StatelessWidget {
         const SizedBox(height: 12),
         _buildDifficultyButton(
           context,
-          level: DifficultyLevel.medium,
-          title: 'Moyen',
-          description: 'Tactique basique',
-          icon: Icons.sentiment_satisfied,
-          color: Colors.blue.shade400,
-        ),
-        const SizedBox(height: 12),
-        _buildDifficultyButton(
-          context,
           level: DifficultyLevel.hard,
           title: 'Difficile',
           description: 'Compte les cartes',

@@ -17,7 +17,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int? selectedPlayers;
-  DifficultyLevel selectedDifficulty = DifficultyLevel.medium;
+  DifficultyLevel selectedDifficulty = DifficultyLevel.expert;
 
   @override
   Widget build(BuildContext context) {

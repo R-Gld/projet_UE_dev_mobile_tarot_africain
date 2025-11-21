@@ -9,7 +9,7 @@ class AIPlayer {
   final AIStrategy strategy;
 
   /// Crée une IA avec une stratégie spécifique
-  AIPlayer({DifficultyLevel difficulty = DifficultyLevel.medium})
+  AIPlayer({DifficultyLevel difficulty = DifficultyLevel.hard})
       : strategy = AIStrategyFactory.create(difficulty);
 
   /// Crée une IA avec une stratégie personnalisée

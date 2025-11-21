@@ -7,7 +7,6 @@ import 'advanced_strategies.dart';
 
 enum DifficultyLevel {
   easy,
-  medium,
   hard,
   expert
 }
@@ -54,8 +53,6 @@ class AIStrategyFactory {
     switch (level) {
       case DifficultyLevel.easy:
         return EasyStrategy();
-      case DifficultyLevel.medium:
-        return MediumStrategy();
       case DifficultyLevel.hard:
         return HardStrategy();
       case DifficultyLevel.expert:
