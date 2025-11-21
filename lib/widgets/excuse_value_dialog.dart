@@ -12,12 +12,12 @@ class ExcuseValueDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Choisissez la valeur de l\'Excuse'),
+      title: const Text("Choisissez la valeur de l'Excuse"),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           const Text(
-            'L\'Excuse peut valoir :',
+            "L'Excuse peut valoir :",
             style: TextStyle(fontSize: 16),
           ),
           const SizedBox(height: 20),
