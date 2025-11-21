@@ -10,11 +10,12 @@ class ScoreBoard extends StatelessWidget {
 
   /// Texte correspondant au rang du score
   String _rankText(int score) {
-    if (score >= 14) return "A"; // As
+    if (score > 13) throw Exception("Score invalide: $score");
     if (score == 13) return "K"; // Roi
     if (score == 12) return "C"; // Cavalier
     if (score == 11) return "V"; // Valet
-    return score.clamp(2, 10).toString();
+    if (score == 1)  return "A"; // As
+    return score.toString();
   }
 
   @override
