@@ -3,6 +3,8 @@ import 'package:audioplayers/audioplayers.dart';
 class SoundService {
   static final AudioPlayer _player = AudioPlayer();
 
+  /// Joue un son depuis les assets
+  /// [file] : nom du fichier son à jouer
   static Future<void> play(String file) async {
     if (_player.state == PlayerState.playing) { return; }
     await _player.play(

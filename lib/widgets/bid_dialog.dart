@@ -1,6 +1,13 @@
 import 'package:flutter/material.dart';
 
-// Dialogue pour faire une annonce
+/// Dialogue pour faire une annonce
+/// Affiche les annonces existantes et propose des boutons pour chaque annonce possible
+/// Empêche de faire une annonce qui ferait que la somme des annonces égale le total des cartes
+/// Attributs:
+/// - [maxBid] : le nombre maximum d'annonces possibles
+/// - [existingBids] : la liste des annonces déjà faites
+/// - [totalCards] : le nombre total de cartes en jeu
+/// - [onBidSelected] : fonction callback appelée avec l'annonce sélectionnée
 class BidDialog extends StatelessWidget {
   final int maxBid;
   final List<int> existingBids;

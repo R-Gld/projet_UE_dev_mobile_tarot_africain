@@ -56,6 +56,13 @@ class DifficultySelector extends StatelessWidget {
     );
   }
 
+  /// Construire un bouton de niveau de difficulté
+  /// Prends en paramètre le build [context] et les détails du niveau:
+  /// - [level]: le niveau de difficulté
+  /// - [title]: le titre du niveau
+  /// - [description]: la description du niveau
+  /// - [icon]: l'icône associée au niveau
+  /// - [color]: la couleur associée au niveau
   Widget _buildDifficultyButton(
       BuildContext context, {
         required DifficultyLevel level,

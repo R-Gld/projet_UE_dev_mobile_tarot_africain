@@ -84,14 +84,12 @@ class HardStrategy extends AIStrategy {
     hand.sort(compareCards);
 
     // L'IA doit-elle encore gagner des plis ?
-    bool needsToWin = player.currentBid != null &&
-        player.tricksWon < player.currentBid!;
+    bool needsToWin = player.tricksWon < player.currentBid!;
 
     // A-t-elle déjà atteint son contrat ?
-    bool hasEnough = player.currentBid != null &&
-        player.tricksWon >= player.currentBid!;
+    bool hasEnough = player.tricksWon >= player.currentBid!;
 
-    // Cas où le joueur ouvre le pli.
+    // Cas où le joueur ouvre le pli
     if (gameState.currentTrickCards.isEmpty) {
       // S'il doit gagner, il tente un atout de puissance intermédiaire.
       if (needsToWin) {

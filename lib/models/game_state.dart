@@ -3,24 +3,34 @@ import '../services/sound_service.dart';
 import 'card.dart';
 import 'player.dart';
 
-// État du jeu complet
+/// État du jeu complet
 class GameState {
-  final int numberOfPlayers; // 3 ou 4
-  late List<Player> players; // Liste des joueurs
+  /// Nombre de joueurs (3 ou 4)
+  final int numberOfPlayers;
+  /// Liste des joueurs
+  late List<Player> players;
   List<Card> deck = [];
-  int currentRound = 1; // 1 à 5
-  int currentTrick = 0; // Pli actuel dans le tour
+  int currentRound = 1;
+  /// Pli actuel dans le tour
+  int currentTrick = 0;
   int currentPlayerIndex = 0;
   int dealerIndex = 0;
+  /// Cartes jouées dans le pli courant
   List<Card> currentTrickCards = [];
+  /// Index des joueurs ayant joué dans le pli courant
   List<int> currentTrickPlayerIndices = [];
+  /// Indique si le jeu est terminé
   bool gameOver = false;
+  /// Le gagnant du jeu (null si pas encore terminé)
   Player? winner;
 
   // État spécial pour le dernier tour
   bool isLastRound = false;
   bool showingCardsBeforeBid = false;
 
+  /// Constructeur
+  /// Prends en paramètre:
+  /// - [numberOfPlayers] le nombre de joueurs (3 ou 4)
   GameState({required this.numberOfPlayers}) {
     _initializePlayers();
     _initializeDeck();
@@ -35,7 +45,7 @@ class GameState {
     Random rdm = Random();
     List<String> names = ['Alice', 'Bob', 'Charlie', 'Alex', 'Camille', 'Robin', 'Maxime', 'Sasha', 'Jade', 'Léo', 'Noa', 'Émilie', 'Théo', 'Manon', 'Lucas', 'Zoé', 'Eliott', 'Anaïs', 'Maël', 'Chloé', 'Enzo', 'Lyana', 'Timéo', 'Aaron', 'Léna', 'Mila', 'Nolan', 'Sarah', 'Hugo', 'Inès', 'Lou', 'Adrian'];
     for (int i = 1; i < numberOfPlayers; i++) {
-      String name = names.removeAt(rdm.nextInt(names.length));
+      String name = names.removeAt(rdm.nextInt(names.length)); // On prends un nom aléatoire dans [names] et on l'enlève pour éviter les doublons
       players.add(Player(name: name, isHuman: false));
     }
   }
@@ -96,7 +106,7 @@ class GameState {
     dealCards();
   }
 
-  // Vérifie si le jeu est terminé
+  /// Vérifie si le jeu est terminé
   void checkIfAndGameOver() {
     for (var player in players) {
       if (player.score <= 0) {
@@ -120,6 +130,10 @@ class GameState {
     }
   }
 
+  /// Joue une carte pour le joueur courant
+  /// Prends en paramètre:
+  /// - [player] le joueur qui joue la carte
+  /// - [card] la carte jouée
   void playCard(Player player, Card card) {
     if(player.isHuman) {
       SoundService.playCard(); // Joue un son si le joueur est humain
@@ -129,6 +143,8 @@ class GameState {
     player.hand.remove(card);
   }
 
+  /// Détermine le gagnant du pli courant
+  /// Retourne l'index du joueur gagnant
   int determineTrickWinner() {
     if (currentTrickCards.isEmpty) return currentPlayerIndex;
 
@@ -145,6 +161,8 @@ class GameState {
     return currentTrickPlayerIndices[winnerIndex];
   }
 
+  /// Termine le pli courant et met à jour l'état du jeu
+  /// Attribue le pli au gagnant et réinitialise les cartes jouées
   void completeTrick() {
     int winnerIndex = determineTrickWinner();
     players[winnerIndex].tricksWon++;

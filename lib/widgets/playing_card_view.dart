@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart' hide Card;
 import '../models/card.dart';
 
+/// Widget pour afficher une carte de jeu
+/// Affiche l'image de la carte avec une ombre et un arrondi des coins
+/// A comme attributs:
+/// - [card] : la carte à afficher
+/// - [width] : la largeur de la carte (la hauteur est calculée automatiquement)
 class PlayingCardView extends StatelessWidget {
   final Card card;
   final double width;
@@ -41,6 +46,7 @@ class PlayingCardView extends StatelessWidget {
     );
   }
 
+  /// Affichage de remplacement si l'image de la carte est introuvable
   Widget _buildCardPlaceholder() {
     return Container(
       color: Colors.grey.shade300,

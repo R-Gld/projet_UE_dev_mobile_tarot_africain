@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 enum ThemeMode { system, light, dark }
 
 /// Service pour gérer le thème de l'application
+/// Utilise SharedPreferences pour persister le choix de l'utilisateur
 class ThemeService extends ChangeNotifier {
   static const String _themeKey = 'theme_mode';
   ThemeMode _themeMode = ThemeMode.system;

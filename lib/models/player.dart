@@ -13,6 +13,11 @@ class Player {
   int tricksWon = 0; // Plis gagnés dans le tour actuel
 
   /// Constructeur
+  /// Prends en paramètre:
+  /// - [name] le nom du joueur
+  /// - [isHuman] booléen indiquant si le joueur est humain
+  /// - [score] le score initial (par défaut 13 pour le Roi)
+  /// - [difficulty] la difficulté de l'IA (null pour les humains)
   Player({
     required this.name,
     required this.isHuman,

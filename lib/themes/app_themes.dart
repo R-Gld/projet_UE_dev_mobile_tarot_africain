@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+/// Définitions des thèmes clair et sombre de l'application
 class AppThemes {
   // Couleurs communes
   static const Color primaryGreen = Color(0xFF388E3C);
@@ -81,13 +82,16 @@ class AppThemes {
     ),
   );
 
-  // Couleurs adaptatives pour le fond du jeu
+  /// Couleurs adaptatives pour le fond du jeu
+  /// Prends en paramètre le build [context] et un booléen [isDark]
+  /// qui indique si le thème actuel est sombre
   static Color getGameBackground(BuildContext context, bool isDark) {
-    return isDark
-        ? const Color(0xFF1F1F1F)
-        : Colors.green.shade200;
+    return isDark ? const Color(0xFF1F1F1F) : Colors.green.shade200;
   }
 
+  /// Dégradé adaptatif pour l'écran d'accueil
+  /// Prends en paramètre le build [context] et un booléen [isDark]
+  /// qui indique si le thème actuel est sombre
   static LinearGradient getHomeGradient(BuildContext context, bool isDark) {
     return LinearGradient(
       begin: Alignment.topCenter,

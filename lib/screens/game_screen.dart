@@ -43,6 +43,8 @@ class _GameScreenState extends State<GameScreen> {
     _startNewRound();
   }
 
+  /// Démarre un nouveau tour
+  /// Réinitialise l'état et distribue les cartes
   void _startNewRound() {
     setState(() {
       gameState.dealCards();
@@ -66,6 +68,8 @@ class _GameScreenState extends State<GameScreen> {
     }
   }
 
+  /// Traite la phase d'annonces
+  /// Gère les tours des joueurs pour faire leurs annonces
   void _processBidding() {
     if (bids.length == gameState.numberOfPlayers) {
       setState(() {
@@ -101,6 +105,8 @@ class _GameScreenState extends State<GameScreen> {
     }
   }
 
+  /// Affiche la boîte de dialogue d'annonce pour le joueur humain
+  /// Appelé lors du tour du joueur humain pendant la phase d'annonces
   void _showBidDialog() {
     showDialog(
       context: context,
@@ -126,6 +132,8 @@ class _GameScreenState extends State<GameScreen> {
     );
   }
 
+  /// Traite le prochain coup dans la partie
+  /// Gère la fin du tour, la fin de la partie, et les tours des joueurs
   void _processNextPlay() {
     if (gameState.currentTrick >= gameState.getCardsPerRound()) {
       gameState.updateScores();
@@ -179,6 +187,10 @@ class _GameScreenState extends State<GameScreen> {
     }
   }
 
+  /// Gère la sélection d'une carte par le joueur humain
+  /// Appelé lors du tap sur une carte
+  /// Paramètres:
+  /// - [card] : la carte sélectionnée
   void _onCardTapped(Card card) {
     if (!waitingForHumanPlay) return;
 
@@ -187,6 +199,7 @@ class _GameScreenState extends State<GameScreen> {
     });
   }
 
+  /// Joue la carte sélectionnée par le joueur humain
   void _onPlaySelectedCard() {
     if (selectedCard == null) return;
 
@@ -205,6 +218,9 @@ class _GameScreenState extends State<GameScreen> {
     }
   }
 
+  /// Affiche la boîte de dialogue pour choisir la valeur de l'Excuse
+  /// - [human] : le joueur humain
+  /// - [foolCard] : la carte Excuse jouée
   void _showExcuseValueDialog(Player human, FoolCard foolCard) {
     showDialog(
       context: context,
@@ -228,6 +244,7 @@ class _GameScreenState extends State<GameScreen> {
     );
   }
 
+  /// Affiche la boîte de dialogue de fin de partie
   void _showGameOverDialog() {
     if (gameState.winner!.isHuman) {
       SoundService.playWin();
@@ -268,6 +285,7 @@ class _GameScreenState extends State<GameScreen> {
     );
   }
 
+  /// Retourne le label de la difficulté en français
   String _getDifficultyLabel() {
     switch (widget.difficulty) {
       case DifficultyLevel.easy:
@@ -328,6 +346,12 @@ class _GameScreenState extends State<GameScreen> {
     );
   }
 
+  /// Construire l'effet de glow autour de l'Excuse si elle a une valeur choisie
+  /// Couleurs à 70% d'opacité (via le withAlpha(179)):
+  /// - Vert si l'Excuse vaut 22 (gagner le pli)
+  /// - Rouge si l'Excuse vaut 0 (perdre le pli)
+  /// Paramètres:
+  /// - [card] : la carte à vérifier
   List<BoxShadow> _buildExcuseGlow(Card card) {
     if (card is FoolCard && card.chosenValue != null) {
       return [
@@ -343,6 +367,9 @@ class _GameScreenState extends State<GameScreen> {
     return [];
   }
 
+  /// Construire la zone de jeu principale
+  /// Paramètres:
+  /// - [isDark] : indique si le thème sombre est activé
   Widget _buildGameArea(bool isDark) {
     if (biddingPhase) {
       return Center(
@@ -440,12 +467,14 @@ class _GameScreenState extends State<GameScreen> {
     );
   }
 
+  /// Construire la main du joueur humain
+  /// - [isDark] : indique si le thème sombre est activé
   Widget _buildHumanHand(bool isDark) {
     Player human = gameState.players.firstWhere((p) => p.isHuman);
 
-    if (human.hand.isEmpty) {
+    /*if (human.hand.isEmpty) {
       return const SizedBox(height: 100);
-    }
+    }*/
 
     return Container(
       width: double.infinity,

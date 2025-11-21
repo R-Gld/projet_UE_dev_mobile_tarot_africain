@@ -9,6 +9,14 @@ class ScoreBoard extends StatelessWidget {
   const ScoreBoard({super.key, required this.players});
 
   /// Texte correspondant au rang du score
+  /// - 1 : A
+  /// - 11 : V
+  /// - 12 : C
+  /// - 13 : K
+  /// - Autres : valeur numérique
+  /// Lance une exception si le score est invalide (>13)
+  /// Prends en paramètre [score] : le score du joueur
+  /// Retourne le texte du rang
   String _rankText(int score) {
     if (score > 13) throw Exception("Score invalide: $score");
     if (score == 13) return "K"; // Roi

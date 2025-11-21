@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
-// Dialogue pour choisir la valeur de l'Excuse (0 ou 22)
+/// Dialogue pour choisir la valeur de l'Excuse (0 ou 22)
+/// Appelé lorsque le joueur joue l'Excuse
+/// Retourne la valeur choisie via le callback [onValueSelected]
 class ExcuseValueDialog extends StatelessWidget {
   final Function(int) onValueSelected;
 

@@ -11,7 +11,7 @@ class ThemeSelector extends StatelessWidget {
     final isDark = themeService.isDarkMode(context);
 
     return AlertDialog(
-      title: const Text('Thème de l\'application'),
+      title: const Text("Thème de l'application"),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -55,6 +55,14 @@ class ThemeSelector extends StatelessWidget {
     );
   }
 
+  /// Construire une option de thème
+  /// Prends en paramètre le build [context] et les détails de l'option:
+  /// - [icon] : l'icône à afficher
+  /// - [title] : le titre de l'option
+  /// - [subtitle] : la description de l'option
+  /// - [mode] : le mode de thème associé à l'option
+  /// - [currentMode] : le mode de thème actuellement sélectionné
+  /// - [isDark] : si le thème actuel est sombre
   Widget _buildThemeOption(
       BuildContext context, {
         required IconData icon,

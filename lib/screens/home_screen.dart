@@ -162,6 +162,9 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  /// Bouton pour sélectionner le nombre de joueurs
+  /// [players] Nombre de joueurs (3 ou 4)
+  /// [isDark] Indique si le thème sombre est activé
   Widget _buildPlayerButton(int players, bool isDark) {
     bool isSelected = selectedPlayers == players;
 
