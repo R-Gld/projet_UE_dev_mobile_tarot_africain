@@ -161,7 +161,9 @@ class FoolCard extends Card {
 
   // Définit la valeur de l'Excuse
   void setValue(int value) {
-    assert(value == 0 || value == 22, 'La valeur doit être 0 ou 22');
+    if (value != 0 && value != 22) {
+      throw ArgumentError('La valeur doit être 0 ou 22');
+    }
     chosenValue = value;
   }
 }
