@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+/// Modes de thème disponibles
 enum ThemeMode { system, light, dark }
 
+/// Service pour gérer le thème de l'application
 class ThemeService extends ChangeNotifier {
   static const String _themeKey = 'theme_mode';
   ThemeMode _themeMode = ThemeMode.system;

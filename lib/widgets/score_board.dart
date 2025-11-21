@@ -45,6 +45,7 @@ class ScoreBoard extends StatelessWidget {
                   const SizedBox(height: 5),
 
                   /*
+                  // ancienne gestion des scores avec cartes => Trop gros dans l'affichage / UX pas ouf
                   Container(
                     width: 50,
                     height: 70,

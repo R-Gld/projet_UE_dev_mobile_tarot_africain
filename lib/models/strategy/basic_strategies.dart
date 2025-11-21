@@ -9,7 +9,7 @@ class EasyStrategy extends AIStrategy {
     // Compte les atouts en main.
     int trumpCount = player.hand.where((c) => c.isTrump).length;
 
-    // Estimation très simple : environ 60% des atouts → plis potentiels.
+    // Estimation très simple : environ 60% des atouts -> plis potentiels.
     int estimate = (trumpCount * 0.6).round();
 
     // Ajoute un léger bruit aléatoire pour rendre l’IA imprévisible.
@@ -30,7 +30,7 @@ class EasyStrategy extends AIStrategy {
     List<Card> hand = List.from(player.hand);
     if (hand.isEmpty) return player.hand[0];
 
-    // Mélange aléatoire → stratégie totalement basique.
+    // Mélange aléatoire -> stratégie totalement basique.
     hand.shuffle(random);
     return hand[0];
   }

@@ -7,16 +7,17 @@ enum CardSuit {
 
 // Classe abstraite de base pour toutes les cartes
 abstract class Card {
-  // Indique si c'est un atout (surpasse les cartes ordinaires)
+  // Indique si c'est un atout
   bool get isTrump;
 
-  // Indique si c'est l'Excuse (joker spécial)
+  // Indique si c'est l'Excuse
   bool get isFool;
 
-  // Chemin vers l'image de la carte (inspiré de lib/cards/card.dart)
+  // Chemin vers l'image de la carte
   String get imagePath;
 
   // Chemin vers l'image du dos de carte (commun à toutes les cartes)
+  // pas utilisé actuellement
   String get backImagePath => 'assets/images/cards/CaJ-TaroTv1-Dos.png';
 
   // Compare deux cartes pour déterminer laquelle gagne
@@ -26,7 +27,6 @@ abstract class Card {
   String get displayName;
 }
 
-// Carte ordinaire (2 à As dans les 4 couleurs)
 class OrdinaryCard extends Card {
   final CardSuit suit;
   final int rank; // 2 à 14 (As = 14)
@@ -41,7 +41,6 @@ class OrdinaryCard extends Card {
 
   @override
   String get imagePath {
-    // Format inspiré de lib/cards/ordinary_card.dart
     String colorLetter = switch(suit) {
       CardSuit.hearts => 'C',    // Coeur
       CardSuit.diamonds => 'K',  // Carreau
@@ -52,7 +51,7 @@ class OrdinaryCard extends Card {
     String valueLetter = switch(rank) {
       14 => 'A',  // As
       11 => 'V',  // Valet
-      12 => 'C',  // Cavalier (correspond à Dame dans le tarot)
+      12 => 'C',  // Cavalier (la dame dans un jeu normal)
       13 => 'R',  // Roi
       _ => rank.toString(),
     };

@@ -5,8 +5,8 @@ import 'player.dart';
 
 // État du jeu complet
 class GameState {
-  final int numberOfPlayers;
-  late List<Player> players;
+  final int numberOfPlayers; // 3 ou 4
+  late List<Player> players; // Liste des joueurs
   List<Card> deck = [];
   int currentRound = 1; // 1 à 5
   int currentTrick = 0; // Pli actuel dans le tour
@@ -96,23 +96,17 @@ class GameState {
     dealCards();
   }
 
-  /// Termine le jeu et détermine le gagnant
-  void _endGame() {
-    gameOver = true;
-    // Le gagnant est celui avec le plus de points
-    winner = players.reduce((a, b) => a.score > b.score ? a : b);
-  }
-
-  /// Vérifie si le jeu est terminé
-  void checkGameOver() {
+  // Vérifie si le jeu est terminé
+  void checkIfAndGameOver() {
     for (var player in players) {
       if (player.score <= 0) {
-        _endGame();
+        gameOver = true;
+        // Le gagnant est celui avec le plus de points
+        winner = players.reduce((a, b) => a.score > b.score ? a : b);
         return;
       }
     }
   }
-
 
   /// Met à jour les scores des joueurs à la fin du tour
   void updateScores() {
@@ -128,7 +122,7 @@ class GameState {
 
   void playCard(Player player, Card card) {
     if(player.isHuman) {
-      SoundService.playCard();
+      SoundService.playCard(); // Joue un son si le joueur est humain
     }
     currentTrickCards.add(card);
     currentTrickPlayerIndices.add(players.indexOf(player));
@@ -141,8 +135,6 @@ class GameState {
     int winnerIndex = 0;
     Card winningCard = currentTrickCards[0];
 
-    // Avec uniquement Atouts et Excuse, l'Atout le plus fort gagne
-    // L'Excuse ne gagne jamais (compareTo retourne toujours -1)
     for (int i = 1; i < currentTrickCards.length; i++) {
       if (currentTrickCards[i].compareTo(winningCard) > 0) {
         winningCard = currentTrickCards[i];
