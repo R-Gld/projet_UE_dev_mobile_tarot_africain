@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../services/theme_service.dart' as theme_svc;
+import '../services/theme_service.dart' as own_theme_service;
 
 class ThemeSelector extends StatelessWidget {
   const ThemeSelector({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final themeService = Provider.of<theme_svc.ThemeService>(context);
+    final themeService = Provider.of<own_theme_service.ThemeService>(context);
     final isDark = themeService.isDarkMode(context);
 
     return AlertDialog(
@@ -20,7 +20,7 @@ class ThemeSelector extends StatelessWidget {
             icon: Icons.brightness_auto,
             title: 'Système',
             subtitle: 'Suit les paramètres du système',
-            mode: theme_svc.ThemeMode.system,
+            mode: own_theme_service.ThemeMode.system,
             currentMode: themeService.themeMode,
             isDark: isDark,
           ),
@@ -30,7 +30,7 @@ class ThemeSelector extends StatelessWidget {
             icon: Icons.light_mode,
             title: 'Clair',
             subtitle: 'Thème lumineux',
-            mode: theme_svc.ThemeMode.light,
+            mode: own_theme_service.ThemeMode.light,
             currentMode: themeService.themeMode,
             isDark: isDark,
           ),
@@ -40,7 +40,7 @@ class ThemeSelector extends StatelessWidget {
             icon: Icons.dark_mode,
             title: 'Sombre',
             subtitle: 'Thème sombre',
-            mode: theme_svc.ThemeMode.dark,
+            mode: own_theme_service.ThemeMode.dark,
             currentMode: themeService.themeMode,
             isDark: isDark,
           ),
@@ -60,12 +60,12 @@ class ThemeSelector extends StatelessWidget {
         required IconData icon,
         required String title,
         required String subtitle,
-        required theme_svc.ThemeMode mode,
-        required theme_svc.ThemeMode currentMode,
+        required own_theme_service.ThemeMode mode,
+        required own_theme_service.ThemeMode currentMode,
         required bool isDark,
       }) {
     final isSelected = currentMode == mode;
-    final themeService = Provider.of<theme_svc.ThemeService>(context, listen: false);
+    final themeService = Provider.of<own_theme_service.ThemeService>(context, listen: false);
 
     return InkWell(
       onTap: () {
