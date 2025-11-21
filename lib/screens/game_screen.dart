@@ -19,7 +19,7 @@ class GameScreen extends StatefulWidget {
   const GameScreen({
     super.key,
     required this.numberOfPlayers,
-    this.difficulty = DifficultyLevel.medium,
+    this.difficulty = DifficultyLevel.expert,
   });
 
   @override
