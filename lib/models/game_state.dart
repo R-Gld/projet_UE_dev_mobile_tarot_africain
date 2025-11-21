@@ -105,21 +105,14 @@ class GameState {
 
   /// Vérifie si le jeu est terminé
   void checkGameOver() {
-    // Vérifier si quelqu'un a atteint 0 ou moins
-    Player? loser;
     for (var player in players) {
       if (player.score <= 0) {
-        loser = player;
-        break;
+        _endGame();
+        return;
       }
     }
-
-    if (loser != null) {
-      gameOver = true;
-      // Le gagnant est celui avec le plus de points
-      winner = players.reduce((a, b) => a.score > b.score ? a : b);
-    }
   }
+
 
   /// Met à jour les scores des joueurs à la fin du tour
   void updateScores() {

@@ -430,7 +430,6 @@ class _GameScreenState extends State<GameScreen> {
                     ),
                     child: PlayingCardView(
                       card: card,
-                      showFront: true,
                       width: 70,
                     ),
                   ),
@@ -493,8 +492,6 @@ class _GameScreenState extends State<GameScreen> {
                       ),
                       child: PlayingCardView(
                         card: card,
-                        showFront: !gameState.isLastRound ||
-                            !gameState.showingCardsBeforeBid,
                         width: 70,
                       ),
                     ),
