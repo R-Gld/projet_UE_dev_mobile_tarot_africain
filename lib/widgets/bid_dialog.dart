@@ -19,6 +19,10 @@ class BidDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     int sumBids = existingBids.fold(0, (a, b) => a + b);
 
+    if (sumBids == totalCards) {
+      throw Exception('État invalide : la somme des annonces existantes ne peut pas égaler le total des cartes.');
+    }
+
     return AlertDialog(
       title: const Text('Faites votre annonce'),
       content: Column(
@@ -53,16 +57,7 @@ class BidDialog extends StatelessWidget {
                 child: Text('$index'),
               );
             }),
-          ),
-          if ((sumBids) == totalCards)
-            const Padding(
-              padding: EdgeInsets.only(top: 10),
-              child: Text(
-                'La somme des annonces ne peut pas égaler le total !',
-                style: TextStyle(color: Colors.red, fontSize: 12),
-                textAlign: TextAlign.center,
-              ),
-            ),
+          )
         ],
       ),
     );
