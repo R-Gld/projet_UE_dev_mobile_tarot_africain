@@ -95,7 +95,6 @@ class TrumpCard extends Card {
 
   @override
   String get imagePath {
-    // Format inspiré de lib/cards/trump_card.dart
     return 'assets/images/cards/CaJ-TaroTv1-${value}AT.png';
   }
 
