@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart' hide Card;
 import 'package:provider/provider.dart';
-import 'package:projet_dev_mobile/services/sound_service.dart';
+import '../services/sound_service.dart';
 import '../models/game_state.dart';
 import '../models/ai_player.dart';
 import '../models/strategy/ai_strategy.dart';

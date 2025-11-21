@@ -1,4 +1,4 @@
-import 'package:projet_dev_mobile/models/strategy/ai_strategy.dart';
+import 'strategy/ai_strategy.dart';
 
 import 'card.dart';
 
