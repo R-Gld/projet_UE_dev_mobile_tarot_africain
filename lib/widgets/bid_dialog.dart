@@ -44,9 +44,7 @@ class BidDialog extends StatelessWidget {
             children: List.generate(maxBid + 1, (index) {
               bool isInvalid = (sumBids + index) == totalCards;
               return ElevatedButton(
-                onPressed: isInvalid
-                    ? null
-                    : () {
+                onPressed: isInvalid ? null : () {
                   Navigator.pop(context);
                   onBidSelected(index);
                 },
