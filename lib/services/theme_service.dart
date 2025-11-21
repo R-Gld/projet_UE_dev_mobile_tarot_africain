@@ -17,13 +17,10 @@ class ThemeService extends ChangeNotifier {
   Future<void> _loadThemeMode() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final themeModeString = prefs.getString(_themeKey);
+      final savedIndex = prefs.getInt(_themeKey);
 
-      if (themeModeString != null) {
-        _themeMode = ThemeMode.values.firstWhere(
-              (mode) => mode.toString() == themeModeString,
-          orElse: () => ThemeMode.system,
-        );
+      if (savedIndex != null && savedIndex >= 0 && savedIndex < ThemeMode.values.length) {
+        _themeMode = ThemeMode.values[savedIndex];
         notifyListeners();
       }
     } catch (e) {
@@ -35,7 +32,7 @@ class ThemeService extends ChangeNotifier {
   Future<void> _saveThemeMode() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(_themeKey, _themeMode.toString());
+      await prefs.setInt(_themeKey, _themeMode.index);
     } catch (e) {
       debugPrint('Erreur lors de la sauvegarde du thème: $e');
     }
