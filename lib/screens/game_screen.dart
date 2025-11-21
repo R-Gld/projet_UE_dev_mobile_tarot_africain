@@ -129,7 +129,7 @@ class _GameScreenState extends State<GameScreen> {
   void _processNextPlay() {
     if (gameState.currentTrick >= gameState.getCardsPerRound()) {
       gameState.updateScores();
-      gameState.checkGameOver();
+      gameState.checkIfAndGameOver();
 
       if (gameState.gameOver) {
         Future.delayed(const Duration(milliseconds: 500), () {
@@ -272,8 +272,6 @@ class _GameScreenState extends State<GameScreen> {
     switch (widget.difficulty) {
       case DifficultyLevel.easy:
         return 'Facile';
-      case DifficultyLevel.medium:
-        return 'Moyen';
       case DifficultyLevel.hard:
         return 'Difficile';
       case DifficultyLevel.expert:
