@@ -20,7 +20,7 @@ abstract class Card {
   String get backImagePath => 'assets/images/cards/CaJ-TaroTv1-Dos.png';
 
   // Compare deux cartes pour déterminer laquelle gagne
-  int compareTo(Card other, {CardSuit? leadSuit});
+  int compareTo(Card other);
 
   // Nom d'affichage de la carte
   String get displayName;
@@ -61,20 +61,9 @@ class OrdinaryCard extends Card {
   }
 
   @override
-  int compareTo(Card other, {CardSuit? leadSuit}) {
+  int compareTo(Card other) {
     if (other.isFool) return 1;
     if (other.isTrump) return -1;
-
-    if (other is OrdinaryCard) {
-      if (leadSuit != null && suit != leadSuit) return -1;
-      if (leadSuit != null && other.suit != leadSuit) return 1;
-
-      if (suit == other.suit) {
-        return rank.compareTo(other.rank);
-      }
-
-      return suit == leadSuit ? 1 : -1;
-    }
 
     return -1;
   }
@@ -112,19 +101,15 @@ class TrumpCard extends Card {
   }
 
   @override
-  int compareTo(Card other, {CardSuit? leadSuit}) {
+  int compareTo(Card other) {
     if (other.isFool) {
       // Comparer avec la valeur de l'Excuse (0 ou 22)
-      if (other is FoolCard && other.chosenValue != null) {
-        return value.compareTo(other.chosenValue!);
-      }
+      if (other is FoolCard && other.chosenValue != null) return value.compareTo(other.chosenValue!);
       return 1; // Par défaut, l'atout gagne si l'Excuse n'a pas de valeur
     }
-    if (!other.isTrump) return 1;
 
-    if (other is TrumpCard) {
-      return value.compareTo(other.value);
-    }
+    if (!other.isTrump) return 1;
+    if (other is TrumpCard) return value.compareTo(other.value);
 
     return 1;
   }
@@ -152,7 +137,7 @@ class FoolCard extends Card {
   }
 
   @override
-  int compareTo(Card other, {CardSuit? leadSuit}) {
+  int compareTo(Card other) {
     // Si la valeur n'est pas encore choisie, l'Excuse perd par défaut
     if (chosenValue == null) return -1;
 

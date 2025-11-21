@@ -144,8 +144,7 @@ class GameState {
     // Avec uniquement Atouts et Excuse, l'Atout le plus fort gagne
     // L'Excuse ne gagne jamais (compareTo retourne toujours -1)
     for (int i = 1; i < currentTrickCards.length; i++) {
-      // Comparer sans leadSuit car pas de cartes ordinaires
-      if (currentTrickCards[i].compareTo(winningCard, leadSuit: null) > 0) {
+      if (currentTrickCards[i].compareTo(winningCard) > 0) {
         winningCard = currentTrickCards[i];
         winnerIndex = i;
       }

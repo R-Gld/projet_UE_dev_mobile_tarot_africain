@@ -44,7 +44,7 @@ abstract class AIStrategy {
   bool canWinTrick(Card card, GameState gameState) {
     Card? currentWinner = getCurrentWinningCard(gameState);
     if (currentWinner == null) return true;
-    return card.compareTo(currentWinner, leadSuit: null) > 0;
+    return card.compareTo(currentWinner) > 0;
   }
 }
 

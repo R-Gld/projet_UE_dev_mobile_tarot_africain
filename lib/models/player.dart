@@ -35,14 +35,6 @@ class Player {
         return a.value.compareTo(b.value);
       }
 
-      if (a is OrdinaryCard && b is OrdinaryCard) {
-        // Trier par couleur puis par rang décroissant
-        if (a.suit != b.suit) {
-          return a.suit.index.compareTo(b.suit.index);
-        }
-        return b.rank.compareTo(a.rank); // Décroissant
-      }
-
       return 0;
     });
   }
