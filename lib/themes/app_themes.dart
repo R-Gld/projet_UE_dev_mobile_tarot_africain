@@ -2,20 +2,36 @@ import 'package:flutter/material.dart';
 
 /// Définitions des thèmes clair et sombre de l'application
 class AppThemes {
-  // Couleurs communes
+  // ========== COULEURS PRIMAIRES ==========
+  // Changez cette couleur pour modifier la couleur primaire de toute l'app
+  static const MaterialColor primaryColor = Colors.purple;
+
+  // Variations de la couleur primaire
+  static Color get primary50 => primaryColor.shade50;
+  static Color get primary100 => primaryColor.shade100;
+  static Color get primary200 => primaryColor.shade200;
+  static Color get primary300 => primaryColor.shade300;
+  static Color get primary400 => primaryColor.shade400;
+  static Color get primary500 => primaryColor.shade500;
+  static Color get primary600 => primaryColor.shade600;
+  static Color get primary700 => primaryColor.shade700;
+  static Color get primary800 => primaryColor.shade800;
+  static Color get primary900 => primaryColor.shade900;
+
+  // Couleurs secondaires (actuellement inutilisées mais prêtes pour extension)
   static const Color primaryGreen = Color(0xFF388E3C);
   static const Color primaryGreenDark = Color(0xFF2E7D32);
 
-  // Thème clair
+  // ========== THÈME CLAIR ==========
   static ThemeData lightTheme = ThemeData(
     useMaterial3: true,
     brightness: Brightness.light,
-    primarySwatch: Colors.purple,
+    primarySwatch: primaryColor,
     primaryColor: primaryGreen,
     scaffoldBackgroundColor: Colors.white,
 
     appBarTheme: AppBarTheme(
-      backgroundColor: Colors.purple.shade700,
+      backgroundColor: primary700,
       foregroundColor: Colors.white,
       elevation: 2,
     ),
@@ -30,7 +46,7 @@ class AppThemes {
 
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.purple,
+        backgroundColor: primaryColor,
         foregroundColor: Colors.white,
         elevation: 3,
       ),
@@ -44,11 +60,11 @@ class AppThemes {
     ),
   );
 
-  // Thème sombre
+  // ========== THÈME SOMBRE ==========
   static ThemeData darkTheme = ThemeData(
     useMaterial3: true,
     brightness: Brightness.dark,
-    primarySwatch: Colors.purple,
+    primarySwatch: primaryColor,
     primaryColor: primaryGreen,
     scaffoldBackgroundColor: const Color(0xFF121212),
 
@@ -68,7 +84,7 @@ class AppThemes {
 
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.purple.shade700,
+        backgroundColor: primary700,
         foregroundColor: Colors.white,
         elevation: 3,
       ),
@@ -82,29 +98,50 @@ class AppThemes {
     ),
   );
 
-  /// Couleurs adaptatives pour le fond du jeu
-  /// Prends en paramètre le build [context] et un booléen [isDark]
-  /// qui indique si le thème actuel est sombre
+  // ========== COULEURS ADAPTATIVES ==========
+
+  /// Couleur de fond pour le jeu
   static Color getGameBackground(BuildContext context, bool isDark) {
-    return isDark ? const Color(0xFF1F1F1F) : Colors.purple.shade200;
+    return isDark ? const Color(0xFF1F1F1F) : primary200;
   }
 
-  /// Dégradé adaptatif pour l'écran d'accueil
-  /// Prends en paramètre le build [context] et un booléen [isDark]
-  /// qui indique si le thème actuel est sombre
+  /// Dégradé pour l'écran d'accueil
   static LinearGradient getHomeGradient(BuildContext context, bool isDark) {
     return LinearGradient(
       begin: Alignment.topCenter,
       end: Alignment.bottomCenter,
       colors: isDark
-          ? [
-            Colors.purple.shade900,
-            Colors.purple.shade800,
-          ]
-          : [
-            Colors.purple.shade700,
-            Colors.purple.shade300,
-      ],
+          ? [primary900, primary800]
+          : [primary700, primary300],
     );
+  }
+
+  /// Couleur pour le container de la zone de jeu (joueur en cours)
+  static Color getPlayerAreaActive(bool isDark) {
+    return isDark ? primary800 : primary300;
+  }
+
+  /// Couleur pour le container de la zone de jeu (joueur en attente)
+  static Color getPlayerAreaInactive(bool isDark) {
+    return isDark ? primary900 : primary200;
+  }
+
+  /// Couleur pour les bordures de sélection
+  static Color get selectionBorder => primaryColor;
+
+  /// Couleur pour les textes importants
+  static Color get importantText => primary700;
+
+  /// Couleur pour les overlays semi-transparents (mode clair)
+  static Color get overlayLight => Colors.white.withAlpha(230);
+
+  /// Couleur pour les overlays semi-transparents (mode sombre)
+  static Color get overlayDark => Colors.white.withAlpha(204);
+
+  /// Couleur pour les overlays très transparents
+  static Color overlayVeryLight(bool isDark) {
+    return isDark
+        ? Colors.white.withAlpha(26)
+        : Colors.white.withAlpha(51);
   }
 }

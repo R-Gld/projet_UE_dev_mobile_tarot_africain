@@ -107,7 +107,7 @@ class GameState {
   }
 
   /// Vérifie si le jeu est terminé
-  void checkIfAndGameOver() {
+  void evaluateGameEnd() {
     for (var player in players) {
       if (player.score <= 0) {
         gameOver = true;

@@ -86,6 +86,7 @@ class _GameScreenState extends State<GameScreen> {
       _showBidDialog();
     } else {
       Future.delayed(const Duration(milliseconds: 500), () {
+        if(!mounted) return; // check si le widget est toujours là
         int bid = aiPlayer.makeBid(
           currentPlayer,
           gameState.getCardsPerRound(),
@@ -137,10 +138,11 @@ class _GameScreenState extends State<GameScreen> {
   void _processNextPlay() {
     if (gameState.currentTrick >= gameState.getCardsPerRound()) {
       gameState.updateScores();
-      gameState.checkIfAndGameOver();
+      gameState.evaluateGameEnd();
 
       if (gameState.gameOver) {
         Future.delayed(const Duration(milliseconds: 500), () {
+          if(!mounted) return; // check si le widget est toujours là
           _showGameOverDialog();
         });
         return;
@@ -154,6 +156,7 @@ class _GameScreenState extends State<GameScreen> {
 
     if (gameState.currentTrickCards.length == gameState.numberOfPlayers) {
       Future.delayed(const Duration(seconds: 2), () {
+        if(!mounted) return; // check si le widget est toujours là
         setState(() {
           gameState.completeTrick();
         });
@@ -171,6 +174,7 @@ class _GameScreenState extends State<GameScreen> {
       });
     } else {
       Future.delayed(const Duration(milliseconds: 800), () {
+        if(!mounted) return; // check si le widget est toujours là
         Card card = aiPlayer.chooseCard(currentPlayer, gameState);
 
         if (card.isFool && card is FoolCard) {

@@ -145,17 +145,11 @@ class FoolCard extends Card {
   /// Retourne un entier négatif si l'Excuse vaut 0 (perd toujours) ou si la valeur n'est pas choisie
   /// Paramètre [other] la carte à comparer, non utilisé ici
   @override
-  int compareTo(Card other) { // Évidement optimisable, mais le choix est fait ici de garder une clareté maximale
-    // Si la valeur n'est pas encore choisie, l'Excuse perd par défaut
-    if (chosenValue == null) return -1;
-
-    // Si l'Excuse vaut 0, elle perd toujours
-    if (chosenValue == 0) return -1;
-
-    // Si l'Excuse vaut 22, elle gagne toujours
-    if (chosenValue == 22) return 1;
-
-    return -1;
+  int compareTo(Card other) {
+    if (chosenValue == 0) return -1; // Si l'Excuse vaut 0, elle perd toujours
+    if (chosenValue == 22) return 1; // Si l'Excuse vaut 22, elle gagne toujours
+    if (chosenValue == null) throw StateError("La valeur de l'Excuse n'a pas été choisie.");
+    throw ArgumentError("La valeur de l'Excuse doit être 0 ou 22 (valeur actuelle: '$chosenValue')");
   }
 
   @override

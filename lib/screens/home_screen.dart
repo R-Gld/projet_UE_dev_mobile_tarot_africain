@@ -143,7 +143,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           vertical: 20,
                         ),
                         backgroundColor: Colors.white,
-                        foregroundColor: Colors.purple.shade700,
+                        foregroundColor: AppThemes.primary700,
                         disabledBackgroundColor: Colors.grey.shade400,
                         disabledForegroundColor: Colors.grey.shade600,
                         shape: RoundedRectangleBorder(
@@ -163,8 +163,6 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   /// Bouton pour sélectionner le nombre de joueurs
-  /// [players] Nombre de joueurs (3 ou 4)
-  /// [isDark] Indique si le thème sombre est activé
   Widget _buildPlayerButton(int players, bool isDark) {
     bool isSelected = selectedPlayers == players;
 
@@ -181,7 +179,7 @@ class _HomeScreenState extends State<HomeScreen> {
         decoration: BoxDecoration(
           color: isSelected
               ? Colors.white
-              : (isDark ? Colors.white.withAlpha(204) : Colors.white.withAlpha(230)),
+              : (isDark ? AppThemes.overlayDark : AppThemes.overlayLight),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: isSelected ? Colors.amber : Colors.transparent,
@@ -201,7 +199,7 @@ class _HomeScreenState extends State<HomeScreen> {
             Icon(
               Icons.people,
               size: 50,
-              color: Colors.purple.shade700,
+              color: AppThemes.primary700,
             ),
             const SizedBox(height: 3),
             Text(
@@ -209,7 +207,7 @@ class _HomeScreenState extends State<HomeScreen> {
               style: TextStyle(
                 fontSize: 25,
                 fontWeight: FontWeight.bold,
-                color: Colors.purple.shade700,
+                color: AppThemes.primary700,
               ),
             ),
             Text(
