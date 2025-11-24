@@ -138,6 +138,13 @@ class GameState {
     if(player.isHuman) {
       SoundService.playCard(); // Joue un son si le joueur est humain
     }
+
+    if (card is FoolCard) {
+      if (card.chosenValue == null) {
+        throw Exception("La valeur de l'Excuse n'a pas été choisie.");
+      }
+    }
+
     currentTrickCards.add(card);
     currentTrickPlayerIndices.add(players.indexOf(player));
     player.hand.remove(card);

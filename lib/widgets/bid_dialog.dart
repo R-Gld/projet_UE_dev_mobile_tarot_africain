@@ -56,7 +56,7 @@ class BidDialog extends StatelessWidget {
                   onBidSelected(index);
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: isInvalid ? Colors.grey : Colors.green,
+                  backgroundColor: isInvalid ? Colors.grey : Colors.purple,
                   foregroundColor: Colors.white,
                 ),
                 child: Text('$index'),

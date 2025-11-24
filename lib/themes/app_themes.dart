@@ -10,12 +10,12 @@ class AppThemes {
   static ThemeData lightTheme = ThemeData(
     useMaterial3: true,
     brightness: Brightness.light,
-    primarySwatch: Colors.green,
+    primarySwatch: Colors.purple,
     primaryColor: primaryGreen,
     scaffoldBackgroundColor: Colors.white,
 
     appBarTheme: AppBarTheme(
-      backgroundColor: Colors.green.shade700,
+      backgroundColor: Colors.purple.shade700,
       foregroundColor: Colors.white,
       elevation: 2,
     ),
@@ -30,7 +30,7 @@ class AppThemes {
 
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.green,
+        backgroundColor: Colors.purple,
         foregroundColor: Colors.white,
         elevation: 3,
       ),
@@ -38,7 +38,7 @@ class AppThemes {
 
     colorScheme: ColorScheme.light(
       primary: primaryGreen,
-      secondary: Colors.greenAccent.shade400,
+      secondary: Colors.purpleAccent.shade400,
       surface: Colors.white,
       error: Colors.red.shade400,
     ),
@@ -48,7 +48,7 @@ class AppThemes {
   static ThemeData darkTheme = ThemeData(
     useMaterial3: true,
     brightness: Brightness.dark,
-    primarySwatch: Colors.green,
+    primarySwatch: Colors.purple,
     primaryColor: primaryGreen,
     scaffoldBackgroundColor: const Color(0xFF121212),
 
@@ -68,7 +68,7 @@ class AppThemes {
 
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.green.shade700,
+        backgroundColor: Colors.purple.shade700,
         foregroundColor: Colors.white,
         elevation: 3,
       ),
@@ -76,7 +76,7 @@ class AppThemes {
 
     colorScheme: ColorScheme.dark(
       primary: primaryGreen,
-      secondary: Colors.greenAccent.shade700,
+      secondary: Colors.purpleAccent.shade700,
       surface: const Color(0xFF1E1E1E),
       error: Colors.red.shade300,
     ),
@@ -86,7 +86,7 @@ class AppThemes {
   /// Prends en paramètre le build [context] et un booléen [isDark]
   /// qui indique si le thème actuel est sombre
   static Color getGameBackground(BuildContext context, bool isDark) {
-    return isDark ? const Color(0xFF1F1F1F) : Colors.green.shade200;
+    return isDark ? const Color(0xFF1F1F1F) : Colors.purple.shade200;
   }
 
   /// Dégradé adaptatif pour l'écran d'accueil
@@ -98,12 +98,12 @@ class AppThemes {
       end: Alignment.bottomCenter,
       colors: isDark
           ? [
-        const Color(0xFF1B5E20),
-        const Color(0xFF2E7D32),
-      ]
+            Colors.purple.shade900,
+            Colors.purple.shade800,
+          ]
           : [
-        Colors.green.shade700,
-        Colors.green.shade300,
+            Colors.purple.shade700,
+            Colors.purple.shade300,
       ],
     );
   }

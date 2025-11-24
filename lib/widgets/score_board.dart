@@ -64,7 +64,7 @@ class ScoreBoard extends StatelessWidget {
                       border: Border.all(
                         color: player.score <= 0
                             ? Colors.red
-                            : (player.isHuman ? Colors.blue : Colors.grey),
+                            : (player.isHuman ? Colors.purple : Colors.grey),
                         width: player.isHuman ? 2 : 1,
                       ),
                     ),
@@ -87,7 +87,7 @@ class ScoreBoard extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: player.score <= 0
                           ? Colors.red.shade300
-                          : Colors.green.shade300,
+                          : Colors.purple.shade300,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Text(

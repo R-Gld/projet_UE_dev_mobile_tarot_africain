@@ -143,7 +143,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           vertical: 20,
                         ),
                         backgroundColor: Colors.white,
-                        foregroundColor: Colors.green.shade700,
+                        foregroundColor: Colors.purple.shade700,
                         disabledBackgroundColor: Colors.grey.shade400,
                         disabledForegroundColor: Colors.grey.shade600,
                         shape: RoundedRectangleBorder(
@@ -201,7 +201,7 @@ class _HomeScreenState extends State<HomeScreen> {
             Icon(
               Icons.people,
               size: 50,
-              color: Colors.green.shade700,
+              color: Colors.purple.shade700,
             ),
             const SizedBox(height: 3),
             Text(
@@ -209,7 +209,7 @@ class _HomeScreenState extends State<HomeScreen> {
               style: TextStyle(
                 fontSize: 25,
                 fontWeight: FontWeight.bold,
-                color: Colors.green.shade700,
+                color: Colors.purple.shade700,
               ),
             ),
             Text(

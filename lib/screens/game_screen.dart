@@ -327,7 +327,7 @@ class _GameScreenState extends State<GameScreen> {
             .of(context)
             .appBarTheme
             .backgroundColor
-            : Colors.green.shade700,
+            : Colors.purple.shade700,
         foregroundColor: Colors.white,
       ),
       body: SafeArea(
@@ -357,7 +357,7 @@ class _GameScreenState extends State<GameScreen> {
       return [
         BoxShadow(
           color: card.chosenValue == 22
-              ? Colors.green.withAlpha(179)
+              ? Colors.purple.withAlpha(179)
               : Colors.red.withAlpha(179),
           blurRadius: 20,
           spreadRadius: 5,
@@ -401,7 +401,7 @@ class _GameScreenState extends State<GameScreen> {
                         ? FontWeight.bold
                         : FontWeight.normal,
                     color: idx == biddingPlayerIndex
-                        ? Colors.green
+                        ? Colors.purple
                         : (isDark ? Colors.white70 : Colors.black),
                   ),
                 ),
@@ -479,8 +479,8 @@ class _GameScreenState extends State<GameScreen> {
     return Container(
       width: double.infinity,
       color: waitingForHumanPlay
-          ? (isDark ? Colors.green.shade800 : Colors.green.shade300)
-          : (isDark ? Colors.green.shade900 : Colors.green.shade200),
+          ? (isDark ? Colors.purple.shade800 : Colors.purple.shade300)
+          : (isDark ? Colors.purple.shade900 : Colors.purple.shade200),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -513,7 +513,7 @@ class _GameScreenState extends State<GameScreen> {
                       ),
                       decoration: BoxDecoration(
                         border: isSelected
-                            ? Border.all(color: Colors.blue, width: 3)
+                            ? Border.all(color: Colors.purple, width: 3)
                             : null,
                         borderRadius: BorderRadius.circular(8),
                       ),
@@ -539,7 +539,7 @@ class _GameScreenState extends State<GameScreen> {
                 label: const Text(
                     'Jouer la carte', style: TextStyle(fontSize: 15)),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue,
+                  backgroundColor: Colors.purple,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(
                       horizontal: 20, vertical: 10),

@@ -84,11 +84,11 @@ class ThemeSelector extends StatelessWidget {
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: isSelected
-              ? (isDark ? Colors.green.shade900 : Colors.green.shade100)
+              ? (isDark ? Colors.purple.shade900 : Colors.purple.shade100)
               : Colors.transparent,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isSelected ? Colors.green : Colors.grey.shade300,
+            color: isSelected ? Colors.purple : Colors.grey.shade300,
             width: isSelected ? 2 : 1,
           ),
         ),
@@ -98,13 +98,13 @@ class ThemeSelector extends StatelessWidget {
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
                 color: isSelected
-                    ? Colors.green.withAlpha(51)
+                    ? Colors.purple.withAlpha(51)
                     : Colors.grey.withAlpha(26),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Icon(
                 icon,
-                color: isSelected ? Colors.green : Colors.grey.shade600,
+                color: isSelected ? Colors.purple : Colors.grey.shade600,
               ),
             ),
             const SizedBox(width: 12),
@@ -132,7 +132,7 @@ class ThemeSelector extends StatelessWidget {
             if (isSelected)
               const Icon(
                 Icons.check_circle,
-                color: Colors.green,
+                color: Colors.purple,
               ),
           ],
         ),
