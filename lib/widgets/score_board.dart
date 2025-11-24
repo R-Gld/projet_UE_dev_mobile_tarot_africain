@@ -31,79 +31,76 @@ class ScoreBoard extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Provider.of<ThemeService>(context).isDarkMode(context);
     return Container(
+      width: double.infinity,
       color: isDark ? Colors.grey.shade800 : Colors.grey.shade200,
       padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 5),
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: players.map((player) {
-            String rankText = _rankText(player.score);
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: players.map((player) {
+          String rankText = _rankText(player.score);
 
-            return Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: Column(
-                children: [
-                  Text(
-                    player.name,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: player.isHuman ? FontWeight.bold : FontWeight.normal,
-                    ),
-                    overflow: TextOverflow.ellipsis,
+          return Expanded(
+            child: Column(
+              children: [
+                Text(
+                  player.name,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: player.isHuman ? FontWeight.bold : FontWeight.normal,
                   ),
-                  const SizedBox(height: 5),
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: 5),
 
-                  /*
-                  // ancienne gestion des scores avec cartes => Trop gros dans l'affichage / UX pas ouf
-                  Container(
-                    width: 50,
-                    height: 70,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(6),
-                      border: Border.all(
-                        color: player.score <= 0
-                            ? Colors.red
-                            : (player.isHuman ? Colors.purple : Colors.grey),
-                        width: player.isHuman ? 2 : 1,
-                      ),
-                    ),
-                    alignment: Alignment.center,
-                    child: Text(
-                      rankText,
-                      style: const TextStyle(
-                        fontSize: 32,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black,
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 3),*/
-
-                  // Score numérique en dessous
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                    decoration: BoxDecoration(
+                /*
+                // ancienne gestion des scores avec cartes => Trop gros dans l'affichage / UX pas ouf
+                Container(
+                  width: 50,
+                  height: 70,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(6),
+                    border: Border.all(
                       color: player.score <= 0
-                          ? Colors.red.shade300
-                          : AppThemes.primaryColor.shade300,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Text(
-                      rankText,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                      ),
+                          ? Colors.red
+                          : (player.isHuman ? Colors.purple : Colors.grey),
+                      width: player.isHuman ? 2 : 1,
                     ),
                   ),
-                ],
-              ),
-            );
-          }).toList(),
-        ),
+                  alignment: Alignment.center,
+                  child: Text(
+                    rankText,
+                    style: const TextStyle(
+                      fontSize: 32,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 3),*/
+
+                // Score numérique en dessous
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: player.score <= 0
+                        ? Colors.red.shade300
+                        : AppThemes.primaryColor.shade300,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text(
+                    rankText,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        }).toList(),
       ),
     );
   }

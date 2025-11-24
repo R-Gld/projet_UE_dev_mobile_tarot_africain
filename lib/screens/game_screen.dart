@@ -84,7 +84,8 @@ class _GameScreenState extends State<GameScreen> {
     Player currentPlayer = gameState.players[biddingPlayerIndex];
 
     if (currentPlayer.isHuman) {
-      _showBidDialog();
+      // On ne montre plus le dialog immédiatement, on attend que l'UI soit prête
+      setState(() {});
     } else {
       Future.delayed(const Duration(milliseconds: 500), () {
         if(!mounted) return; // check si le widget est toujours là
@@ -107,31 +108,14 @@ class _GameScreenState extends State<GameScreen> {
     }
   }
 
-  /// Affiche la boîte de dialogue d'annonce pour le joueur humain
-  /// Appelé lors du tour du joueur humain pendant la phase d'annonces
-  void _showBidDialog() {
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) =>
-          PopScope(
-            canPop: false,
-            child: BidDialog(
-              maxBid: gameState.getCardsPerRound(),
-              existingBids: bids,
-              totalCards: gameState.getCardsPerRound(),
-              onBidSelected: (bid) {
-                setState(() {
-                  gameState.players[biddingPlayerIndex].currentBid = bid;
-                  bids.add(bid);
-                  biddingPlayerIndex = (biddingPlayerIndex + 1) % gameState.numberOfPlayers;
-                  SoundService.playBid();
-                });
-                _processBidding();
-              },
-            ),
-          ),
-    );
+  void _onBidSelected(int bid) {
+    setState(() {
+      gameState.players[biddingPlayerIndex].currentBid = bid;
+      bids.add(bid);
+      biddingPlayerIndex = (biddingPlayerIndex + 1) % gameState.numberOfPlayers;
+      SoundService.playBid();
+    });
+    _processBidding();
   }
 
   /// Traite le prochain coup dans la partie
@@ -305,6 +289,9 @@ class _GameScreenState extends State<GameScreen> {
   @override
   Widget build(BuildContext context) {
     final isDark = Provider.of<ThemeService>(context).isDarkMode(context);
+    Player human = gameState.players.firstWhere((p) => p.isHuman);
+    bool isHumanTurnToBid = biddingPhase &&
+        gameState.players[biddingPlayerIndex].isHuman;
 
     return Scaffold(
       appBar: AppBar(
@@ -328,10 +315,7 @@ class _GameScreenState extends State<GameScreen> {
           ],
         ),
         backgroundColor: isDark
-            ? Theme
-            .of(context)
-            .appBarTheme
-            .backgroundColor
+            ? Theme.of(context).appBarTheme.backgroundColor
             : AppThemes.primaryColor.shade700,
         foregroundColor: Colors.white,
       ),
@@ -344,19 +328,15 @@ class _GameScreenState extends State<GameScreen> {
             Expanded(
               child: _buildGameArea(isDark),
             ),
-            _buildHumanHand(isDark),
+            _buildHumanHand(isDark, human),
+            if (isHumanTurnToBid)
+              _buildBidArea(isDark),
           ],
         ),
       ),
     );
   }
 
-  /// Construire l'effet de glow autour de l'Excuse si elle a une valeur choisie
-  /// Couleurs à 70% d'opacité (via le withAlpha(179)):
-  /// - Vert si l'Excuse vaut 22 (gagner le pli)
-  /// - Rouge si l'Excuse vaut 0 (perdre le pli)
-  /// Paramètres:
-  /// - [card] : la carte à vérifier
   List<BoxShadow> _buildExcuseGlow(Card card) {
     if (card is FoolCard && card.chosenValue != null) {
       return [
@@ -372,9 +352,6 @@ class _GameScreenState extends State<GameScreen> {
     return [];
   }
 
-  /// Construire la zone de jeu principale
-  /// Paramètres:
-  /// - [isDark] : indique si le thème sombre est activé
   Widget _buildGameArea(bool isDark) {
     if (biddingPhase) {
       return Center(
@@ -472,15 +449,7 @@ class _GameScreenState extends State<GameScreen> {
     );
   }
 
-  /// Construire la main du joueur humain
-  /// - [isDark] : indique si le thème sombre est activé
-  Widget _buildHumanHand(bool isDark) {
-    Player human = gameState.players.firstWhere((p) => p.isHuman);
-
-    /*if (human.hand.isEmpty) {
-      return const SizedBox(height: 100);
-    }*/
-
+  Widget _buildHumanHand(bool isDark, Player human) {
     return Container(
       width: double.infinity,
       color: waitingForHumanPlay
@@ -490,16 +459,17 @@ class _GameScreenState extends State<GameScreen> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            'Votre annonce: ${human.currentBid ?? "?"} - Plis: ${human
-                .tricksWon}',
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.bold,
-              color: isDark ? Colors.white : Colors.black,
+          if (!biddingPhase)
+            Text(
+              'Votre annonce: ${human.currentBid ?? "?"} - Plis: ${human.tricksWon}',
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.bold,
+                color: isDark ? Colors.white : Colors.black,
+              ),
             ),
-          ),
-          const SizedBox(height: 8),
+          if (!biddingPhase)
+            const SizedBox(height: 8),
           SizedBox(
             height: 118,
             child: SingleChildScrollView(
@@ -532,26 +502,84 @@ class _GameScreenState extends State<GameScreen> {
               ),
             ),
           ),
-          const SizedBox(height: 8),
-          AnimatedOpacity(
-            duration: const Duration(milliseconds: 200),
-            opacity: (waitingForHumanPlay && selectedCard != null) ? 1.0 : 0.0,
-            child: IgnorePointer(
-              ignoring: !(waitingForHumanPlay && selectedCard != null),
-              child: ElevatedButton.icon(
-                onPressed: _onPlaySelectedCard,
-                icon: const Icon(Icons.play_arrow, size: 20),
-                label: const Text(
-                    'Jouer la carte', style: TextStyle(fontSize: 15)),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppThemes.primaryColor,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 20, vertical: 10),
-                  minimumSize: const Size(0, 40),
+          if (!biddingPhase)
+            const SizedBox(height: 8),
+          if (!biddingPhase)
+            AnimatedOpacity(
+              duration: const Duration(milliseconds: 200),
+              opacity: (waitingForHumanPlay && selectedCard != null) ? 1.0 : 0.0,
+              child: IgnorePointer(
+                ignoring: !(waitingForHumanPlay && selectedCard != null),
+                child: ElevatedButton.icon(
+                  onPressed: _onPlaySelectedCard,
+                  icon: const Icon(Icons.play_arrow, size: 20),
+                  label: const Text(
+                      'Jouer la carte', style: TextStyle(fontSize: 15)),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppThemes.primaryColor,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 20, vertical: 10),
+                    minimumSize: const Size(0, 40),
+                  ),
                 ),
               ),
             ),
+        ],
+      ),
+    );
+  }
+
+  /// Nouvelle zone d'annonce qui s'affiche au-dessus des cartes
+  Widget _buildBidArea(bool isDark) {
+    int sumBids = bids.fold(0, (a, b) => a + b);
+    int totalCards = gameState.getCardsPerRound();
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: isDark ? AppThemes.primaryColor.shade800 : AppThemes.primaryColor.shade100,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withAlpha(77),
+            blurRadius: 10,
+            offset: const Offset(0, -2),
+          ),
+        ],
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            'Faites votre annonce',
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+              color: isDark ? Colors.white : Colors.black,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            alignment: WrapAlignment.center,
+            children: List.generate(totalCards + 1, (index) {
+              bool isInvalid = (sumBids + index) == totalCards;
+              return ElevatedButton(
+                onPressed: isInvalid ? null : () => _onBidSelected(index),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: isInvalid ? Colors.grey : AppThemes.primaryColor,
+                  foregroundColor: Colors.white,
+                  minimumSize: const Size(50, 50),
+                  padding: const EdgeInsets.all(12),
+                ),
+                child: Text(
+                  '$index',
+                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
+              );
+            }),
           ),
         ],
       ),

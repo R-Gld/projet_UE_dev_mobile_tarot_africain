@@ -39,6 +39,7 @@ class TarotAfricainApp extends StatelessWidget {
   }
 
   /// Convertit notre ThemeMode personnalisé vers le ThemeMode de Flutter
+  /// (ils ont le même nom d'où le `import '' as theme_svc`)
   ThemeMode _getFlutterThemeMode(theme_svc.ThemeMode mode) {
     switch (mode) {
       case theme_svc.ThemeMode.system:
