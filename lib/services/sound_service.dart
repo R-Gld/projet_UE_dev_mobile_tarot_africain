@@ -15,6 +15,6 @@ class SoundService {
 
   static Future<void> playCard() => play('card.wav');
   static Future<void> playWin() => play('win.wav');
-  static Future<void> playGameOver() => play('game-over.mp3');
-  static Future<void> playBid() => play('bid.mp3');
+  static Future<void> playGameOver() => play('game-over.wav');
+  static Future<void> playBid() => play('bid.wav');
 }
