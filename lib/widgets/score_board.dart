@@ -2,6 +2,7 @@ import 'package:flutter/material.dart' hide Card;
 import 'package:provider/provider.dart';
 import '../models/player.dart';
 import '../services/theme_service.dart';
+import '../themes/app_themes.dart';
 
 class ScoreBoard extends StatelessWidget {
   final List<Player> players;
@@ -87,7 +88,7 @@ class ScoreBoard extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: player.score <= 0
                           ? Colors.red.shade300
-                          : Colors.purple.shade300,
+                          : AppThemes.primaryColor.shade300,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Text(

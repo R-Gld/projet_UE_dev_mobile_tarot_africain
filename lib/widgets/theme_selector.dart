@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../services/theme_service.dart' as own_theme_service;
+import '../themes/app_themes.dart';
 
 class ThemeSelector extends StatelessWidget {
   const ThemeSelector({super.key});
@@ -84,11 +85,11 @@ class ThemeSelector extends StatelessWidget {
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: isSelected
-              ? (isDark ? Colors.purple.shade900 : Colors.purple.shade100)
+              ? (isDark ? AppThemes.primaryColor.shade900 : AppThemes.primaryColor.shade100)
               : Colors.transparent,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isSelected ? Colors.purple : Colors.grey.shade300,
+            color: isSelected ? AppThemes.primaryColor : Colors.grey.shade300,
             width: isSelected ? 2 : 1,
           ),
         ),
@@ -98,13 +99,13 @@ class ThemeSelector extends StatelessWidget {
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
                 color: isSelected
-                    ? Colors.purple.withAlpha(51)
+                    ? AppThemes.primaryColor.withAlpha(51)
                     : Colors.grey.withAlpha(26),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Icon(
                 icon,
-                color: isSelected ? Colors.purple : Colors.grey.shade600,
+                color: isSelected ? AppThemes.primaryColor : Colors.grey.shade600,
               ),
             ),
             const SizedBox(width: 12),
@@ -132,7 +133,7 @@ class ThemeSelector extends StatelessWidget {
             if (isSelected)
               const Icon(
                 Icons.check_circle,
-                color: Colors.purple,
+                color: AppThemes.primaryColor,
               ),
           ],
         ),
