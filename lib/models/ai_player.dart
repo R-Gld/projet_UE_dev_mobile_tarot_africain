@@ -10,7 +10,7 @@ class AIPlayer {
 
   /// Crée une IA avec une stratégie spécifique
   AIPlayer({DifficultyLevel difficulty = DifficultyLevel.hard})
-      : strategy = AIStrategyFactory.create(difficulty);
+    : strategy = AIStrategyFactory.create(difficulty);
 
   /// Crée une IA avec une stratégie personnalisée
   AIPlayer.withStrategy(this.strategy);
@@ -23,8 +23,20 @@ class AIPlayer {
   /// - [totalCards]: le nombre total de cartes distribuées
   /// - [gameState]: l'état actuel du jeu
   /// Retourne l'annonce choisie
-  int makeBid(Player player, int cardsInHand, List<int> existingBids, int totalCards, GameState gameState) {
-    return strategy.makeBid(player, cardsInHand, existingBids, totalCards, gameState);
+  int makeBid(
+    Player player,
+    int cardsInHand,
+    List<int> existingBids,
+    int totalCards,
+    GameState gameState,
+  ) {
+    return strategy.makeBid(
+      player,
+      cardsInHand,
+      existingBids,
+      totalCards,
+      gameState,
+    );
   }
 
   /// Choisit une carte à jouer selon la stratégie

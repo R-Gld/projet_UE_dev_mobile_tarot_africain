@@ -76,8 +76,9 @@ class GamePlayWidget extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(GameConstants.spacingXSmall),
                     decoration: BoxDecoration(
-                      borderRadius:
-                          BorderRadius.circular(GameConstants.borderRadiusMedium),
+                      borderRadius: BorderRadius.circular(
+                        GameConstants.borderRadiusMedium,
+                      ),
                       boxShadow: _buildExcuseGlow(card),
                     ),
                     child: PlayingCardView(

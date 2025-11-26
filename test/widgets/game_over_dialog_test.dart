@@ -56,7 +56,9 @@ void main() {
       expect(find.text('Nouvelle partie'), findsOneWidget);
     });
 
-    testWidgets('appelle onBackToMenu quand le bouton est cliqué', (tester) async {
+    testWidgets('appelle onBackToMenu quand le bouton est cliqué', (
+      tester,
+    ) async {
       await tester.pumpWidget(createTestWidget());
 
       await tester.tap(find.text('Retour au menu'));
@@ -74,7 +76,9 @@ void main() {
       expect(newGameCalled, isTrue);
     });
 
-    testWidgets('affiche correctement pour un joueur IA gagnant', (tester) async {
+    testWidgets('affiche correctement pour un joueur IA gagnant', (
+      tester,
+    ) async {
       final aiWinner = Player(name: 'Bob', isHuman: false, score: 20);
 
       await tester.pumpWidget(

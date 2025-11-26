@@ -5,16 +5,18 @@ import '../game_state.dart';
 import 'basic_strategies.dart';
 import 'advanced_strategies.dart';
 
-enum DifficultyLevel {
-  easy,
-  hard,
-  expert
-}
+enum DifficultyLevel { easy, hard, expert }
 
 abstract class AIStrategy {
   final Random random = Random();
 
-  int makeBid(Player player, int cardsInHand, List<int> existingBids, int totalCards, GameState gameState);
+  int makeBid(
+    Player player,
+    int cardsInHand,
+    List<int> existingBids,
+    int totalCards,
+    GameState gameState,
+  );
   Card chooseCard(Player player, GameState gameState);
   int chooseExcuseValue(Player player, GameState gameState);
 

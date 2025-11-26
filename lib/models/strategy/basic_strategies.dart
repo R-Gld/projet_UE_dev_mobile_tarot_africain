@@ -5,7 +5,13 @@ import '../game_state.dart';
 
 class EasyStrategy extends AIStrategy {
   @override
-  int makeBid(Player player, int cardsInHand, List<int> existingBids, int totalCards, GameState gameState) {
+  int makeBid(
+    Player player,
+    int cardsInHand,
+    List<int> existingBids,
+    int totalCards,
+    GameState gameState,
+  ) {
     // Compte les atouts en main.
     int trumpCount = player.hand.where((c) => c.isTrump).length;
 

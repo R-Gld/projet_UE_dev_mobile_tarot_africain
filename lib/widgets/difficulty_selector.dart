@@ -64,13 +64,13 @@ class DifficultySelector extends StatelessWidget {
   /// - [icon]: l'icône associée au niveau
   /// - [color]: la couleur associée au niveau
   Widget _buildDifficultyButton(
-      BuildContext context, {
-        required DifficultyLevel level,
-        required String title,
-        required String description,
-        required IconData icon,
-        required Color color,
-      }) {
+    BuildContext context, {
+    required DifficultyLevel level,
+    required String title,
+    required String description,
+    required IconData icon,
+    required Color color,
+  }) {
     bool isSelected = selectedLevel == level;
 
     return InkWell(
@@ -102,11 +102,7 @@ class DifficultySelector extends StatelessWidget {
                 color: color.withAlpha(51),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(
-                icon,
-                size: 32,
-                color: color,
-              ),
+              child: Icon(icon, size: 32, color: color),
             ),
             const SizedBox(width: 16),
             Expanded(
@@ -124,20 +120,12 @@ class DifficultySelector extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     description,
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: Colors.grey.shade700,
-                    ),
+                    style: TextStyle(fontSize: 14, color: Colors.grey.shade700),
                   ),
                 ],
               ),
             ),
-            if (isSelected)
-              Icon(
-                Icons.check_circle,
-                color: color,
-                size: 28,
-              ),
+            if (isSelected) Icon(Icons.check_circle, color: color, size: 28),
           ],
         ),
       ),

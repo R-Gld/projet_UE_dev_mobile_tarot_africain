@@ -124,7 +124,9 @@ class BidArea extends StatelessWidget {
               return ElevatedButton(
                 onPressed: isInvalid ? null : () => onBidSelected(index),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: isInvalid ? Colors.grey : AppThemes.primaryColor,
+                  backgroundColor: isInvalid
+                      ? Colors.grey
+                      : AppThemes.primaryColor,
                   foregroundColor: Colors.white,
                   minimumSize: GameConstants.bidButtonMinSize,
                   padding: const EdgeInsets.all(GameConstants.spacingMedium),
@@ -132,8 +134,9 @@ class BidArea extends StatelessWidget {
                 child: Text(
                   '$index',
                   style: const TextStyle(
-                      fontSize: GameConstants.fontSizeLarge,
-                      fontWeight: FontWeight.bold),
+                    fontSize: GameConstants.fontSizeLarge,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               );
             }),

@@ -3,7 +3,6 @@ import 'package:projet_dev_mobile/models/card.dart';
 
 void main() {
   group('TrumpCard', () {
-
     test('atout de valeur plus élevée gagne', () {
       final t1 = TrumpCard(3);
       final t2 = TrumpCard(17);
@@ -57,10 +56,9 @@ void main() {
       fool.setValue(22);
       expect(fool.chosenValue, 22);
 
-      for(int i = -5; i <= 25; i++) {
+      for (int i = -5; i <= 25; i++) {
         if (i != 0 && i != 22) {
-          expect(() => fool.setValue(i),
-              throwsA(isA<ArgumentError>()));
+          expect(() => fool.setValue(i), throwsA(isA<ArgumentError>()));
         }
       }
     });

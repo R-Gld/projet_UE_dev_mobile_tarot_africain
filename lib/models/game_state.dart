@@ -8,22 +8,29 @@ import 'player.dart';
 class GameState {
   /// Nombre de joueurs (3 ou 4)
   final int numberOfPlayers;
+
   /// Nombre de vies initial pour chaque joueur
   final int initialLives;
+
   /// Liste des joueurs
   late List<Player> players;
   List<Card> deck = [];
   int currentRound = 1;
+
   /// Pli actuel dans le tour
   int currentTrick = 0;
   int currentPlayerIndex = 0;
   int dealerIndex = 0;
+
   /// Cartes jouées dans le pli courant
   List<Card> currentTrickCards = [];
+
   /// Index des joueurs ayant joué dans le pli courant
   List<int> currentTrickPlayerIndices = [];
+
   /// Indique si le jeu est terminé
   bool gameOver = false;
+
   /// Le gagnant du jeu (null si pas encore terminé)
   Player? winner;
 
@@ -47,12 +54,18 @@ class GameState {
   /// Initialise les joueurs (1 humain + x robots où x = numberOfPlayers - 1)
   void _initializePlayers() {
     players = [
-      Player(name: GameConstants.humanPlayerName, isHuman: true, score: initialLives),
+      Player(
+        name: GameConstants.humanPlayerName,
+        isHuman: true,
+        score: initialLives,
+      ),
     ];
     Random rdm = Random();
     List<String> names = List.from(GameConstants.aiPlayerNames);
     for (int i = 1; i < numberOfPlayers; i++) {
-      String name = names.removeAt(rdm.nextInt(names.length)); // On prends un nom aléatoire dans [names] et on l'enlève pour éviter les doublons
+      String name = names.removeAt(
+        rdm.nextInt(names.length),
+      ); // On prends un nom aléatoire dans [names] et on l'enlève pour éviter les doublons
       players.add(Player(name: name, isHuman: false, score: initialLives));
     }
   }
@@ -142,7 +155,7 @@ class GameState {
   /// - [player] le joueur qui joue la carte
   /// - [card] la carte jouée
   void playCard(Player player, Card card) {
-    if(player.isHuman) {
+    if (player.isHuman) {
       SoundService.playCard(); // Joue un son si le joueur est humain
     }
 

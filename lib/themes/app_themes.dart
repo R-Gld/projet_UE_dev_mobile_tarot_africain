@@ -123,8 +123,6 @@ class AppThemes {
 
   /// Couleur pour les overlays très transparents
   static Color overlayVeryLight(bool isDark) {
-    return isDark
-        ? Colors.white.withAlpha(26)
-        : Colors.white.withAlpha(51);
+    return isDark ? Colors.white.withAlpha(26) : Colors.white.withAlpha(51);
   }
 }

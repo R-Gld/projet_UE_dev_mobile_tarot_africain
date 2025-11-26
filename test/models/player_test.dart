@@ -56,12 +56,7 @@ void main() {
     });
 
     test('sortHand gère correctement l\'Excuse', () {
-      player.hand = [
-        TrumpCard(10),
-        FoolCard(),
-        TrumpCard(5),
-        TrumpCard(20),
-      ];
+      player.hand = [TrumpCard(10), FoolCard(), TrumpCard(5), TrumpCard(20)];
 
       player.sortHand();
 
@@ -237,10 +232,7 @@ void main() {
       final player = Player(name: 'Test', isHuman: true);
 
       // Dans le vrai jeu, ça n'arrive pas, mais le modèle le permet
-      player.hand = [
-        TrumpCard(5),
-        TrumpCard(5),
-      ];
+      player.hand = [TrumpCard(5), TrumpCard(5)];
 
       expect(player.hand.length, 2);
     });
@@ -260,10 +252,7 @@ void main() {
     test('gère une main avec uniquement des Excuses', () {
       final player = Player(name: 'Test', isHuman: true);
 
-      player.hand = [
-        FoolCard(),
-        FoolCard(),
-      ];
+      player.hand = [FoolCard(), FoolCard()];
 
       player.sortHand();
 
@@ -276,11 +265,7 @@ void main() {
     test('un joueur peut jouer toutes ses cartes', () {
       final player = Player(name: 'Test', isHuman: true);
 
-      player.hand = [
-        TrumpCard(1),
-        TrumpCard(5),
-        TrumpCard(10),
-      ];
+      player.hand = [TrumpCard(1), TrumpCard(5), TrumpCard(10)];
 
       final initialSize = player.hand.length;
 
@@ -298,11 +283,7 @@ void main() {
 
       // Début du tour
       player.resetForRound();
-      player.hand = [
-        TrumpCard(5),
-        TrumpCard(10),
-        TrumpCard(15),
-      ];
+      player.hand = [TrumpCard(5), TrumpCard(10), TrumpCard(15)];
       player.currentBid = 2;
 
       // Joue les cartes et gagne des plis

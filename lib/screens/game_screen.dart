@@ -56,7 +56,8 @@ class _GameScreenState extends State<GameScreen> {
     setState(() {
       gameState.dealCards();
       biddingPhase = true;
-      biddingPlayerIndex = (gameState.dealerIndex + 1) % gameState.numberOfPlayers;
+      biddingPlayerIndex =
+          (gameState.dealerIndex + 1) % gameState.numberOfPlayers;
       bids = [];
       waitingForHumanPlay = false;
       selectedCard = null;
@@ -79,7 +80,8 @@ class _GameScreenState extends State<GameScreen> {
     if (bids.length == gameState.numberOfPlayers) {
       setState(() {
         biddingPhase = false;
-        gameState.currentPlayerIndex = (gameState.dealerIndex + 1) % gameState.numberOfPlayers;
+        gameState.currentPlayerIndex =
+            (gameState.dealerIndex + 1) % gameState.numberOfPlayers;
       });
       _processNextPlay();
       return;
@@ -94,7 +96,7 @@ class _GameScreenState extends State<GameScreen> {
       });
     } else {
       Future.delayed(GameConstants.aiBidDelay, () {
-        if(!mounted) return;
+        if (!mounted) return;
         int bid = aiPlayer.makeBid(
           currentPlayer,
           gameState.getCardsPerRound(),
@@ -106,7 +108,8 @@ class _GameScreenState extends State<GameScreen> {
         setState(() {
           currentPlayer.currentBid = bid;
           bids.add(bid);
-          biddingPlayerIndex = (biddingPlayerIndex + 1) % gameState.numberOfPlayers;
+          biddingPlayerIndex =
+              (biddingPlayerIndex + 1) % gameState.numberOfPlayers;
         });
 
         _processBidding();
@@ -131,13 +134,14 @@ class _GameScreenState extends State<GameScreen> {
 
       if (gameState.gameOver) {
         Future.delayed(GameConstants.gameOverDialogDelay, () {
-          if(!mounted) return;
+          if (!mounted) return;
           _showGameOverDialog();
         });
         return;
       }
 
-      gameState.dealerIndex = (gameState.dealerIndex + 1) % gameState.numberOfPlayers;
+      gameState.dealerIndex =
+          (gameState.dealerIndex + 1) % gameState.numberOfPlayers;
       gameState.nextRound();
       _startNewRound();
       return;
@@ -145,7 +149,7 @@ class _GameScreenState extends State<GameScreen> {
 
     if (gameState.currentTrickCards.length == gameState.numberOfPlayers) {
       Future.delayed(GameConstants.trickCompletionDelay, () {
-        if(!mounted) return;
+        if (!mounted) return;
         setState(() {
           gameState.completeTrick();
         });
@@ -163,17 +167,21 @@ class _GameScreenState extends State<GameScreen> {
       });
     } else {
       Future.delayed(GameConstants.aiPlayDelay, () {
-        if(!mounted) return;
+        if (!mounted) return;
         Card card = aiPlayer.chooseCard(currentPlayer, gameState);
 
         if (card.isFool && card is FoolCard) {
-          int excuseValue = aiPlayer.chooseExcuseValue(currentPlayer, gameState);
+          int excuseValue = aiPlayer.chooseExcuseValue(
+            currentPlayer,
+            gameState,
+          );
           card.setValue(excuseValue);
         }
 
         setState(() {
           gameState.playCard(currentPlayer, card);
-          gameState.currentPlayerIndex = (gameState.currentPlayerIndex + 1) % gameState.numberOfPlayers;
+          gameState.currentPlayerIndex =
+              (gameState.currentPlayerIndex + 1) % gameState.numberOfPlayers;
         });
         _processNextPlay();
       });
@@ -198,7 +206,8 @@ class _GameScreenState extends State<GameScreen> {
     } else {
       setState(() {
         gameState.playCard(human, selectedCard!);
-        gameState.currentPlayerIndex = (gameState.currentPlayerIndex + 1) % gameState.numberOfPlayers;
+        gameState.currentPlayerIndex =
+            (gameState.currentPlayerIndex + 1) % gameState.numberOfPlayers;
         waitingForHumanPlay = false;
         selectedCard = null;
       });
@@ -210,22 +219,23 @@ class _GameScreenState extends State<GameScreen> {
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (context) =>
-          PopScope(
-            canPop: false,
-            child: ExcuseValueDialog(
-              onValueSelected: (value) {
-                foolCard.setValue(value);
-                setState(() {
-                  gameState.playCard(human, foolCard);
-                  gameState.currentPlayerIndex = (gameState.currentPlayerIndex + 1) % gameState.numberOfPlayers;
-                  waitingForHumanPlay = false;
-                  selectedCard = null;
-                });
-                _processNextPlay();
-              },
-            ),
-          ),
+      builder: (context) => PopScope(
+        canPop: false,
+        child: ExcuseValueDialog(
+          onValueSelected: (value) {
+            foolCard.setValue(value);
+            setState(() {
+              gameState.playCard(human, foolCard);
+              gameState.currentPlayerIndex =
+                  (gameState.currentPlayerIndex + 1) %
+                  gameState.numberOfPlayers;
+              waitingForHumanPlay = false;
+              selectedCard = null;
+            });
+            _processNextPlay();
+          },
+        ),
+      ),
     );
   }
 
@@ -274,8 +284,8 @@ class _GameScreenState extends State<GameScreen> {
   Widget build(BuildContext context) {
     final isDark = Provider.of<ThemeService>(context).isDarkMode(context);
     Player human = gameState.players.firstWhere((p) => p.isHuman);
-    bool isHumanTurnToBid = biddingPhase &&
-        gameState.players[biddingPlayerIndex].isHuman;
+    bool isHumanTurnToBid =
+        biddingPhase && gameState.players[biddingPlayerIndex].isHuman;
 
     return Scaffold(
       appBar: AppBar(
@@ -349,5 +359,4 @@ class _GameScreenState extends State<GameScreen> {
       ),
     );
   }
-
 }

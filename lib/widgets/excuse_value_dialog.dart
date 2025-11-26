@@ -6,10 +6,7 @@ import 'package:flutter/material.dart';
 class ExcuseValueDialog extends StatelessWidget {
   final Function(int) onValueSelected;
 
-  const ExcuseValueDialog({
-    super.key,
-    required this.onValueSelected,
-  });
+  const ExcuseValueDialog({super.key, required this.onValueSelected});
 
   @override
   Widget build(BuildContext context) {
@@ -18,10 +15,7 @@ class ExcuseValueDialog extends StatelessWidget {
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text(
-            "L'Excuse peut valoir :",
-            style: TextStyle(fontSize: 16),
-          ),
+          const Text("L'Excuse peut valoir :", style: TextStyle(fontSize: 16)),
           const SizedBox(height: 20),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -39,7 +33,13 @@ class ExcuseValueDialog extends StatelessWidget {
                   ),
                   child: const Column(
                     children: [
-                      Text('0', style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold)),
+                      Text(
+                        '0',
+                        style: TextStyle(
+                          fontSize: 32,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                       SizedBox(height: 5),
                       Text('Perdre le pli', style: TextStyle(fontSize: 12)),
                     ],
@@ -60,7 +60,13 @@ class ExcuseValueDialog extends StatelessWidget {
                   ),
                   child: const Column(
                     children: [
-                      Text('22', style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold)),
+                      Text(
+                        '22',
+                        style: TextStyle(
+                          fontSize: 32,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                       SizedBox(height: 5),
                       Text('Gagner le pli', style: TextStyle(fontSize: 12)),
                     ],

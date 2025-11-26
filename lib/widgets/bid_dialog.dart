@@ -27,7 +27,9 @@ class BidDialog extends StatelessWidget {
     int sumBids = existingBids.fold(0, (a, b) => a + b);
 
     if (sumBids == totalCards) {
-      throw Exception('État invalide : la somme des annonces existantes ne peut pas égaler le total des cartes.');
+      throw Exception(
+        'État invalide : la somme des annonces existantes ne peut pas égaler le total des cartes.',
+      );
     }
 
     return AlertDialog(
@@ -51,10 +53,12 @@ class BidDialog extends StatelessWidget {
             children: List.generate(maxBid + 1, (index) {
               bool isInvalid = (sumBids + index) == totalCards;
               return ElevatedButton(
-                onPressed: isInvalid ? null : () {
-                  Navigator.pop(context);
-                  onBidSelected(index);
-                },
+                onPressed: isInvalid
+                    ? null
+                    : () {
+                        Navigator.pop(context);
+                        onBidSelected(index);
+                      },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: isInvalid ? Colors.grey : Colors.purple,
                   foregroundColor: Colors.white,
@@ -62,7 +66,7 @@ class BidDialog extends StatelessWidget {
                 child: Text('$index'),
               );
             }),
-          )
+          ),
         ],
       ),
     );

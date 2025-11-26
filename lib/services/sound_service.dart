@@ -6,11 +6,10 @@ class SoundService {
   /// Joue un son depuis les assets
   /// [file] : nom du fichier son à jouer
   static Future<void> play(String file) async {
-    if (_player.state == PlayerState.playing) { return; }
-    await _player.play(
-      AssetSource("sounds/$file"),
-      volume: 1.0,
-    );
+    if (_player.state == PlayerState.playing) {
+      return;
+    }
+    await _player.play(AssetSource("sounds/$file"), volume: 1.0);
   }
 
   static Future<void> playCard() => play('card.wav');

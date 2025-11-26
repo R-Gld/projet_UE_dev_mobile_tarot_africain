@@ -1,8 +1,8 @@
 enum CardSuit {
-  hearts,    // Coeurs ♥
-  diamonds,  // Carreaux ♦
-  clubs,     // Trèfles ♣
-  spades     // Piques ♠
+  hearts, // Coeurs ♥
+  diamonds, // Carreaux ♦
+  clubs, // Trèfles ♣
+  spades, // Piques ♠
 }
 
 /// Classe abstraite de base pour toutes les cartes
@@ -89,7 +89,6 @@ abstract class Card {
 // }
 // }
 
-
 /// Atout
 /// Valeur de 1 à 21
 /// Le plus grand atout gagne
@@ -111,7 +110,8 @@ class TrumpCard extends Card {
   int compareTo(Card other) {
     if (other.isFool) {
       // Comparer avec la valeur de l'Excuse (0 ou 22)
-      if (other is FoolCard && other.chosenValue != null) return value.compareTo(other.chosenValue!);
+      if (other is FoolCard && other.chosenValue != null)
+        return value.compareTo(other.chosenValue!);
       return 1; // Par défaut, l'atout gagne si l'Excuse n'a pas de valeur choisie mais ça ne devrait pas arriver
     }
 
@@ -148,8 +148,11 @@ class FoolCard extends Card {
   int compareTo(Card other) {
     if (chosenValue == 0) return -1; // Si l'Excuse vaut 0, elle perd toujours
     if (chosenValue == 22) return 1; // Si l'Excuse vaut 22, elle gagne toujours
-    if (chosenValue == null) return -1; // Si la valeur n'est pas choisie, elle perd par défaut
-    throw ArgumentError("La valeur de l'Excuse doit être 0 ou 22 (valeur actuelle: '$chosenValue')");
+    if (chosenValue == null)
+      return -1; // Si la valeur n'est pas choisie, elle perd par défaut
+    throw ArgumentError(
+      "La valeur de l'Excuse doit être 0 ou 22 (valeur actuelle: '$chosenValue')",
+    );
   }
 
   @override
@@ -165,7 +168,8 @@ class FoolCard extends Card {
 
   /// Définit la valeur de l'Excuse
   void setValue(int value) {
-    if (value != 0 && value != 22) throw ArgumentError('La valeur doit être 0 ou 22');
+    if (value != 0 && value != 22)
+      throw ArgumentError('La valeur doit être 0 ou 22');
     chosenValue = value;
   }
 }

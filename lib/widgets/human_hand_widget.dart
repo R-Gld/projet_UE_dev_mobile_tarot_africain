@@ -32,11 +32,11 @@ class HumanHandWidget extends StatelessWidget {
       width: double.infinity,
       color: waitingForHumanPlay
           ? (isDark
-              ? AppThemes.primaryColor.shade800
-              : AppThemes.primaryColor.shade300)
+                ? AppThemes.primaryColor.shade800
+                : AppThemes.primaryColor.shade300)
           : (isDark
-              ? AppThemes.primaryColor.shade900
-              : AppThemes.primaryColor.shade200),
+                ? AppThemes.primaryColor.shade900
+                : AppThemes.primaryColor.shade200),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -71,10 +71,12 @@ class HumanHandWidget extends StatelessWidget {
                         border: isSelected
                             ? Border.all(
                                 color: AppThemes.primaryColor,
-                                width: GameConstants.selectedCardBorderWidth)
+                                width: GameConstants.selectedCardBorderWidth,
+                              )
                             : null,
                         borderRadius: BorderRadius.circular(
-                            GameConstants.borderRadiusMedium),
+                          GameConstants.borderRadiusMedium,
+                        ),
                       ),
                       child: PlayingCardView(
                         card: card,
@@ -97,16 +99,21 @@ class HumanHandWidget extends StatelessWidget {
                 ignoring: !(waitingForHumanPlay && selectedCard != null),
                 child: ElevatedButton.icon(
                   onPressed: onPlaySelectedCard,
-                  icon: const Icon(Icons.play_arrow,
-                      size: GameConstants.iconSizeSmall),
-                  label: const Text('Jouer la carte',
-                      style: TextStyle(fontSize: GameConstants.fontSizeRegular)),
+                  icon: const Icon(
+                    Icons.play_arrow,
+                    size: GameConstants.iconSizeSmall,
+                  ),
+                  label: const Text(
+                    'Jouer la carte',
+                    style: TextStyle(fontSize: GameConstants.fontSizeRegular),
+                  ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppThemes.primaryColor,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(
-                        horizontal: GameConstants.spacingXLarge,
-                        vertical: 10),
+                      horizontal: GameConstants.spacingXLarge,
+                      vertical: 10,
+                    ),
                     minimumSize: GameConstants.playCardButtonMinSize,
                   ),
                 ),

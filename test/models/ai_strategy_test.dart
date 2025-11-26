@@ -24,10 +24,16 @@ void main() {
       final card = strategy.chooseCard(aiPlayer, gameState);
 
       // La carte retournée devrait être une des cartes de la main initiale
-      expect(initialHand.any((c) => c == card ||
-        (c is TrumpCard && card is TrumpCard && c.value == card.value) ||
-        (c is FoolCard && card is FoolCard)), isTrue,
-          reason: 'La carte retournée devrait provenir de la main du joueur');
+      expect(
+        initialHand.any(
+          (c) =>
+              c == card ||
+              (c is TrumpCard && card is TrumpCard && c.value == card.value) ||
+              (c is FoolCard && card is FoolCard),
+        ),
+        isTrue,
+        reason: 'La carte retournée devrait provenir de la main du joueur',
+      );
     });
 
     test('chooseCard retourne une carte valide', () {
@@ -71,8 +77,12 @@ void main() {
       );
 
       final sum = existingBids.fold(0, (a, b) => a + b) + bid;
-      expect(sum, isNot(equals(totalCards)),
-          reason: 'La somme des annonces ne devrait pas égaler le total de cartes');
+      expect(
+        sum,
+        isNot(equals(totalCards)),
+        reason:
+            'La somme des annonces ne devrait pas égaler le total de cartes',
+      );
     });
 
     test('chooseExcuseValue retourne 0 ou 22', () {
@@ -91,20 +101,17 @@ void main() {
         testGame.dealCards();
         final testPlayer = testGame.players[1];
 
-        final bid = strategy.makeBid(
-          testPlayer,
-          5,
-          [],
-          5,
-          testGame,
-        );
+        final bid = strategy.makeBid(testPlayer, 5, [], 5, testGame);
         bids.add(bid);
       }
 
       // Les annonces devraient varier (pas toujours la même)
       final uniqueBids = bids.toSet();
-      expect(uniqueBids.length, greaterThan(1),
-          reason: 'Les annonces devraient varier avec la stratégie Easy');
+      expect(
+        uniqueBids.length,
+        greaterThan(1),
+        reason: 'Les annonces devraient varier avec la stratégie Easy',
+      );
     });
   });
 
@@ -140,17 +147,14 @@ void main() {
         TrumpCard(17),
       ]);
 
-      final bid = strategy.makeBid(
-        aiPlayer,
-        5,
-        [],
-        5,
-        gameState,
-      );
+      final bid = strategy.makeBid(aiPlayer, 5, [], 5, gameState);
 
       // Avec une main aussi forte, l'annonce devrait être élevée
-      expect(bid, greaterThanOrEqualTo(3),
-          reason: 'Une main forte devrait donner une annonce élevée');
+      expect(
+        bid,
+        greaterThanOrEqualTo(3),
+        reason: 'Une main forte devrait donner une annonce élevée',
+      );
     });
 
     test('makeBid adapte l\'annonce selon la position', () {
@@ -187,10 +191,7 @@ void main() {
 
     test('la mémoire se remplit après avoir joué des cartes', () {
       // Force quelques cartes dans le pli
-      gameState.currentTrickCards = [
-        TrumpCard(10),
-        TrumpCard(15),
-      ];
+      gameState.currentTrickCards = [TrumpCard(10), TrumpCard(15)];
 
       // Joue une carte
       strategy.chooseCard(aiPlayer, gameState);
@@ -230,13 +231,7 @@ void main() {
         TrumpCard(18),
       ]);
 
-      final bidStrong = strategy.makeBid(
-        aiPlayer,
-        4,
-        [],
-        4,
-        gameState,
-      );
+      final bidStrong = strategy.makeBid(aiPlayer, 4, [], 4, gameState);
 
       // Main très faible
       aiPlayer.hand.clear();
@@ -247,17 +242,15 @@ void main() {
         TrumpCard(4),
       ]);
 
-      final bidWeak = strategy.makeBid(
-        aiPlayer,
-        4,
-        [],
-        4,
-        gameState,
-      );
+      final bidWeak = strategy.makeBid(aiPlayer, 4, [], 4, gameState);
 
       // L'annonce forte devrait être >= à l'annonce faible
-      expect(bidStrong, greaterThanOrEqualTo(bidWeak),
-          reason: 'Une main forte devrait donner une annonce >= qu\'une main faible');
+      expect(
+        bidStrong,
+        greaterThanOrEqualTo(bidWeak),
+        reason:
+            'Une main forte devrait donner une annonce >= qu\'une main faible',
+      );
     });
 
     test('chooseExcuseValue analyse le contexte du jeu', () {
@@ -295,13 +288,7 @@ void main() {
         TrumpCard(5),
       ]);
 
-      final bid = strategy.makeBid(
-        aiPlayer,
-        4,
-        [],
-        4,
-        gameState,
-      );
+      final bid = strategy.makeBid(aiPlayer, 4, [], 4, gameState);
 
       expect(bid, greaterThanOrEqualTo(0));
       expect(bid, lessThanOrEqualTo(4));
@@ -310,11 +297,7 @@ void main() {
 
   group('AIStrategy - Comparaison des niveaux', () {
     test('les trois stratégies retournent des annonces valides', () {
-      final strategies = [
-        EasyStrategy(),
-        HardStrategy(),
-        ExpertStrategy(),
-      ];
+      final strategies = [EasyStrategy(), HardStrategy(), ExpertStrategy()];
 
       for (var strategy in strategies) {
         final game = GameState(numberOfPlayers: 3);
@@ -329,11 +312,7 @@ void main() {
     });
 
     test('toutes les stratégies respectent la contrainte de somme', () {
-      final strategies = [
-        EasyStrategy(),
-        HardStrategy(),
-        ExpertStrategy(),
-      ];
+      final strategies = [EasyStrategy(), HardStrategy(), ExpertStrategy()];
 
       for (var strategy in strategies) {
         final game = GameState(numberOfPlayers: 3);
@@ -344,17 +323,16 @@ void main() {
         final bid = strategy.makeBid(player, 5, existingBids, 5, game);
 
         final sum = 3 + bid;
-        expect(sum, isNot(equals(5)),
-            reason: '${strategy.runtimeType} devrait éviter la somme interdite');
+        expect(
+          sum,
+          isNot(equals(5)),
+          reason: '${strategy.runtimeType} devrait éviter la somme interdite',
+        );
       }
     });
 
     test('toutes les stratégies choisissent des cartes jouables', () {
-      final strategies = [
-        EasyStrategy(),
-        HardStrategy(),
-        ExpertStrategy(),
-      ];
+      final strategies = [EasyStrategy(), HardStrategy(), ExpertStrategy()];
 
       for (var strategy in strategies) {
         final game = GameState(numberOfPlayers: 3);

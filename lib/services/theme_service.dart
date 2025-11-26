@@ -22,7 +22,9 @@ class ThemeService extends ChangeNotifier {
       final prefs = await SharedPreferences.getInstance();
       final savedIndex = prefs.getInt(_themeKey);
 
-      if (savedIndex != null && savedIndex >= 0 && savedIndex < ThemeMode.values.length) {
+      if (savedIndex != null &&
+          savedIndex >= 0 &&
+          savedIndex < ThemeMode.values.length) {
         _themeMode = ThemeMode.values[savedIndex];
         notifyListeners();
       }

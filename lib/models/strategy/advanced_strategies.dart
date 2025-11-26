@@ -15,7 +15,13 @@ class HardStrategy extends AIStrategy {
   bool excusePlayed = false;
 
   @override
-  int makeBid(Player player, int cardsInHand, List<int> existingBids, int totalCards, GameState gameState) {
+  int makeBid(
+    Player player,
+    int cardsInHand,
+    List<int> existingBids,
+    int totalCards,
+    GameState gameState,
+  ) {
     // Récupère tous les atouts de la main.
     List<TrumpCard> trumps = player.hand.whereType<TrumpCard>().toList();
 
@@ -110,7 +116,9 @@ class HardStrategy extends AIStrategy {
     // Compte les atouts plus forts que le gagnant actuel encore possibles.
     int strongerTrumpsRemaining = 0;
     if (currentWinner is TrumpCard) {
-      strongerTrumpsRemaining = _countStrongerTrumpsRemaining(currentWinner.value);
+      strongerTrumpsRemaining = _countStrongerTrumpsRemaining(
+        currentWinner.value,
+      );
     }
 
     // SI le joueur doit gagner :
@@ -140,8 +148,8 @@ class HardStrategy extends AIStrategy {
   @override
   int chooseExcuseValue(Player player, GameState gameState) {
     // Doit-il encore gagner ?
-    bool needsToWin = player.currentBid != null &&
-        player.tricksWon < player.currentBid!;
+    bool needsToWin =
+        player.currentBid != null && player.tricksWon < player.currentBid!;
 
     Card? currentWinner = getCurrentWinningCard(gameState);
 
@@ -198,7 +206,13 @@ class ExpertStrategy extends HardStrategy {
   Map<int, bool> excusePlayedByRound = {};
 
   @override
-  int makeBid(Player player, int cardsInHand, List<int> existingBids, int totalCards, GameState gameState) {
+  int makeBid(
+    Player player,
+    int cardsInHand,
+    List<int> existingBids,
+    int totalCards,
+    GameState gameState,
+  ) {
     // Liste de tous les atouts en main.
     List<TrumpCard> trumps = player.hand.whereType<TrumpCard>().toList();
 
@@ -208,7 +222,11 @@ class ExpertStrategy extends HardStrategy {
 
     // Calcule une probabilité de gagner pour chaque atout.
     for (var trump in trumps) {
-      double winProb = _calculateWinProbability(trump.value, trumps.length, gameState);
+      double winProb = _calculateWinProbability(
+        trump.value,
+        trumps.length,
+        gameState,
+      );
       expectedTricks += winProb;
     }
 
@@ -225,7 +243,10 @@ class ExpertStrategy extends HardStrategy {
 
       // Rapprochement très subtil.
       if (gap.abs() <= 1) {
-        expectedTricks = (expectedTricks + gap / 2).clamp(0, cardsInHand.toDouble());
+        expectedTricks = (expectedTricks + gap / 2).clamp(
+          0,
+          cardsInHand.toDouble(),
+        );
       }
     }
 
@@ -257,10 +278,10 @@ class ExpertStrategy extends HardStrategy {
     // Trie cartes faible -> forte.
     hand.sort(compareCards);
 
-    bool needsToWin = player.currentBid != null &&
-        player.tricksWon < player.currentBid!;
-    bool hasEnough = player.currentBid != null &&
-        player.tricksWon >= player.currentBid!;
+    bool needsToWin =
+        player.currentBid != null && player.tricksWon < player.currentBid!;
+    bool hasEnough =
+        player.currentBid != null && player.tricksWon >= player.currentBid!;
 
     int tricksRemaining = gameState.getCardsPerRound() - gameState.currentTrick;
     int tricksNeeded = needsToWin ? (player.currentBid! - player.tricksWon) : 0;
@@ -295,13 +316,15 @@ class ExpertStrategy extends HardStrategy {
     Card? currentWinner = getCurrentWinningCard(gameState);
 
     // Nombre de joueurs restants à jouer après l’IA.
-    int playersRemaining = gameState.numberOfPlayers - gameState.currentTrickCards.length - 1;
+    int playersRemaining =
+        gameState.numberOfPlayers - gameState.currentTrickCards.length - 1;
 
     bool currentWinnerIsTrump = currentWinner is TrumpCard;
 
     // Si l’IA doit absolument gagner :
     if (needsToWin) {
-      bool mustWinNow = tricksNeeded >= tricksRemaining ||
+      bool mustWinNow =
+          tricksNeeded >= tricksRemaining ||
           (currentWinnerIsTrump && tricksNeeded == tricksRemaining - 1);
 
       // Dernière chance.
@@ -350,7 +373,11 @@ class ExpertStrategy extends HardStrategy {
   }
 
   // Calcule la probabilité que l’atout "trumpValue" gagne un pli.
-  double _calculateWinProbability(int trumpValue, int trumpsInHand, GameState gameState) {
+  double _calculateWinProbability(
+    int trumpValue,
+    int trumpsInHand,
+    GameState gameState,
+  ) {
     // Nombre d’atouts plus forts existants.
     int strongerTrumps = 21 - trumpValue;
 
@@ -369,7 +396,10 @@ class ExpertStrategy extends HardStrategy {
     double probOpponentHasStronger = strongerTrumps / totalTrumps;
 
     // Ajustée par le nombre de cartes/joueurs.
-    probOpponentHasStronger *= (avgTrumpPerOpponent / cardsPerPlayer).clamp(0.1, 1.0);
+    probOpponentHasStronger *= (avgTrumpPerOpponent / cardsPerPlayer).clamp(
+      0.1,
+      1.0,
+    );
 
     // Probabilité finale de gagner.
     double winProbability = 1.0 - probOpponentHasStronger;

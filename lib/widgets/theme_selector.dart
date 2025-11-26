@@ -65,16 +65,19 @@ class ThemeSelector extends StatelessWidget {
   /// - [currentMode] : le mode de thème actuellement sélectionné
   /// - [isDark] : si le thème actuel est sombre
   Widget _buildThemeOption(
-      BuildContext context, {
-        required IconData icon,
-        required String title,
-        required String subtitle,
-        required own_theme_service.ThemeMode mode,
-        required own_theme_service.ThemeMode currentMode,
-        required bool isDark,
-      }) {
+    BuildContext context, {
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required own_theme_service.ThemeMode mode,
+    required own_theme_service.ThemeMode currentMode,
+    required bool isDark,
+  }) {
     final isSelected = currentMode == mode;
-    final themeService = Provider.of<own_theme_service.ThemeService>(context, listen: false);
+    final themeService = Provider.of<own_theme_service.ThemeService>(
+      context,
+      listen: false,
+    );
 
     return InkWell(
       onTap: () {
@@ -85,7 +88,9 @@ class ThemeSelector extends StatelessWidget {
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: isSelected
-              ? (isDark ? AppThemes.primaryColor.shade900 : AppThemes.primaryColor.shade100)
+              ? (isDark
+                    ? AppThemes.primaryColor.shade900
+                    : AppThemes.primaryColor.shade100)
               : Colors.transparent,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
@@ -105,7 +110,9 @@ class ThemeSelector extends StatelessWidget {
               ),
               child: Icon(
                 icon,
-                color: isSelected ? AppThemes.primaryColor : Colors.grey.shade600,
+                color: isSelected
+                    ? AppThemes.primaryColor
+                    : Colors.grey.shade600,
               ),
             ),
             const SizedBox(width: 12),
@@ -117,24 +124,20 @@ class ThemeSelector extends StatelessWidget {
                     title,
                     style: TextStyle(
                       fontSize: 16,
-                      fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                      fontWeight: isSelected
+                          ? FontWeight.bold
+                          : FontWeight.normal,
                     ),
                   ),
                   Text(
                     subtitle,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.grey.shade600,
-                    ),
+                    style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
                   ),
                 ],
               ),
             ),
             if (isSelected)
-              const Icon(
-                Icons.check_circle,
-                color: AppThemes.primaryColor,
-              ),
+              const Icon(Icons.check_circle, color: AppThemes.primaryColor),
           ],
         ),
       ),

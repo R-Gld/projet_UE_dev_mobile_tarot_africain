@@ -10,11 +10,7 @@ class PlayingCardView extends StatelessWidget {
   final Card card;
   final double width;
 
-  const PlayingCardView({
-    super.key,
-    required this.card,
-    this.width = 80,
-  });
+  const PlayingCardView({super.key, required this.card, this.width = 80});
 
   @override
   Widget build(BuildContext context) {
@@ -54,10 +50,7 @@ class PlayingCardView extends StatelessWidget {
         child: Text(
           card.displayName,
           textAlign: TextAlign.center,
-          style: const TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.bold,
-          ),
+          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
         ),
       ),
     );

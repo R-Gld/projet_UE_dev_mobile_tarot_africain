@@ -63,7 +63,10 @@ void main() {
       final game = GameState(numberOfPlayers: 3);
 
       expect(game.initialLives, GameConstants.defaultLives);
-      expect(game.players.every((p) => p.score == GameConstants.defaultLives), isTrue);
+      expect(
+        game.players.every((p) => p.score == GameConstants.defaultLives),
+        isTrue,
+      );
     });
   });
 
@@ -116,8 +119,11 @@ void main() {
         final hand = player.hand;
         // Vérifie que la main est triée
         for (int i = 0; i < hand.length - 1; i++) {
-          expect(hand[i].compareTo(hand[i + 1]) <= 0, isTrue,
-              reason: 'La main devrait être triée');
+          expect(
+            hand[i].compareTo(hand[i + 1]) <= 0,
+            isTrue,
+            reason: 'La main devrait être triée',
+          );
         }
       }
     });
@@ -160,11 +166,7 @@ void main() {
       game.dealCards();
 
       // Simule un pli: on force des cartes spécifiques
-      game.currentTrickCards = [
-        TrumpCard(5),
-        TrumpCard(15),
-        TrumpCard(10),
-      ];
+      game.currentTrickCards = [TrumpCard(5), TrumpCard(15), TrumpCard(10)];
       game.currentTrickPlayerIndices = [0, 1, 2];
 
       // Avant completeTrick
@@ -344,8 +346,11 @@ void main() {
 
       // Il est très probable que les decks soient différents
       // (probabilité ~ 1 - (1/22)^5 ≈ 99.999%)
-      expect(identical, isFalse,
-          reason: 'Les decks devraient être mélangés différemment');
+      expect(
+        identical,
+        isFalse,
+        reason: 'Les decks devraient être mélangés différemment',
+      );
     });
   });
 }

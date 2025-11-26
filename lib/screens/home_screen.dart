@@ -136,22 +136,27 @@ class _HomeScreenState extends State<HomeScreen> {
                     duration: const Duration(milliseconds: 300),
                     opacity: selectedPlayers != null ? 1.0 : 0.5,
                     child: ElevatedButton.icon(
-                      onPressed: selectedPlayers != null ? () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => GameScreen(
-                              numberOfPlayers: selectedPlayers!,
-                              difficulty: selectedDifficulty,
-                              initialLives: selectedLives,
-                            ),
-                          ),
-                        );
-                      } : null,
+                      onPressed: selectedPlayers != null
+                          ? () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => GameScreen(
+                                    numberOfPlayers: selectedPlayers!,
+                                    difficulty: selectedDifficulty,
+                                    initialLives: selectedLives,
+                                  ),
+                                ),
+                              );
+                            }
+                          : null,
                       icon: const Icon(Icons.play_arrow, size: 28),
                       label: const Text(
                         'Jouer',
-                        style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                       style: ElevatedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(
@@ -228,10 +233,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             Text(
               'joueurs',
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.grey.shade700,
-              ),
+              style: TextStyle(fontSize: 14, color: Colors.grey.shade700),
             ),
           ],
         ),
@@ -260,17 +262,22 @@ class _HomeScreenState extends State<HomeScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               IconButton(
-                onPressed: selectedLives > 1 ? () {
-                  setState(() {
-                    selectedLives--;
-                  });
-                } : null,
+                onPressed: selectedLives > 1
+                    ? () {
+                        setState(() {
+                          selectedLives--;
+                        });
+                      }
+                    : null,
                 icon: const Icon(Icons.remove_circle, size: 32),
                 color: AppThemes.primaryColor.shade700,
               ),
               const SizedBox(width: 20),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 12,
+                ),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(15),
@@ -301,11 +308,13 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(width: 20),
               IconButton(
-                onPressed: selectedLives < 13 ? () {
-                  setState(() {
-                    selectedLives++;
-                  });
-                } : null,
+                onPressed: selectedLives < 13
+                    ? () {
+                        setState(() {
+                          selectedLives++;
+                        });
+                      }
+                    : null,
                 icon: const Icon(Icons.add_circle, size: 32),
                 color: AppThemes.primaryColor.shade700,
               ),

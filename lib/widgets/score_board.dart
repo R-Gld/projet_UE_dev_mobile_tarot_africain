@@ -21,7 +21,7 @@ class ScoreBoard extends StatelessWidget {
     if (score == 13) return "K"; // Roi
     if (score == 12) return "C"; // Cavalier
     if (score == 11) return "V"; // Valet
-    if (score == 1)  return "A"; // As
+    if (score == 1) return "A"; // As
     return score.toString();
   }
 
@@ -44,7 +44,9 @@ class ScoreBoard extends StatelessWidget {
                   player.name,
                   style: TextStyle(
                     fontSize: 13,
-                    fontWeight: player.isHuman ? FontWeight.bold : FontWeight.normal,
+                    fontWeight: player.isHuman
+                        ? FontWeight.bold
+                        : FontWeight.normal,
                   ),
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -80,7 +82,10 @@ class ScoreBoard extends StatelessWidget {
 
                 // Score numérique en dessous
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
                   decoration: BoxDecoration(
                     color: player.score <= 0
                         ? Colors.red.shade300
