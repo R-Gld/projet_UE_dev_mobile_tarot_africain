@@ -7,9 +7,12 @@ import '../models/strategy/ai_strategy.dart';
 import '../models/player.dart';
 import '../models/card.dart';
 import '../themes/app_themes.dart';
-import '../widgets/playing_card_view.dart';
 import '../widgets/excuse_value_dialog.dart';
 import '../widgets/score_board.dart';
+import '../widgets/game_over_dialog.dart';
+import '../widgets/bidding_phase_widget.dart';
+import '../widgets/game_play_widget.dart';
+import '../widgets/human_hand_widget.dart';
 import '../services/theme_service.dart';
 
 class GameScreen extends StatefulWidget {
@@ -234,37 +237,24 @@ class _GameScreenState extends State<GameScreen> {
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (context) =>
-          AlertDialog(
-            title: const Text('Partie terminée !'),
-            content: Text(
-              '${gameState.winner!.name} gagne avec ${gameState.winner!.score} points !',
-              style: const TextStyle(fontSize: 18),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                  Navigator.pop(context);
-                },
-                child: const Text('Retour au menu'),
-              ),
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                  setState(() {
-                    gameState = GameState(
-                      numberOfPlayers: widget.numberOfPlayers,
-                      initialLives: widget.initialLives,
-                    );
-                    aiPlayer = AIPlayer(difficulty: widget.difficulty);
-                    _startNewRound();
-                  });
-                },
-                child: const Text('Nouvelle partie'),
-              ),
-            ],
-          ),
+      builder: (context) => GameOverDialog(
+        winner: gameState.winner!,
+        onBackToMenu: () {
+          Navigator.pop(context);
+          Navigator.pop(context);
+        },
+        onNewGame: () {
+          Navigator.pop(context);
+          setState(() {
+            gameState = GameState(
+              numberOfPlayers: widget.numberOfPlayers,
+              initialLives: widget.initialLives,
+            );
+            aiPlayer = AIPlayer(difficulty: widget.difficulty);
+            _startNewRound();
+          });
+        },
+      ),
     );
   }
 
@@ -319,273 +309,44 @@ class _GameScreenState extends State<GameScreen> {
             ScoreBoard(players: gameState.players),
             const SizedBox(height: 10),
             Expanded(
-              child: _buildGameArea(isDark),
+              child: biddingPhase
+                  ? BiddingPhaseDisplay(
+                      players: gameState.players,
+                      biddingPlayerIndex: biddingPlayerIndex,
+                      isDark: isDark,
+                    )
+                  : GamePlayWidget(
+                      currentTrick: gameState.currentTrick,
+                      cardsPerRound: gameState.getCardsPerRound(),
+                      currentTrickCards: gameState.currentTrickCards,
+                      currentTrickPlayerIndices:
+                          gameState.currentTrickPlayerIndices,
+                      players: gameState.players,
+                      isDark: isDark,
+                    ),
             ),
             // Affichage des cartes du joueur (toujours visible)
-            _buildHumanHand(isDark, human),
+            HumanHandWidget(
+              human: human,
+              biddingPhase: biddingPhase,
+              waitingForHumanPlay: waitingForHumanPlay,
+              selectedCard: selectedCard,
+              isDark: isDark,
+              onCardTapped: _onCardTapped,
+              onPlaySelectedCard: _onPlaySelectedCard,
+            ),
             // Zone d'annonce qui s'affiche AU-DESSUS des cartes
             if (isHumanTurnToBid)
-              _buildBidArea(isDark),
+              BidArea(
+                bids: bids,
+                totalCards: gameState.getCardsPerRound(),
+                isDark: isDark,
+                onBidSelected: _onBidSelected,
+              ),
           ],
         ),
       ),
     );
   }
 
-  List<BoxShadow> _buildExcuseGlow(Card card) {
-    if (card is FoolCard && card.chosenValue != null) {
-      return [
-        BoxShadow(
-          color: card.chosenValue == 22
-              ? Colors.green.withAlpha(179)
-              : Colors.red.withAlpha(179),
-          blurRadius: 20,
-          spreadRadius: 5,
-        ),
-      ];
-    }
-    return [];
-  }
-
-  Widget _buildGameArea(bool isDark) {
-    if (biddingPhase) {
-      return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              'Phase d\'annonces',
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: isDark ? Colors.white : Colors.black,
-              ),
-            ),
-            const SizedBox(height: 20),
-            ...gameState.players
-                .asMap()
-                .entries
-                .map((entry) {
-              int idx = entry.key;
-              Player player = entry.value;
-              return Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Text(
-                  '${player.name}: ${player.currentBid ?? "..."}',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: idx == biddingPlayerIndex
-                        ? FontWeight.bold
-                        : FontWeight.normal,
-                    color: idx == biddingPlayerIndex
-                        ? AppThemes.primaryColor
-                        : (isDark ? Colors.white70 : Colors.black),
-                  ),
-                ),
-              );
-            }),
-          ],
-        ),
-      );
-    }
-
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            'Pli ${gameState.currentTrick + 1}/${gameState.getCardsPerRound()}',
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: isDark ? Colors.white : Colors.black,
-            ),
-          ),
-          const SizedBox(height: 20),
-          Wrap(
-            spacing: 10,
-            runSpacing: 10,
-            children: gameState.currentTrickCards
-                .asMap()
-                .entries
-                .map((entry) {
-              int idx = entry.key;
-              Card card = entry.value;
-              int playerIdx = gameState.currentTrickPlayerIndices[idx];
-
-              return Column(
-                children: [
-                  Text(
-                    gameState.players[playerIdx].name,
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      color: isDark ? Colors.white : Colors.black,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Container(
-                    padding: const EdgeInsets.all(4),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(8),
-                      boxShadow: _buildExcuseGlow(card),
-                    ),
-                    child: PlayingCardView(
-                      card: card,
-                      width: 70,
-                    ),
-                  ),
-                ],
-              );
-            }).toList(),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildHumanHand(bool isDark, Player human) {
-    return Container(
-      width: double.infinity,
-      color: waitingForHumanPlay
-          ? (isDark ? AppThemes.primaryColor.shade800 : AppThemes.primaryColor.shade300)
-          : (isDark ? AppThemes.primaryColor.shade900 : AppThemes.primaryColor.shade200),
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (!biddingPhase)
-            Text(
-              'Votre annonce: ${human.currentBid ?? "?"} - Plis: ${human.tricksWon}',
-              style: TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.bold,
-                color: isDark ? Colors.white : Colors.black,
-              ),
-            ),
-          if (!biddingPhase)
-            const SizedBox(height: 8),
-          SizedBox(
-            height: 118,
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: human.hand.map((card) {
-                  bool isSelected = card == selectedCard;
-
-                  return GestureDetector(
-                    onTap: () => _onCardTapped(card),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 200),
-                      margin: EdgeInsets.symmetric(
-                        horizontal: 2,
-                        vertical: isSelected ? 0 : 10,
-                      ),
-                      decoration: BoxDecoration(
-                        border: isSelected
-                            ? Border.all(color: AppThemes.primaryColor, width: 3)
-                            : null,
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: PlayingCardView(
-                        card: card,
-                        width: 70,
-                      ),
-                    ),
-                  );
-                }).toList(),
-              ),
-            ),
-          ),
-          if (!biddingPhase)
-            const SizedBox(height: 8),
-          if (!biddingPhase)
-            AnimatedOpacity(
-              duration: const Duration(milliseconds: 200),
-              opacity: (waitingForHumanPlay && selectedCard != null) ? 1.0 : 0.0,
-              child: IgnorePointer(
-                ignoring: !(waitingForHumanPlay && selectedCard != null),
-                child: ElevatedButton.icon(
-                  onPressed: _onPlaySelectedCard,
-                  icon: const Icon(Icons.play_arrow, size: 20),
-                  label: const Text(
-                      'Jouer la carte', style: TextStyle(fontSize: 15)),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppThemes.primaryColor,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 20, vertical: 10),
-                    minimumSize: const Size(0, 40),
-                  ),
-                ),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-
-  /// Nouvelle zone d'annonce qui s'affiche au-dessus des cartes
-  Widget _buildBidArea(bool isDark) {
-    int sumBids = bids.fold(0, (a, b) => a + b);
-    int totalCards = gameState.getCardsPerRound();
-
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: isDark ? AppThemes.primaryColor.shade800 : AppThemes.primaryColor.shade100,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withAlpha(77),
-            blurRadius: 10,
-            offset: const Offset(0, -2),
-          ),
-        ],
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            'Faites votre annonce',
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: isDark ? Colors.white : Colors.black,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'Annonces actuelles: ${bids.isEmpty ? "Aucune" : bids.join(", ")}',
-            style: TextStyle(
-              fontSize: 14,
-              color: isDark ? Colors.white70 : Colors.black87,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            alignment: WrapAlignment.center,
-            children: List.generate(totalCards + 1, (index) {
-              bool isInvalid = (sumBids + index) == totalCards;
-              return ElevatedButton(
-                onPressed: isInvalid ? null : () => _onBidSelected(index),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: isInvalid ? Colors.grey : AppThemes.primaryColor,
-                  foregroundColor: Colors.white,
-                  minimumSize: const Size(50, 50),
-                  padding: const EdgeInsets.all(12),
-                ),
-                child: Text(
-                  '$index',
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                ),
-              );
-            }),
-          ),
-        ],
-      ),
-    );
-  }
 }
