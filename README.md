@@ -1,6 +1,6 @@
 # Tarot Africain
 
-![Flutter CI](https://github.com/VOTRE_USERNAME/projet_dev_mobile/workflows/Flutter%20CI/badge.svg)
+![Flutter CI](https://github.com/R-Gld/projet_UE_dev_mobile_tarot_africain/workflows/Flutter%20CI/badge.svg)
 [![Flutter](https://img.shields.io/badge/Flutter-3.24.0-blue.svg)](https://flutter.dev/)
 [![Tests](https://img.shields.io/badge/tests-78%20passing-success.svg)](https://github.com/VOTRE_USERNAME/projet_dev_mobile/actions)
 
