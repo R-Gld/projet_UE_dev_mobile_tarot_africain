@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/player.dart';
 import '../themes/app_themes.dart';
+import '../constants/game_constants.dart';
 
 /// Widget affichant la phase d'annonces au centre de l'écran
 class BiddingPhaseDisplay extends StatelessWidget {
@@ -24,21 +25,21 @@ class BiddingPhaseDisplay extends StatelessWidget {
           Text(
             'Phase d\'annonces',
             style: TextStyle(
-              fontSize: 24,
+              fontSize: GameConstants.fontSizeTitle,
               fontWeight: FontWeight.bold,
               color: isDark ? Colors.white : Colors.black,
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: GameConstants.spacingXLarge),
           ...players.asMap().entries.map((entry) {
             int idx = entry.key;
             Player player = entry.value;
             return Padding(
-              padding: const EdgeInsets.all(8.0),
+              padding: const EdgeInsets.all(GameConstants.spacingSmall),
               child: Text(
                 '${player.name}: ${player.currentBid ?? "..."}',
                 style: TextStyle(
-                  fontSize: 18,
+                  fontSize: GameConstants.fontSizeLarge,
                   fontWeight: idx == biddingPlayerIndex
                       ? FontWeight.bold
                       : FontWeight.normal,
@@ -81,7 +82,7 @@ class BidArea extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(GameConstants.spacingLarge),
       decoration: BoxDecoration(
         color: isDark
             ? AppThemes.primaryColor.shade800
@@ -100,23 +101,23 @@ class BidArea extends StatelessWidget {
           Text(
             'Faites votre annonce',
             style: TextStyle(
-              fontSize: 18,
+              fontSize: GameConstants.fontSizeLarge,
               fontWeight: FontWeight.bold,
               color: isDark ? Colors.white : Colors.black,
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: GameConstants.spacingSmall),
           Text(
             'Annonces actuelles: ${bids.isEmpty ? "Aucune" : bids.join(", ")}',
             style: TextStyle(
-              fontSize: 14,
+              fontSize: GameConstants.fontSizeMedium,
               color: isDark ? Colors.white70 : Colors.black87,
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: GameConstants.spacingMedium),
           Wrap(
-            spacing: 8,
-            runSpacing: 8,
+            spacing: GameConstants.spacingSmall,
+            runSpacing: GameConstants.spacingSmall,
             alignment: WrapAlignment.center,
             children: List.generate(totalCards + 1, (index) {
               bool isInvalid = (sumBids + index) == totalCards;
@@ -125,12 +126,14 @@ class BidArea extends StatelessWidget {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: isInvalid ? Colors.grey : AppThemes.primaryColor,
                   foregroundColor: Colors.white,
-                  minimumSize: const Size(50, 50),
-                  padding: const EdgeInsets.all(12),
+                  minimumSize: GameConstants.bidButtonMinSize,
+                  padding: const EdgeInsets.all(GameConstants.spacingMedium),
                 ),
                 child: Text(
                   '$index',
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                      fontSize: GameConstants.fontSizeLarge,
+                      fontWeight: FontWeight.bold),
                 ),
               );
             }),

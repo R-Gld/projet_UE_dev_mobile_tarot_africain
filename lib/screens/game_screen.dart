@@ -14,6 +14,7 @@ import '../widgets/bidding_phase_widget.dart';
 import '../widgets/game_play_widget.dart';
 import '../widgets/human_hand_widget.dart';
 import '../services/theme_service.dart';
+import '../constants/game_constants.dart';
 
 class GameScreen extends StatefulWidget {
   final int numberOfPlayers;
@@ -24,7 +25,7 @@ class GameScreen extends StatefulWidget {
     super.key,
     required this.numberOfPlayers,
     this.difficulty = DifficultyLevel.expert,
-    this.initialLives = 13,
+    this.initialLives = GameConstants.defaultLives,
   });
 
   @override
@@ -63,7 +64,7 @@ class _GameScreenState extends State<GameScreen> {
 
     if (gameState.isLastRound) {
       gameState.showingCardsBeforeBid = true;
-      Future.delayed(const Duration(seconds: 3), () {
+      Future.delayed(GameConstants.lastRoundCardPreviewDuration, () {
         setState(() {
           gameState.showingCardsBeforeBid = false;
         });
@@ -92,7 +93,7 @@ class _GameScreenState extends State<GameScreen> {
         // Le widget va détecter que c'est le tour du joueur humain
       });
     } else {
-      Future.delayed(const Duration(milliseconds: 500), () {
+      Future.delayed(GameConstants.aiBidDelay, () {
         if(!mounted) return;
         int bid = aiPlayer.makeBid(
           currentPlayer,
@@ -129,7 +130,7 @@ class _GameScreenState extends State<GameScreen> {
       gameState.evaluateGameEnd();
 
       if (gameState.gameOver) {
-        Future.delayed(const Duration(milliseconds: 500), () {
+        Future.delayed(GameConstants.gameOverDialogDelay, () {
           if(!mounted) return;
           _showGameOverDialog();
         });
@@ -143,7 +144,7 @@ class _GameScreenState extends State<GameScreen> {
     }
 
     if (gameState.currentTrickCards.length == gameState.numberOfPlayers) {
-      Future.delayed(const Duration(seconds: 2), () {
+      Future.delayed(GameConstants.trickCompletionDelay, () {
         if(!mounted) return;
         setState(() {
           gameState.completeTrick();
@@ -161,7 +162,7 @@ class _GameScreenState extends State<GameScreen> {
         selectedCard = null;
       });
     } else {
-      Future.delayed(const Duration(milliseconds: 800), () {
+      Future.delayed(GameConstants.aiPlayDelay, () {
         if(!mounted) return;
         Card card = aiPlayer.chooseCard(currentPlayer, gameState);
 
@@ -280,7 +281,7 @@ class _GameScreenState extends State<GameScreen> {
       appBar: AppBar(
         title: Row(
           children: [
-            Text('Tour ${gameState.currentRound}/5'),
+            Text('Tour ${gameState.currentRound}/${GameConstants.totalRounds}'),
             const Spacer(),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),

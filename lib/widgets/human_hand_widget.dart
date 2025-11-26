@@ -3,6 +3,7 @@ import '../models/player.dart';
 import '../models/card.dart';
 import '../themes/app_themes.dart';
 import '../widgets/playing_card_view.dart';
+import '../constants/game_constants.dart';
 
 /// Widget affichant la main du joueur humain et permettant la sélection de cartes
 class HumanHandWidget extends StatelessWidget {
@@ -44,14 +45,14 @@ class HumanHandWidget extends StatelessWidget {
             Text(
               'Votre annonce: ${human.currentBid ?? "?"} - Plis: ${human.tricksWon}',
               style: TextStyle(
-                fontSize: 15,
+                fontSize: GameConstants.fontSizeRegular,
                 fontWeight: FontWeight.bold,
                 color: isDark ? Colors.white : Colors.black,
               ),
             ),
-          if (!biddingPhase) const SizedBox(height: 8),
+          if (!biddingPhase) const SizedBox(height: GameConstants.spacingSmall),
           SizedBox(
-            height: 118,
+            height: GameConstants.handHeight,
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(
@@ -61,7 +62,7 @@ class HumanHandWidget extends StatelessWidget {
                   return GestureDetector(
                     onTap: () => onCardTapped(card),
                     child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 200),
+                      duration: GameConstants.shortAnimationDuration,
                       margin: EdgeInsets.symmetric(
                         horizontal: 2,
                         vertical: isSelected ? 0 : 10,
@@ -69,13 +70,15 @@ class HumanHandWidget extends StatelessWidget {
                       decoration: BoxDecoration(
                         border: isSelected
                             ? Border.all(
-                                color: AppThemes.primaryColor, width: 3)
+                                color: AppThemes.primaryColor,
+                                width: GameConstants.selectedCardBorderWidth)
                             : null,
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(
+                            GameConstants.borderRadiusMedium),
                       ),
                       child: PlayingCardView(
                         card: card,
-                        width: 70,
+                        width: GameConstants.cardWidth,
                       ),
                     ),
                   );
@@ -83,24 +86,28 @@ class HumanHandWidget extends StatelessWidget {
               ),
             ),
           ),
-          if (!biddingPhase) const SizedBox(height: 8),
+          if (!biddingPhase) const SizedBox(height: GameConstants.spacingSmall),
           if (!biddingPhase)
             AnimatedOpacity(
-              duration: const Duration(milliseconds: 200),
-              opacity: (waitingForHumanPlay && selectedCard != null) ? 1.0 : 0.0,
+              duration: GameConstants.shortAnimationDuration,
+              opacity: (waitingForHumanPlay && selectedCard != null)
+                  ? GameConstants.opacityEnabled
+                  : GameConstants.opacityDisabled,
               child: IgnorePointer(
                 ignoring: !(waitingForHumanPlay && selectedCard != null),
                 child: ElevatedButton.icon(
                   onPressed: onPlaySelectedCard,
-                  icon: const Icon(Icons.play_arrow, size: 20),
+                  icon: const Icon(Icons.play_arrow,
+                      size: GameConstants.iconSizeSmall),
                   label: const Text('Jouer la carte',
-                      style: TextStyle(fontSize: 15)),
+                      style: TextStyle(fontSize: GameConstants.fontSizeRegular)),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppThemes.primaryColor,
                     foregroundColor: Colors.white,
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                    minimumSize: const Size(0, 40),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: GameConstants.spacingXLarge,
+                        vertical: 10),
+                    minimumSize: GameConstants.playCardButtonMinSize,
                   ),
                 ),
               ),

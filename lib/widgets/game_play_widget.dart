@@ -2,6 +2,7 @@ import 'package:flutter/material.dart' hide Card;
 import '../models/card.dart';
 import '../models/player.dart';
 import '../widgets/playing_card_view.dart';
+import '../constants/game_constants.dart';
 
 /// Widget affichant la zone de jeu avec les cartes jouées dans le pli actuel
 class GamePlayWidget extends StatelessWidget {
@@ -28,10 +29,10 @@ class GamePlayWidget extends StatelessWidget {
       return [
         BoxShadow(
           color: card.chosenValue == 22
-              ? Colors.green.withAlpha(179)
-              : Colors.red.withAlpha(179),
-          blurRadius: 20,
-          spreadRadius: 5,
+              ? Colors.green.withAlpha(GameConstants.excuseGlowAlpha)
+              : Colors.red.withAlpha(GameConstants.excuseGlowAlpha),
+          blurRadius: GameConstants.excuseGlowBlurRadius,
+          spreadRadius: GameConstants.excuseGlowSpreadRadius,
         ),
       ];
     }
@@ -47,12 +48,12 @@ class GamePlayWidget extends StatelessWidget {
           Text(
             'Pli ${currentTrick + 1}/$cardsPerRound',
             style: TextStyle(
-              fontSize: 20,
+              fontSize: GameConstants.fontSizeXLarge,
               fontWeight: FontWeight.bold,
               color: isDark ? Colors.white : Colors.black,
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: GameConstants.spacingXLarge),
           Wrap(
             spacing: 10,
             runSpacing: 10,
@@ -66,21 +67,22 @@ class GamePlayWidget extends StatelessWidget {
                   Text(
                     players[playerIdx].name,
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: GameConstants.fontSizeSmall,
                       fontWeight: FontWeight.bold,
                       color: isDark ? Colors.white : Colors.black,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: GameConstants.spacingXSmall),
                   Container(
-                    padding: const EdgeInsets.all(4),
+                    padding: const EdgeInsets.all(GameConstants.spacingXSmall),
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(8),
+                      borderRadius:
+                          BorderRadius.circular(GameConstants.borderRadiusMedium),
                       boxShadow: _buildExcuseGlow(card),
                     ),
                     child: PlayingCardView(
                       card: card,
-                      width: 70,
+                      width: GameConstants.cardWidth,
                     ),
                   ),
                 ],

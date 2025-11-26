@@ -1,5 +1,6 @@
 import 'dart:math';
 import '../services/sound_service.dart';
+import '../constants/game_constants.dart';
 import 'card.dart';
 import 'player.dart';
 
@@ -36,7 +37,7 @@ class GameState {
   /// - [initialLives] le nombre de vies initial (par défaut 13 = Roi)
   GameState({
     required this.numberOfPlayers,
-    this.initialLives = 13,
+    this.initialLives = GameConstants.defaultLives,
   }) {
     _initializePlayers();
     _initializeDeck();
@@ -46,10 +47,10 @@ class GameState {
   /// Initialise les joueurs (1 humain + x robots où x = numberOfPlayers - 1)
   void _initializePlayers() {
     players = [
-      Player(name: 'Vous', isHuman: true, score: initialLives),
+      Player(name: GameConstants.humanPlayerName, isHuman: true, score: initialLives),
     ];
     Random rdm = Random();
-    List<String> names = ['Alice', 'Bob', 'Charlie', 'Alex', 'Camille', 'Robin', 'Maxime', 'Sasha', 'Jade', 'Léo', 'Noa', 'Émilie', 'Théo', 'Manon', 'Lucas', 'Zoé', 'Eliott', 'Anaïs', 'Maël', 'Chloé', 'Enzo', 'Lyana', 'Timéo', 'Aaron', 'Léna', 'Mila', 'Nolan', 'Sarah', 'Hugo', 'Inès', 'Lou', 'Adrian'];
+    List<String> names = List.from(GameConstants.aiPlayerNames);
     for (int i = 1; i < numberOfPlayers; i++) {
       String name = names.removeAt(rdm.nextInt(names.length)); // On prends un nom aléatoire dans [names] et on l'enlève pour éviter les doublons
       players.add(Player(name: name, isHuman: false, score: initialLives));
@@ -61,7 +62,7 @@ class GameState {
     deck.clear();
 
     // Atouts (1 à 21)
-    for (int value = 1; value <= 21; value++) {
+    for (int value = 1; value <= GameConstants.totalTrumpCards; value++) {
       deck.add(TrumpCard(value));
     }
 
