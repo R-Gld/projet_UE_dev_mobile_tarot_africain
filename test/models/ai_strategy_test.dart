@@ -118,6 +118,8 @@ void main() {
       gameState = GameState(numberOfPlayers: 3);
       gameState.dealCards();
       aiPlayer = gameState.players[1];
+      // HardStrategy nécessite que currentBid soit défini
+      aiPlayer.currentBid = 2;
     });
 
     test('chooseCard retourne une carte de la main', () {
@@ -358,6 +360,8 @@ void main() {
         final game = GameState(numberOfPlayers: 3);
         game.dealCards();
         final player = game.players[1];
+        // HardStrategy et ExpertStrategy nécessitent que currentBid soit défini
+        player.currentBid = 2;
         final initialHandSize = player.hand.length;
 
         final card = strategy.chooseCard(player, game);
