@@ -56,6 +56,11 @@ class BiddingPhaseDisplay extends StatelessWidget {
 }
 
 /// Zone d'annonce interactive pour le joueur humain
+/// A comme attribut:
+/// - [bids] : liste des annonces actuelles des joueurs
+/// - [totalCards] : nombre total de cartes distribuées
+/// - [isDark] : indique si le thème sombre est activé
+/// - [onBidSelected] : fonction callback appelée avec l'annonce sélectionnée
 class BidArea extends StatelessWidget {
   final List<int> bids;
   final int totalCards;
