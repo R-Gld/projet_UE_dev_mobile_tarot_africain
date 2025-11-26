@@ -15,11 +15,9 @@ class ScoreBoard extends StatelessWidget {
   /// - 12 : C
   /// - 13 : K
   /// - Autres : valeur numérique
-  /// Lance une exception si le score est invalide (>13)
   /// Prends en paramètre [score] : le score du joueur
   /// Retourne le texte du rang
   String _rankText(int score) {
-    if (score > 13) throw Exception("Score invalide: $score");
     if (score == 13) return "K"; // Roi
     if (score == 12) return "C"; // Cavalier
     if (score == 11) return "V"; // Valet

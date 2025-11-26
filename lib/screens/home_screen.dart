@@ -18,6 +18,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int? selectedPlayers;
   DifficultyLevel selectedDifficulty = DifficultyLevel.expert;
+  int selectedLives = 13; // Valeur par défaut : Roi (13)
 
   @override
   Widget build(BuildContext context) {
@@ -102,7 +103,21 @@ class _HomeScreenState extends State<HomeScreen> {
                     ],
                   ),
 
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 30),
+
+                  // Sélection du nombre de vies
+                  const Text(
+                    'Nombre de vies',
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                  const SizedBox(height: 15),
+                  _buildLivesSelector(isDark),
+
+                  const SizedBox(height: 30),
 
                   // Sélection de la difficulté
                   DifficultySelector(
@@ -128,6 +143,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             builder: (context) => GameScreen(
                               numberOfPlayers: selectedPlayers!,
                               difficulty: selectedDifficulty,
+                              initialLives: selectedLives,
                             ),
                           ),
                         );
@@ -221,5 +237,109 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
     );
+  }
+
+  /// Sélecteur du nombre de vies initial
+  Widget _buildLivesSelector(bool isDark) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: isDark ? AppThemes.overlayDark : AppThemes.overlayLight,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withAlpha(51),
+            blurRadius: 8,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              IconButton(
+                onPressed: selectedLives > 1 ? () {
+                  setState(() {
+                    selectedLives--;
+                  });
+                } : null,
+                icon: const Icon(Icons.remove_circle, size: 32),
+                color: AppThemes.primaryColor.shade700,
+              ),
+              const SizedBox(width: 20),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(15),
+                  border: Border.all(
+                    color: AppThemes.primaryColor.shade700,
+                    width: 2,
+                  ),
+                ),
+                child: Column(
+                  children: [
+                    Text(
+                      _getLivesDisplayText(selectedLives),
+                      style: TextStyle(
+                        fontSize: 32,
+                        fontWeight: FontWeight.bold,
+                        color: AppThemes.primaryColor.shade700,
+                      ),
+                    ),
+                    Text(
+                      '$selectedLives points',
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: Colors.grey.shade700,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 20),
+              IconButton(
+                onPressed: selectedLives < 13 ? () {
+                  setState(() {
+                    selectedLives++;
+                  });
+                } : null,
+                icon: const Icon(Icons.add_circle, size: 32),
+                color: AppThemes.primaryColor.shade700,
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(
+            _getLivesDescription(selectedLives),
+            style: TextStyle(
+              fontSize: 14,
+              color: Colors.grey.shade700,
+              fontStyle: FontStyle.italic,
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Retourne le texte d'affichage pour le nombre de vies
+  String _getLivesDisplayText(int lives) {
+    if (lives == 13) return 'K'; // Roi
+    if (lives == 12) return 'C'; // Cavalier
+    if (lives == 11) return 'V'; // Valet
+    if (lives == 1) return 'A'; // As
+    return lives.toString();
+  }
+
+  /// Retourne une description pour le nombre de vies
+  String _getLivesDescription(int lives) {
+    if (lives >= 11) return 'Partie longue - Plus de stratégie';
+    if (lives >= 7) return 'Partie équilibrée';
+    if (lives >= 4) return 'Partie rapide - Plus intense';
+    return 'Partie très rapide - Risque maximal';
   }
 }

@@ -8,7 +8,6 @@ import '../models/player.dart';
 import '../models/card.dart';
 import '../themes/app_themes.dart';
 import '../widgets/playing_card_view.dart';
-import '../widgets/bid_dialog.dart';
 import '../widgets/excuse_value_dialog.dart';
 import '../widgets/score_board.dart';
 import '../services/theme_service.dart';
@@ -16,11 +15,13 @@ import '../services/theme_service.dart';
 class GameScreen extends StatefulWidget {
   final int numberOfPlayers;
   final DifficultyLevel difficulty;
+  final int initialLives;
 
   const GameScreen({
     super.key,
     required this.numberOfPlayers,
     this.difficulty = DifficultyLevel.expert,
+    this.initialLives = 13,
   });
 
   @override
@@ -39,13 +40,14 @@ class _GameScreenState extends State<GameScreen> {
   @override
   void initState() {
     super.initState();
-    gameState = GameState(numberOfPlayers: widget.numberOfPlayers);
+    gameState = GameState(
+      numberOfPlayers: widget.numberOfPlayers,
+      initialLives: widget.initialLives,
+    );
     aiPlayer = AIPlayer(difficulty: widget.difficulty);
     _startNewRound();
   }
 
-  /// Démarre un nouveau tour
-  /// Réinitialise l'état et distribue les cartes
   void _startNewRound() {
     setState(() {
       gameState.dealCards();
@@ -69,8 +71,6 @@ class _GameScreenState extends State<GameScreen> {
     }
   }
 
-  /// Traite la phase d'annonces
-  /// Gère les tours des joueurs pour faire leurs annonces
   void _processBidding() {
     if (bids.length == gameState.numberOfPlayers) {
       setState(() {
@@ -85,10 +85,12 @@ class _GameScreenState extends State<GameScreen> {
 
     if (currentPlayer.isHuman) {
       // On ne montre plus le dialog immédiatement, on attend que l'UI soit prête
-      setState(() {});
+      setState(() {
+        // Le widget va détecter que c'est le tour du joueur humain
+      });
     } else {
       Future.delayed(const Duration(milliseconds: 500), () {
-        if(!mounted) return; // check si le widget est toujours là
+        if(!mounted) return;
         int bid = aiPlayer.makeBid(
           currentPlayer,
           gameState.getCardsPerRound(),
@@ -118,8 +120,6 @@ class _GameScreenState extends State<GameScreen> {
     _processBidding();
   }
 
-  /// Traite le prochain coup dans la partie
-  /// Gère la fin du tour, la fin de la partie, et les tours des joueurs
   void _processNextPlay() {
     if (gameState.currentTrick >= gameState.getCardsPerRound()) {
       gameState.updateScores();
@@ -127,7 +127,7 @@ class _GameScreenState extends State<GameScreen> {
 
       if (gameState.gameOver) {
         Future.delayed(const Duration(milliseconds: 500), () {
-          if(!mounted) return; // check si le widget est toujours là
+          if(!mounted) return;
           _showGameOverDialog();
         });
         return;
@@ -141,7 +141,7 @@ class _GameScreenState extends State<GameScreen> {
 
     if (gameState.currentTrickCards.length == gameState.numberOfPlayers) {
       Future.delayed(const Duration(seconds: 2), () {
-        if(!mounted) return; // check si le widget est toujours là
+        if(!mounted) return;
         setState(() {
           gameState.completeTrick();
         });
@@ -159,7 +159,7 @@ class _GameScreenState extends State<GameScreen> {
       });
     } else {
       Future.delayed(const Duration(milliseconds: 800), () {
-        if(!mounted) return; // check si le widget est toujours là
+        if(!mounted) return;
         Card card = aiPlayer.chooseCard(currentPlayer, gameState);
 
         if (card.isFool && card is FoolCard) {
@@ -176,10 +176,6 @@ class _GameScreenState extends State<GameScreen> {
     }
   }
 
-  /// Gère la sélection d'une carte par le joueur humain
-  /// Appelé lors du tap sur une carte
-  /// Paramètres:
-  /// - [card] : la carte sélectionnée
   void _onCardTapped(Card card) {
     if (!waitingForHumanPlay) return;
 
@@ -188,7 +184,6 @@ class _GameScreenState extends State<GameScreen> {
     });
   }
 
-  /// Joue la carte sélectionnée par le joueur humain
   void _onPlaySelectedCard() {
     if (selectedCard == null) return;
 
@@ -207,9 +202,6 @@ class _GameScreenState extends State<GameScreen> {
     }
   }
 
-  /// Affiche la boîte de dialogue pour choisir la valeur de l'Excuse
-  /// - [human] : le joueur humain
-  /// - [foolCard] : la carte Excuse jouée
   void _showExcuseValueDialog(Player human, FoolCard foolCard) {
     showDialog(
       context: context,
@@ -233,7 +225,6 @@ class _GameScreenState extends State<GameScreen> {
     );
   }
 
-  /// Affiche la boîte de dialogue de fin de partie
   void _showGameOverDialog() {
     if (gameState.winner!.isHuman) {
       SoundService.playWin();
@@ -262,7 +253,10 @@ class _GameScreenState extends State<GameScreen> {
                 onPressed: () {
                   Navigator.pop(context);
                   setState(() {
-                    gameState = GameState(numberOfPlayers: widget.numberOfPlayers);
+                    gameState = GameState(
+                      numberOfPlayers: widget.numberOfPlayers,
+                      initialLives: widget.initialLives,
+                    );
                     aiPlayer = AIPlayer(difficulty: widget.difficulty);
                     _startNewRound();
                   });
@@ -274,7 +268,6 @@ class _GameScreenState extends State<GameScreen> {
     );
   }
 
-  /// Retourne le label de la difficulté en français
   String _getDifficultyLabel() {
     switch (widget.difficulty) {
       case DifficultyLevel.easy:
@@ -328,7 +321,9 @@ class _GameScreenState extends State<GameScreen> {
             Expanded(
               child: _buildGameArea(isDark),
             ),
+            // Affichage des cartes du joueur (toujours visible)
             _buildHumanHand(isDark, human),
+            // Zone d'annonce qui s'affiche AU-DESSUS des cartes
             if (isHumanTurnToBid)
               _buildBidArea(isDark),
           ],
@@ -557,6 +552,14 @@ class _GameScreenState extends State<GameScreen> {
               fontSize: 18,
               fontWeight: FontWeight.bold,
               color: isDark ? Colors.white : Colors.black,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Annonces actuelles: ${bids.isEmpty ? "Aucune" : bids.join(", ")}',
+            style: TextStyle(
+              fontSize: 14,
+              color: isDark ? Colors.white70 : Colors.black87,
             ),
           ),
           const SizedBox(height: 12),
