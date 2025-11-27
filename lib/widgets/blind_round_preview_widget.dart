@@ -130,7 +130,12 @@ class BlindRoundPreviewWidget extends StatelessWidget {
                                   GameConstants.borderRadiusMedium,
                                 ),
                               ),
-                              child: const Center(child: Text('Aucune carte')),
+                              child: const Center(
+                                child: Text(
+                                  'Aucune carte',
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
                             ),
                     ),
                   ],
