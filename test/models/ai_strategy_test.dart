@@ -4,7 +4,6 @@ import 'package:projet_dev_mobile/models/player.dart';
 import 'package:projet_dev_mobile/models/card.dart';
 import 'package:projet_dev_mobile/models/strategy/basic_strategies.dart';
 import 'package:projet_dev_mobile/models/strategy/advanced_strategies.dart';
-import 'package:projet_dev_mobile/models/strategy/ai_strategy.dart';
 
 void main() {
   group('EasyStrategy', () {
@@ -93,7 +92,6 @@ void main() {
 
     test('la stratégie Easy est aléatoire (variance dans les choix)', () {
       // Crée plusieurs joueurs avec la même main
-      final hands = <List<Card>>[];
       final bids = <int>[];
 
       for (int i = 0; i < 10; i++) {

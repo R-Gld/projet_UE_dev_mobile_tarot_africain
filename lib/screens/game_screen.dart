@@ -13,7 +13,6 @@ import '../widgets/game_over_dialog.dart';
 import '../widgets/bidding_phase_widget.dart';
 import '../widgets/game_play_widget.dart';
 import '../widgets/human_hand_widget.dart';
-import '../widgets/blind_round_preview_widget.dart';
 import '../widgets/blind_round_bidding_widget.dart';
 import '../services/theme_service.dart';
 import '../constants/game_constants.dart';
@@ -284,91 +283,129 @@ class _GameScreenState extends State<GameScreen> {
     bool isHumanTurnToBid =
         biddingPhase && gameState.players[biddingPlayerIndex].isHuman;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Row(
-          children: [
-            Text('Tour ${gameState.currentRound}/${GameConstants.totalRounds}'),
-            const Spacer(),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              decoration: BoxDecoration(
-                color: isDark
-                    ? Colors.white.withAlpha(26)
-                    : Colors.white.withAlpha(51),
-                borderRadius: BorderRadius.circular(15),
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (bool didPop, dynamic result) async {
+        if (didPop) return;
+
+        final bool? shouldQuit = await showDialog<bool>(
+          context: context,
+          builder: (BuildContext context) {
+            return AlertDialog(
+              title: const Text('Quitter la partie ?'),
+              content: const Text(
+                'Êtes-vous sûr de vouloir quitter la partie en cours ?',
               ),
-              child: Text(
-                _getDifficultyLabel(),
-                style: const TextStyle(fontSize: 14),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(context, false),
+                  child: const Text('Annuler'),
+                ),
+                ElevatedButton(
+                  onPressed: () => Navigator.pop(context, true),
+                  style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+                  child: const Text('Quitter'),
+                ),
+              ],
+            );
+          },
+        );
+
+        if (shouldQuit == true && context.mounted) {
+          Navigator.pop(context);
+        }
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: Row(
+            children: [
+              Text(
+                'Tour ${gameState.currentRound}/${GameConstants.totalRounds}',
               ),
-            ),
-          ],
+              const Spacer(),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
+                decoration: BoxDecoration(
+                  color: isDark
+                      ? Colors.white.withAlpha(26)
+                      : Colors.white.withAlpha(51),
+                  borderRadius: BorderRadius.circular(15),
+                ),
+                child: Text(
+                  _getDifficultyLabel(),
+                  style: const TextStyle(fontSize: 14),
+                ),
+              ),
+            ],
+          ),
+          backgroundColor: isDark
+              ? Theme.of(context).appBarTheme.backgroundColor
+              : AppThemes.primaryColor.shade700,
+          foregroundColor: Colors.white,
         ),
-        backgroundColor: isDark
-            ? Theme.of(context).appBarTheme.backgroundColor
-            : AppThemes.primaryColor.shade700,
-        foregroundColor: Colors.white,
-      ),
-      body: SafeArea(
-        bottom: true,
-        child: Column(
-          children: [
-            ScoreBoard(players: gameState.players),
-            const SizedBox(height: 10),
-            Expanded(
-              child: gameState.isLastRound
-                  ? BlindRoundBiddingWidget(
-                      opponents: gameState.players
-                          .where((p) => !p.isHuman)
-                          .toList(),
-                      allPlayers: gameState.players,
-                      isDark: isDark,
-                      currentTrickCards: gameState.currentTrickCards,
-                      currentTrickPlayerIndices:
-                          gameState.currentTrickPlayerIndices,
-                      currentTrick: gameState.currentTrick,
-                      cardsPerRound: gameState.getCardsPerRound(),
-                      biddingPhase: biddingPhase,
-                      biddingPlayerIndex: biddingPlayerIndex,
-                    )
-                  : biddingPhase
-                  ? BiddingPhaseDisplay(
-                      players: gameState.players,
-                      biddingPlayerIndex: biddingPlayerIndex,
-                      isDark: isDark,
-                    )
-                  : GamePlayWidget(
-                      currentTrick: gameState.currentTrick,
-                      cardsPerRound: gameState.getCardsPerRound(),
-                      currentTrickCards: gameState.currentTrickCards,
-                      currentTrickPlayerIndices:
-                          gameState.currentTrickPlayerIndices,
-                      players: gameState.players,
-                      isDark: isDark,
-                    ),
-            ),
-            // Affichage des cartes du joueur (toujours visible)
-            HumanHandWidget(
-              human: human,
-              biddingPhase: biddingPhase,
-              waitingForHumanPlay: waitingForHumanPlay,
-              selectedCard: selectedCard,
-              isDark: isDark,
-              isLastRound: gameState.isLastRound,
-              showingCardsBeforeBid: gameState.showingCardsBeforeBid,
-              onCardTapped: _onCardTapped,
-              onPlaySelectedCard: _onPlaySelectedCard,
-            ),
-            // Zone d'annonce qui s'affiche AU-DESSUS des cartes
-            if (isHumanTurnToBid)
-              BidArea(
-                bids: bids,
-                totalCards: gameState.getCardsPerRound(),
-                isDark: isDark,
-                onBidSelected: _onBidSelected,
+        body: SafeArea(
+          bottom: true,
+          child: Column(
+            children: [
+              ScoreBoard(players: gameState.players),
+              const SizedBox(height: 10),
+              Expanded(
+                child: gameState.isLastRound
+                    ? BlindRoundBiddingWidget(
+                        opponents: gameState.players
+                            .where((p) => !p.isHuman)
+                            .toList(),
+                        allPlayers: gameState.players,
+                        isDark: isDark,
+                        currentTrickCards: gameState.currentTrickCards,
+                        currentTrickPlayerIndices:
+                            gameState.currentTrickPlayerIndices,
+                        currentTrick: gameState.currentTrick,
+                        cardsPerRound: gameState.getCardsPerRound(),
+                        biddingPhase: biddingPhase,
+                        biddingPlayerIndex: biddingPlayerIndex,
+                      )
+                    : biddingPhase
+                    ? BiddingPhaseDisplay(
+                        players: gameState.players,
+                        biddingPlayerIndex: biddingPlayerIndex,
+                        isDark: isDark,
+                      )
+                    : GamePlayWidget(
+                        currentTrick: gameState.currentTrick,
+                        cardsPerRound: gameState.getCardsPerRound(),
+                        currentTrickCards: gameState.currentTrickCards,
+                        currentTrickPlayerIndices:
+                            gameState.currentTrickPlayerIndices,
+                        players: gameState.players,
+                        isDark: isDark,
+                      ),
               ),
-          ],
+              // Affichage des cartes du joueur (toujours visible)
+              HumanHandWidget(
+                human: human,
+                biddingPhase: biddingPhase,
+                waitingForHumanPlay: waitingForHumanPlay,
+                selectedCard: selectedCard,
+                isDark: isDark,
+                isLastRound: gameState.isLastRound,
+                showingCardsBeforeBid: gameState.showingCardsBeforeBid,
+                onCardTapped: _onCardTapped,
+                onPlaySelectedCard: _onPlaySelectedCard,
+              ),
+              // Zone d'annonce qui s'affiche AU-DESSUS des cartes
+              if (isHumanTurnToBid)
+                BidArea(
+                  bids: bids,
+                  totalCards: gameState.getCardsPerRound(),
+                  isDark: isDark,
+                  onBidSelected: _onBidSelected,
+                ),
+            ],
+          ),
         ),
       ),
     );
