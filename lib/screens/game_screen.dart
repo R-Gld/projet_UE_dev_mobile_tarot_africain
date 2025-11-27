@@ -13,6 +13,7 @@ import '../widgets/game_over_dialog.dart';
 import '../widgets/bidding_phase_widget.dart';
 import '../widgets/game_play_widget.dart';
 import '../widgets/human_hand_widget.dart';
+import '../widgets/blind_round_preview_widget.dart';
 import '../services/theme_service.dart';
 import '../constants/game_constants.dart';
 
@@ -326,6 +327,19 @@ class _GameScreenState extends State<GameScreen> {
                       biddingPlayerIndex: biddingPlayerIndex,
                       isDark: isDark,
                     )
+                  : gameState.isLastRound
+                  ? BlindRoundPreviewWidget(
+                      opponents: gameState.players
+                          .where((p) => !p.isHuman)
+                          .toList(),
+                      isDark: isDark,
+                      currentTrickCards: gameState.currentTrickCards,
+                      currentTrickPlayerIndices:
+                          gameState.currentTrickPlayerIndices,
+                      allPlayers: gameState.players,
+                      currentTrick: gameState.currentTrick,
+                      cardsPerRound: gameState.getCardsPerRound(),
+                    )
                   : GamePlayWidget(
                       currentTrick: gameState.currentTrick,
                       cardsPerRound: gameState.getCardsPerRound(),
@@ -343,6 +357,8 @@ class _GameScreenState extends State<GameScreen> {
               waitingForHumanPlay: waitingForHumanPlay,
               selectedCard: selectedCard,
               isDark: isDark,
+              isLastRound: gameState.isLastRound,
+              showingCardsBeforeBid: gameState.showingCardsBeforeBid,
               onCardTapped: _onCardTapped,
               onPlaySelectedCard: _onPlaySelectedCard,
             ),

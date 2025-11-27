@@ -6,11 +6,18 @@ import '../models/card.dart';
 /// A comme attributs:
 /// - [card] : la carte à afficher
 /// - [width] : la largeur de la carte (la hauteur est calculée automatiquement)
+/// - [showBack] : si true, affiche le dos de la carte au lieu de sa face (défaut: false)
 class PlayingCardView extends StatelessWidget {
   final Card card;
   final double width;
+  final bool showBack;
 
-  const PlayingCardView({super.key, required this.card, this.width = 80});
+  const PlayingCardView({
+    super.key,
+    required this.card,
+    this.width = 80,
+    this.showBack = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +39,7 @@ class PlayingCardView extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(8),
         child: Image.asset(
-          card.imagePath,
+          showBack ? card.backImagePath : card.imagePath,
           fit: BoxFit.contain,
           errorBuilder: (context, error, stackTrace) {
             return _buildCardPlaceholder();
