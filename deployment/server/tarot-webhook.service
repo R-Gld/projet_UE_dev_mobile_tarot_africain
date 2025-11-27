@@ -1,0 +1,15 @@
+[Unit]
+Description=Tarot Africain Webhook Listener
+After=network.target
+
+[Service]
+Type=simple
+User=Rgld_
+WorkingDirectory=/mnt/30 - Dev/20 - Projects/projet_UE_dev_mobile_tarot_africain
+Environment="WEBHOOK_SECRET=<le secret ici>"
+ExecStart=/usr/bin/python3 "/mnt/30 - Dev/20 - Projects/projet_UE_dev_mobile_tarot_africain/deployment/server/webhook-listener.py"
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
