@@ -151,7 +151,8 @@ void main() {
 
       // Utilise un joueur IA pour éviter l'appel à SoundService
       final player = game.players[1]; // Joueur IA
-      final card = player.hand[0];
+      // Utilise une carte qui n'est pas l'Excuse pour éviter de devoir définir sa valeur
+      final card = player.hand.firstWhere((c) => !c.isFool);
       final initialHandSize = player.hand.length;
 
       game.playCard(player, card);

@@ -13,6 +13,8 @@ import '../widgets/game_over_dialog.dart';
 import '../widgets/bidding_phase_widget.dart';
 import '../widgets/game_play_widget.dart';
 import '../widgets/human_hand_widget.dart';
+import '../widgets/blind_round_preview_widget.dart';
+import '../widgets/blind_round_bidding_widget.dart';
 import '../services/theme_service.dart';
 import '../constants/game_constants.dart';
 
@@ -64,16 +66,11 @@ class _GameScreenState extends State<GameScreen> {
     });
 
     if (gameState.isLastRound) {
-      gameState.showingCardsBeforeBid = true;
-      Future.delayed(GameConstants.lastRoundCardPreviewDuration, () {
-        setState(() {
-          gameState.showingCardsBeforeBid = false;
-        });
-        _processBidding();
+      setState(() {
+        gameState.showingCardsBeforeBid = false;
       });
-    } else {
-      _processBidding();
     }
+    _processBidding();
   }
 
   void _processBidding() {
@@ -320,7 +317,22 @@ class _GameScreenState extends State<GameScreen> {
             ScoreBoard(players: gameState.players),
             const SizedBox(height: 10),
             Expanded(
-              child: biddingPhase
+              child: gameState.isLastRound
+                  ? BlindRoundBiddingWidget(
+                      opponents: gameState.players
+                          .where((p) => !p.isHuman)
+                          .toList(),
+                      allPlayers: gameState.players,
+                      isDark: isDark,
+                      currentTrickCards: gameState.currentTrickCards,
+                      currentTrickPlayerIndices:
+                          gameState.currentTrickPlayerIndices,
+                      currentTrick: gameState.currentTrick,
+                      cardsPerRound: gameState.getCardsPerRound(),
+                      biddingPhase: biddingPhase,
+                      biddingPlayerIndex: biddingPlayerIndex,
+                    )
+                  : biddingPhase
                   ? BiddingPhaseDisplay(
                       players: gameState.players,
                       biddingPlayerIndex: biddingPlayerIndex,
@@ -343,6 +355,8 @@ class _GameScreenState extends State<GameScreen> {
               waitingForHumanPlay: waitingForHumanPlay,
               selectedCard: selectedCard,
               isDark: isDark,
+              isLastRound: gameState.isLastRound,
+              showingCardsBeforeBid: gameState.showingCardsBeforeBid,
               onCardTapped: _onCardTapped,
               onPlaySelectedCard: _onPlaySelectedCard,
             ),

@@ -12,6 +12,8 @@ class HumanHandWidget extends StatelessWidget {
   final bool waitingForHumanPlay;
   final Card? selectedCard;
   final bool isDark;
+  final bool isLastRound;
+  final bool showingCardsBeforeBid;
   final ValueChanged<Card> onCardTapped;
   final VoidCallback onPlaySelectedCard;
 
@@ -22,12 +24,17 @@ class HumanHandWidget extends StatelessWidget {
     required this.waitingForHumanPlay,
     required this.selectedCard,
     required this.isDark,
+    this.isLastRound = false,
+    this.showingCardsBeforeBid = false,
     required this.onCardTapped,
     required this.onPlaySelectedCard,
   });
 
   @override
   Widget build(BuildContext context) {
+    // Détermine si la carte doit être cachée (dos visible)
+    bool shouldHideCard = isLastRound && !showingCardsBeforeBid;
+
     return Container(
       width: double.infinity,
       color: waitingForHumanPlay
@@ -48,6 +55,15 @@ class HumanHandWidget extends StatelessWidget {
                 fontSize: GameConstants.fontSizeRegular,
                 fontWeight: FontWeight.bold,
                 color: isDark ? Colors.white : Colors.black,
+              ),
+            ),
+          if (!biddingPhase && shouldHideCard)
+            Text(
+              'Votre carte (cachée)',
+              style: TextStyle(
+                fontSize: GameConstants.fontSizeSmall,
+                fontStyle: FontStyle.italic,
+                color: isDark ? Colors.white70 : Colors.black54,
               ),
             ),
           if (!biddingPhase) const SizedBox(height: GameConstants.spacingSmall),
@@ -81,6 +97,7 @@ class HumanHandWidget extends StatelessWidget {
                       child: PlayingCardView(
                         card: card,
                         width: GameConstants.cardWidth,
+                        showBack: shouldHideCard,
                       ),
                     ),
                   );
