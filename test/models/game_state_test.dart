@@ -1,9 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:projet_dev_mobile/models/game_state.dart';
-import 'package:projet_dev_mobile/models/player.dart';
 import 'package:projet_dev_mobile/models/card.dart';
 import 'package:projet_dev_mobile/constants/game_constants.dart';
-import 'package:flutter/services.dart';
 
 void main() {
   group('GameState - Initialization', () {
