@@ -5,7 +5,7 @@
 
 set -e
 
-PROJECT_DIR="/var/www/tarot-africain"
+PROJECT_DIR="/mnt/30 - Dev/20 - Projects/projet_UE_dev_mobile_tarot_africain"
 LOG_FILE="/var/log/tarot-africain-deploy.log"
 
 log() {
@@ -23,7 +23,7 @@ log "Building Flutter web application..."
 flutter build web --release
 
 log "Setting proper permissions..."
-sudo chown -R www-data:www-data build/web
+sudo chown -R Rgld_:Rgld_ build/web
 sudo chmod -R 755 build/web
 
 log "Restarting Apache2..."
