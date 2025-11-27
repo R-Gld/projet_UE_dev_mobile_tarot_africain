@@ -12,16 +12,30 @@ class EasyStrategy extends AIStrategy {
     int totalCards,
     GameState gameState,
   ) {
-    // Compte les atouts en main.
+    if (gameState.isLastRound) {
+      // Blind round : annonce quasi-aléatoire (0 ou 1)
+      int estimate = random.nextInt(2);
+
+      // Évite la somme interdite
+      int sumBids = existingBids.fold(0, (a, b) => a + b);
+      if (sumBids + estimate == totalCards) {
+        estimate = (estimate == 0) ? 1 : 0;
+      }
+
+      return estimate;
+    }
+
+    // Tours normaux : réduire le facteur pour être plus faible
     int trumpCount = player.hand.where((c) => c.isTrump).length;
 
-    // Estimation très simple : environ 60% des atouts -> plis potentiels.
-    int estimate = (trumpCount * 0.6).round();
+    // Estimation très simple : 40-60% des atouts -> plis potentiels
+    double estimateFloat = (trumpCount * 0.4) + (random.nextDouble() * 0.2);
+    int estimate = estimateFloat.round();
 
-    // Ajoute un léger bruit aléatoire pour rendre l’IA imprévisible.
+    // Ajoute un léger bruit aléatoire pour rendre l'IA imprévisible
     estimate = (estimate + random.nextInt(3) - 1).clamp(0, cardsInHand);
 
-    // Évite de faire atteindre le total des annonces.
+    // Évite de faire atteindre le total des annonces
     int sumBids = existingBids.fold(0, (a, b) => a + b);
     if (sumBids + estimate == totalCards) {
       estimate = (estimate > 0) ? estimate - 1 : estimate + 1;

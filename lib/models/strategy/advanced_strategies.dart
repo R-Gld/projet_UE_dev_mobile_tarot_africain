@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'ai_strategy.dart';
 import '../card.dart';
 import '../player.dart';
@@ -22,10 +23,46 @@ class HardStrategy extends AIStrategy {
     int totalCards,
     GameState gameState,
   ) {
+    if (gameState.isLastRound) {
+      // Blind round : déductions intelligentes
+      List<Card> visibleCards = getOpponentCards(player, gameState);
+      List<TrumpCard> visibleTrumps = visibleCards
+          .whereType<TrumpCard>()
+          .toList();
+      bool visibleExcuse = visibleCards.any((c) => c.isFool);
+
+      int estimate;
+
+      if (visibleTrumps.length == 2) {
+        // L'IA a forcément l'Excuse
+        int maxVisibleTrump = visibleTrumps.map((t) => t.value).reduce(max);
+        estimate = (maxVisibleTrump >= 15) ? 0 : 1;
+      } else if (visibleTrumps.length == 1 && visibleExcuse) {
+        // L'IA a 1 atout - calcul moyenne des atouts possibles
+        int visibleTrumpValue = visibleTrumps[0].value;
+        Set<int> possibleTrumps = Set.from(List.generate(21, (i) => i + 1));
+        possibleTrumps.remove(visibleTrumpValue);
+
+        double avgPossibleTrump =
+            possibleTrumps.reduce((a, b) => a + b) / possibleTrumps.length;
+        estimate = (avgPossibleTrump > visibleTrumpValue) ? 1 : 0;
+      } else {
+        estimate = random.nextBool() ? 0 : 1;
+      }
+
+      int sumBids = existingBids.fold(0, (a, b) => a + b);
+      if (sumBids + estimate == totalCards) {
+        estimate = (estimate == 0) ? 1 : 0;
+      }
+
+      return estimate;
+    }
+
+    // Tours normaux : code existant
     // Récupère tous les atouts de la main.
     List<TrumpCard> trumps = player.hand.whereType<TrumpCard>().toList();
 
-    // Vérifie si le joueur possède l’Excuse.
+    // Vérifie si le joueur possède l'Excuse.
     bool hasExcuse = player.hand.any((c) => c.isFool);
 
     double strength = 0;
@@ -44,7 +81,7 @@ class HardStrategy extends AIStrategy {
       }
     }
 
-    // Bonus pour la présence de l’Excuse (très flexible).
+    // Bonus pour la présence de l'Excuse (très flexible).
     if (hasExcuse) strength += 0.4;
 
     // Convertit le score en estimation de plis.
@@ -62,7 +99,7 @@ class HardStrategy extends AIStrategy {
       }
     }
 
-    // Empêche d’atteindre le total exact des annonces.
+    // Empêche d'atteindre le total exact des annonces.
     int sumBids = existingBids.fold(0, (a, b) => a + b);
     if (sumBids + estimate == totalCards) {
       if (estimate > 0 && estimate < cardsInHand) {
@@ -147,13 +184,31 @@ class HardStrategy extends AIStrategy {
 
   @override
   int chooseExcuseValue(Player player, GameState gameState) {
+    if (gameState.isLastRound) {
+      // Blind round : déductions avec cartes visibles
+      List<Card> visibleCards = getOpponentCards(player, gameState);
+      List<TrumpCard> visibleTrumps = visibleCards
+          .whereType<TrumpCard>()
+          .toList();
+
+      if (visibleTrumps.isEmpty) return 22;
+
+      int maxVisibleTrump = visibleTrumps.map((t) => t.value).reduce(max);
+      if (maxVisibleTrump < 21) return 22;
+
+      bool needsToWin =
+          player.currentBid != null && player.tricksWon < player.currentBid!;
+      return needsToWin ? 22 : 0;
+    }
+
+    // Tours normaux : code existant
     // Doit-il encore gagner ?
     bool needsToWin =
         player.currentBid != null && player.tricksWon < player.currentBid!;
 
     Card? currentWinner = getCurrentWinningCard(gameState);
 
-    // Si l’IA doit gagner :
+    // Si l'IA doit gagner :
     if (needsToWin) {
       // Elle peut décider de jouer exclusivement 22 (gagner le pli).
       if (currentWinner == null) return 22;
@@ -162,14 +217,14 @@ class HardStrategy extends AIStrategy {
         // Nombre d'atouts supérieurs au 22 déjà joués.
         int strongerPlayed = playedTrumps.where((v) => v > 22).length;
 
-        // Si 22 gagne et qu’aucun 23+ (inexistant) n’est joué.
+        // Si 22 gagne et qu'aucun 23+ (inexistant) n'est joué.
         if (currentWinner.value < 22) {
           if (strongerPlayed == 0) return 22;
         }
       }
     }
 
-    // Sinon joue l’Excuse à 0 (la perd).
+    // Sinon joue l'Excuse à 0 (la perd).
     return 0;
   }
 
@@ -213,6 +268,53 @@ class ExpertStrategy extends HardStrategy {
     int totalCards,
     GameState gameState,
   ) {
+    if (gameState.isLastRound) {
+      // Blind round : calculs probabilistes avancés
+      List<Card> visibleCards = getOpponentCards(player, gameState);
+      List<TrumpCard> visibleTrumps = visibleCards
+          .whereType<TrumpCard>()
+          .toList();
+      bool visibleExcuse = visibleCards.any((c) => c.isFool);
+
+      double expectedTricks;
+
+      if (visibleTrumps.length == 2) {
+        // L'IA a l'Excuse - calcul probabiliste
+        int sumBids = existingBids.fold(0, (a, b) => a + b);
+        expectedTricks = (sumBids == 0) ? 1.0 : 0.7;
+      } else if (visibleTrumps.length == 1 && visibleExcuse) {
+        // L'IA a 1 atout - calcul probabiliste pour chaque atout possible
+        int visibleTrumpValue = visibleTrumps[0].value;
+        Set<int> possibleTrumps = Set.from(List.generate(21, (i) => i + 1));
+        possibleTrumps.remove(visibleTrumpValue);
+
+        double totalProb = 0.0;
+        for (int trumpValue in possibleTrumps) {
+          if (trumpValue > visibleTrumpValue) totalProb += 1.0;
+          totalProb += 0.5; // Contre Excuse (50/50 pour 0 ou 22)
+        }
+
+        expectedTricks = totalProb / (possibleTrumps.length * 2);
+        expectedTricks = (expectedTricks >= 0.6) ? 1.0 : 0.0;
+      } else {
+        expectedTricks = 0.5;
+      }
+
+      int estimate = expectedTricks.round().clamp(0, cardsInHand);
+
+      int sumBids = existingBids.fold(0, (a, b) => a + b);
+      if (sumBids + estimate == totalCards) {
+        estimate = (estimate > expectedTricks)
+            ? estimate - 1
+            : (estimate < cardsInHand)
+            ? estimate + 1
+            : estimate - 1;
+      }
+
+      return estimate;
+    }
+
+    // Tours normaux : code existant
     // Liste de tous les atouts en main.
     List<TrumpCard> trumps = player.hand.whereType<TrumpCard>().toList();
 
@@ -372,50 +474,71 @@ class ExpertStrategy extends HardStrategy {
     return hand[hand.length ~/ 3];
   }
 
-  // Calcule la probabilité que l’atout "trumpValue" gagne un pli.
+  // Calcule la probabilité que l'atout "trumpValue" gagne un pli.
   double _calculateWinProbability(
     int trumpValue,
     int trumpsInHand,
     GameState gameState,
   ) {
-    // Nombre d’atouts plus forts existants.
-    int strongerTrumps = 21 - trumpValue;
+    // Atouts plus forts restants (non joués)
+    int strongerTrumpsRemaining = _countStrongerTrumpsRemaining(trumpValue);
+
+    if (strongerTrumpsRemaining == 0) {
+      return 0.95; // Victoire quasi-assurée
+    }
 
     int players = gameState.numberOfPlayers;
-    int cardsPerPlayer = gameState.getCardsPerRound();
-
-    const int totalTrumps = 21;
-    int trumpsRemaining = totalTrumps - trumpsInHand;
-
     int opponentsCount = players - 1;
 
-    // Nombre moyen d’atouts par adversaire.
-    double avgTrumpPerOpponent = trumpsRemaining / opponentsCount;
+    // Total d'atouts encore en jeu (hors main du joueur)
+    const int totalTrumps = 21;
+    int trumpsInOpponentsHands =
+        totalTrumps - playedTrumps.length - trumpsInHand;
 
-    // Chance brute qu’un adversaire ait un atout plus fort.
-    double probOpponentHasStronger = strongerTrumps / totalTrumps;
+    if (trumpsInOpponentsHands <= 0) {
+      return 0.95;
+    }
 
-    // Ajustée par le nombre de cartes/joueurs.
-    probOpponentHasStronger *= (avgTrumpPerOpponent / cardsPerPlayer).clamp(
-      0.1,
-      1.0,
-    );
+    // Probabilité de base : fraction d'atouts forts parmi tous les atouts en jeu
+    double baseProbStronger =
+        strongerTrumpsRemaining / trumpsInOpponentsHands.toDouble();
 
-    // Probabilité finale de gagner.
-    double winProbability = 1.0 - probOpponentHasStronger;
+    // Ajustement selon le nombre d'adversaires
+    double probOneOpponentHasStronger =
+        baseProbStronger * (opponentsCount / 2.0).clamp(0.5, 1.5);
+    probOneOpponentHasStronger = probOneOpponentHasStronger.clamp(0.0, 0.95);
 
-    // Limites de sécurité.
-    winProbability = winProbability.clamp(0.05, 0.95);
+    // Probabilité qu'aucun adversaire n'ait d'atout fort
+    double probNoOpponentHasStronger = pow(
+      1.0 - probOneOpponentHasStronger,
+      opponentsCount,
+    ).toDouble();
 
-    // Bonus si beaucoup d’atouts en main.
+    double winProbability = probNoOpponentHasStronger;
+
+    // Bonus pour contrôle
     if (trumpsInHand >= 4) {
+      winProbability += 0.10;
+    } else if (trumpsInHand >= 3) {
       winProbability += 0.05;
     }
-    // Malus si aucun atout.
-    else if (trumpsInHand == 0) {
+
+    // Bonus pour atouts forts
+    if (trumpValue >= 19) {
+      winProbability += 0.15;
+    } else if (trumpValue >= 16) {
+      winProbability += 0.10;
+    } else if (trumpValue >= 13) {
+      winProbability += 0.05;
+    }
+
+    // Malus pour atouts faibles
+    if (trumpValue <= 7) {
+      winProbability -= 0.15;
+    } else if (trumpValue <= 10) {
       winProbability -= 0.10;
     }
 
-    return winProbability.clamp(0.05, 0.98);
+    return winProbability.clamp(0.05, 0.95);
   }
 }

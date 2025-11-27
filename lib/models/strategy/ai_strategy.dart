@@ -48,6 +48,18 @@ abstract class AIStrategy {
     if (currentWinner == null) return true;
     return card.compareTo(currentWinner) > 0;
   }
+
+  /// Récupère les cartes visibles des adversaires
+  /// Utile pour le blind round où on peut voir les cartes des autres
+  List<Card> getOpponentCards(Player player, GameState gameState) {
+    List<Card> visibleCards = [];
+    for (var p in gameState.players) {
+      if (p != player) {
+        visibleCards.addAll(p.hand);
+      }
+    }
+    return visibleCards;
+  }
 }
 
 class AIStrategyFactory {
