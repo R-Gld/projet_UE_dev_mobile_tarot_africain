@@ -44,156 +44,165 @@ class BlindRoundPreviewWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          // Titre
-          Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: GameConstants.spacingLarge,
-              vertical: GameConstants.spacingSmall,
-            ),
-            decoration: BoxDecoration(
-              color: (isDark ? Colors.purple.shade700 : Colors.purple.shade100)
-                  .withAlpha(128),
-              borderRadius: BorderRadius.circular(
-                GameConstants.borderRadiusLarge,
+    return SingleChildScrollView(
+      child: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(height: GameConstants.spacingMedium),
+            // Titre
+            Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: GameConstants.spacingLarge,
+                vertical: GameConstants.spacingSmall,
               ),
-            ),
-            child: Text(
-              'Dernier tour - Cartes des adversaires',
-              style: TextStyle(
-                fontSize: GameConstants.fontSizeLarge,
-                fontWeight: FontWeight.bold,
-                color: isDark ? Colors.white : Colors.black87,
+              decoration: BoxDecoration(
+                color:
+                    (isDark ? Colors.purple.shade700 : Colors.purple.shade100)
+                        .withAlpha(128),
+                borderRadius: BorderRadius.circular(
+                  GameConstants.borderRadiusLarge,
+                ),
               ),
-            ),
-          ),
-          const SizedBox(height: GameConstants.spacingLarge),
-
-          // Cartes des adversaires (section supérieure)
-          Wrap(
-            spacing: GameConstants.spacingLarge,
-            runSpacing: GameConstants.spacingMedium,
-            alignment: WrapAlignment.center,
-            children: opponents.map((opponent) {
-              // Récupère la carte de l'adversaire (il n'a qu'une carte au tour à l'aveugle)
-              Card? opponentCard = opponent.hand.isNotEmpty
-                  ? opponent.hand.first
-                  : null;
-
-              return Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  // Nom de l'adversaire
-                  Text(
-                    opponent.name,
-                    style: TextStyle(
-                      fontSize: GameConstants.fontSizeMedium,
-                      fontWeight: FontWeight.bold,
-                      color: isDark ? Colors.white : Colors.black,
-                    ),
-                  ),
-                  const SizedBox(height: GameConstants.spacingSmall),
-
-                  // Carte de l'adversaire avec bordure distinctive
-                  Container(
-                    padding: const EdgeInsets.all(GameConstants.spacingSmall),
-                    decoration: BoxDecoration(
-                      border: Border.all(color: Colors.amber, width: 2),
-                      borderRadius: BorderRadius.circular(
-                        GameConstants.borderRadiusMedium,
-                      ),
-                      color:
-                          (isDark ? Colors.grey.shade800 : Colors.grey.shade100)
-                              .withAlpha(128),
-                    ),
-                    child: opponentCard != null
-                        ? PlayingCardView(
-                            card: opponentCard,
-                            width: GameConstants.cardWidth * 1.3,
-                          )
-                        : Container(
-                            width: GameConstants.cardWidth * 1.3,
-                            height: GameConstants.cardWidth * 1.3 * 1.4,
-                            decoration: BoxDecoration(
-                              color: Colors.grey.shade300,
-                              borderRadius: BorderRadius.circular(
-                                GameConstants.borderRadiusMedium,
-                              ),
-                            ),
-                            child: const Center(child: Text('Aucune carte')),
-                          ),
-                  ),
-                ],
-              );
-            }).toList(),
-          ),
-
-          // Séparateur si des cartes ont été jouées
-          if (currentTrickCards.isNotEmpty) ...[
-            const SizedBox(height: GameConstants.spacingXLarge),
-            Divider(
-              color: isDark ? Colors.white38 : Colors.black38,
-              thickness: 1,
-              indent: GameConstants.spacingXXLarge,
-              endIndent: GameConstants.spacingXXLarge,
-            ),
-            const SizedBox(height: GameConstants.spacingLarge),
-
-            // Pli actuel (section inférieure - similaire à GamePlayWidget)
-            Text(
-              'Pli ${currentTrick + 1}/$cardsPerRound',
-              style: TextStyle(
-                fontSize: GameConstants.fontSizeXLarge,
-                fontWeight: FontWeight.bold,
-                color: isDark ? Colors.white : Colors.black,
+              child: Text(
+                'Dernier tour - Cartes des adversaires',
+                style: TextStyle(
+                  fontSize: GameConstants.fontSizeLarge,
+                  fontWeight: FontWeight.bold,
+                  color: isDark ? Colors.white : Colors.black87,
+                ),
               ),
             ),
             const SizedBox(height: GameConstants.spacingMedium),
+
+            // Cartes des adversaires (section supérieure)
             Wrap(
-              spacing: 10,
-              runSpacing: 10,
+              spacing: GameConstants.spacingLarge,
+              runSpacing: GameConstants.spacingMedium,
               alignment: WrapAlignment.center,
-              children: currentTrickCards.asMap().entries.map((entry) {
-                int idx = entry.key;
-                Card card = entry.value;
-                int playerIdx = currentTrickPlayerIndices[idx];
+              children: opponents.map((opponent) {
+                // Récupère la carte de l'adversaire (il n'a qu'une carte au tour à l'aveugle)
+                Card? opponentCard = opponent.hand.isNotEmpty
+                    ? opponent.hand.first
+                    : null;
 
                 return Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
+                    // Nom de l'adversaire
                     Text(
-                      allPlayers[playerIdx].name,
+                      opponent.name,
                       style: TextStyle(
-                        fontSize: GameConstants.fontSizeSmall,
+                        fontSize: GameConstants.fontSizeMedium,
                         fontWeight: FontWeight.bold,
                         color: isDark ? Colors.white : Colors.black,
                       ),
                     ),
-                    const SizedBox(height: GameConstants.spacingXSmall),
+                    const SizedBox(height: GameConstants.spacingSmall),
+
+                    // Carte de l'adversaire avec bordure distinctive
                     Container(
-                      padding: const EdgeInsets.all(
-                        GameConstants.spacingXSmall,
-                      ),
+                      padding: const EdgeInsets.all(GameConstants.spacingSmall),
                       decoration: BoxDecoration(
+                        border: Border.all(color: Colors.amber, width: 2),
                         borderRadius: BorderRadius.circular(
                           GameConstants.borderRadiusMedium,
                         ),
-                        boxShadow: _buildExcuseGlow(card),
+                        color:
+                            (isDark
+                                    ? Colors.grey.shade800
+                                    : Colors.grey.shade100)
+                                .withAlpha(128),
                       ),
-                      child: PlayingCardView(
-                        card: card,
-                        width: GameConstants.cardWidth,
-                      ),
+                      child: opponentCard != null
+                          ? PlayingCardView(
+                              card: opponentCard,
+                              width: GameConstants.cardWidth * 1.2,
+                            )
+                          : Container(
+                              width: GameConstants.cardWidth * 1.2,
+                              height: GameConstants.cardWidth * 1.2 * 1.4,
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                color: Colors.grey.shade300,
+                                borderRadius: BorderRadius.circular(
+                                  GameConstants.borderRadiusMedium,
+                                ),
+                              ),
+                              child: const Center(child: Text('Aucune carte')),
+                            ),
                     ),
                   ],
                 );
               }).toList(),
             ),
+
+            // Séparateur si des cartes ont été jouées
+            if (currentTrickCards.isNotEmpty) ...[
+              const SizedBox(height: GameConstants.spacingMedium),
+              Divider(
+                color: isDark ? Colors.white38 : Colors.black38,
+                thickness: 1,
+                indent: GameConstants.spacingXXLarge,
+                endIndent: GameConstants.spacingXXLarge,
+              ),
+              const SizedBox(height: GameConstants.spacingMedium),
+
+              // Pli actuel (section inférieure - similaire à GamePlayWidget)
+              Text(
+                'Pli ${currentTrick + 1}/$cardsPerRound',
+                style: TextStyle(
+                  fontSize: GameConstants.fontSizeXLarge,
+                  fontWeight: FontWeight.bold,
+                  color: isDark ? Colors.white : Colors.black,
+                ),
+              ),
+              const SizedBox(height: GameConstants.spacingMedium),
+              Wrap(
+                spacing: 10,
+                runSpacing: 10,
+                alignment: WrapAlignment.center,
+                children: currentTrickCards.asMap().entries.map((entry) {
+                  int idx = entry.key;
+                  Card card = entry.value;
+                  int playerIdx = currentTrickPlayerIndices[idx];
+
+                  return Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        allPlayers[playerIdx].name,
+                        style: TextStyle(
+                          fontSize: GameConstants.fontSizeSmall,
+                          fontWeight: FontWeight.bold,
+                          color: isDark ? Colors.white : Colors.black,
+                        ),
+                      ),
+                      const SizedBox(height: GameConstants.spacingXSmall),
+                      Container(
+                        padding: const EdgeInsets.all(
+                          GameConstants.spacingXSmall,
+                        ),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(
+                            GameConstants.borderRadiusMedium,
+                          ),
+                          boxShadow: _buildExcuseGlow(card),
+                        ),
+                        child: PlayingCardView(
+                          card: card,
+                          width: GameConstants.cardWidth,
+                        ),
+                      ),
+                    ],
+                  );
+                }).toList(),
+              ),
+              const SizedBox(height: GameConstants.spacingMedium),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
