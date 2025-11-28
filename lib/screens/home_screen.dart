@@ -4,6 +4,7 @@ import 'game_screen.dart';
 import '../models/strategy/ai_strategy.dart';
 import '../widgets/difficulty_selector.dart';
 import '../widgets/theme_selector.dart';
+import '../widgets/pdf_viewer_dialog.dart';
 import '../services/theme_service.dart';
 import '../themes/app_themes.dart';
 import '../constants/app_strings.dart';
@@ -38,23 +39,44 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  // Bouton de thème en haut à droite
-                  Align(
-                    alignment: Alignment.topRight,
-                    child: IconButton(
-                      onPressed: () {
-                        showDialog(
-                          context: context,
-                          builder: (context) => const ThemeSelector(),
-                        );
-                      },
-                      icon: Icon(
-                        isDark ? Icons.dark_mode : Icons.light_mode,
-                        color: Colors.white,
-                        size: 28,
+                  // Boutons en haut (PDF à gauche, thème à droite)
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      // Bouton PDF des consignes en haut à gauche
+                      IconButton(
+                        onPressed: () {
+                          showDialog(
+                            context: context,
+                            builder: (context) => const PdfViewerDialog(
+                              assetPath: 'assets/pdf/consignes.pdf',
+                              title: 'Consignes du projet',
+                            ),
+                          );
+                        },
+                        icon: const Icon(
+                          Icons.description,
+                          color: Colors.white,
+                          size: 28,
+                        ),
+                        tooltip: 'Consignes du projet',
                       ),
-                      tooltip: AppStrings.themeTooltip,
-                    ),
+                      // Bouton de thème en haut à droite
+                      IconButton(
+                        onPressed: () {
+                          showDialog(
+                            context: context,
+                            builder: (context) => const ThemeSelector(),
+                          );
+                        },
+                        icon: Icon(
+                          isDark ? Icons.dark_mode : Icons.light_mode,
+                          color: Colors.white,
+                          size: 28,
+                        ),
+                        tooltip: AppStrings.themeTooltip,
+                      ),
+                    ],
                   ),
 
                   const Text(

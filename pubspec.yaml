@@ -34,6 +34,7 @@ dependencies:
   cupertino_icons: ^1.0.8
   provider: ^6.1.2
   shared_preferences: ^2.2.3
+  syncfusion_flutter_pdfviewer: ^27.2.5
 
 dev_dependencies:
   flutter_test:
@@ -59,6 +60,7 @@ flutter:
   assets:
     - assets/images/cards/
     - assets/sounds/
+    - assets/pdf/
 
   # To add assets to your application, add an assets section, like this:
   # assets:
