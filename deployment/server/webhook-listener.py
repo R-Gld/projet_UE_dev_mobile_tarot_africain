@@ -51,7 +51,7 @@ class WebhookHandler(BaseHTTPRequestHandler):
         """Override to use custom logging"""
         return
 
-    def do_post(self):
+    def do_POST(self):
         """Handle POST requests from GitHub Actions"""
         content_length = int(self.headers.get('Content-Length', 0))
         payload = self.rfile.read(content_length)
@@ -107,7 +107,7 @@ class WebhookHandler(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(f'Error: {str(e)}'.encode())
 
-    def do_get(self):
+    def do_GET(self):
         """Health check endpoint"""
         self.send_response(200)
         self.end_headers()
