@@ -4,8 +4,23 @@
 [![Flutter](https://img.shields.io/badge/Flutter-3.24.0-blue.svg)](https://flutter.dev/)
 [![Tests](https://img.shields.io/badge/tests-78%20passing-success.svg)](https://github.com/VOTRE_USERNAME/projet_dev_mobile/actions)
 [![codecov](https://codecov.io/gh/R-Gld/projet_UE_dev_mobile_tarot_africain/graph/badge.svg?token=8ePSPrgHDg)](https://codecov.io/gh/R-Gld/projet_UE_dev_mobile_tarot_africain)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 Jeu de Tarot Africain développé en Flutter avec IA multi-niveaux.
+
+**🎮 [Jouer en ligne](https://tarot-africain.rgld.fr)**
+
+## À propos du projet
+
+Ce projet a été réalisé dans le cadre de l'**UE Développement Mobile** du **Master 1 Ingénierie Système et Logiciel (ISL)** de l'Université de Franche-Comté à Besançon (année universitaire 2025-2026, semestre 1).
+
+### Objectifs pédagogiques
+
+- **Développement mobile cross-platform** : Maîtrise de Flutter pour créer une application fonctionnant sur Android, iOS et Web
+- **Architecture logicielle** : Utilisation de patterns (Provider pour la gestion d'état, Strategy pattern pour les différents niveaux d'IA)
+- **Tests et qualité de code** : Tests unitaires avec couverture de code suivie sur Codecov
+- **CI/CD** : Intégration continue avec GitHub Actions (tests automatiques, builds multi-plateformes)
+- **Déploiement automatisé** : Pipeline de déploiement vers la production avec webhook
 
 ## Fonctionnalités
 
@@ -54,7 +69,12 @@ flutter test
 
 # Tests avec couverture
 flutter test --coverage
+```
 
+Le rapport de couverture de code détaillé est disponible sur **[Codecov](https://codecov.io/gh/R-Gld/projet_UE_dev_mobile_tarot_africain)**.
+
+Pour consulter le rapport localement :
+```bash
 # Générer le rapport HTML
 genhtml coverage/lcov.info -o coverage/html
 open coverage/html/index.html
@@ -76,10 +96,12 @@ lib/
 └── themes/             # Thèmes de l'app
 ```
 
-## Contribution
+## Auteur
 
-Projet dans le cadre de l'UE Développement Mobile du Master 1 - Ingenierie Système et Logiciel de Besançon.
+Développé par **[R-Gld](https://github.com/R-Gld)**
 
 ## Licence
 
-MIT License
+**GPL-3.0 License**
+
+Ce projet est sous licence GNU General Public License v3.0. Toute modification ou distribution de ce projet doit être partagée sous la même licence.
