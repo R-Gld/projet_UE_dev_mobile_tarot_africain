@@ -28,8 +28,7 @@ class EasyStrategy extends AIStrategy {
     // Tours normaux : réduire le facteur pour être plus faible
     int trumpCount = player.hand.where((c) => c.isTrump).length;
 
-    // Estimation très simple : 40-60% des atouts -> plis potentiels
-    double estimateFloat = (trumpCount * 0.4) + (random.nextDouble() * 0.2);
+    double estimateFloat = (trumpCount * 0.5) + (random.nextDouble() * 0.2);
     int estimate = estimateFloat.round();
 
     // Ajoute un léger bruit aléatoire pour rendre l'IA imprévisible
@@ -48,7 +47,7 @@ class EasyStrategy extends AIStrategy {
   Card chooseCard(Player player, GameState gameState) {
     // Copie la main.
     List<Card> hand = List.from(player.hand);
-    if (hand.isEmpty) return player.hand[0];
+    if (hand.isEmpty) return hand[0];
 
     // Mélange aléatoire -> stratégie totalement basique.
     hand.shuffle(random);

@@ -82,7 +82,7 @@ class HardStrategy extends AIStrategy {
     }
 
     // Bonus pour la présence de l'Excuse (très flexible).
-    if (hasExcuse) strength += 0.4;
+    if (hasExcuse) strength += 0.6;
 
     // Convertit le score en estimation de plis.
     int estimate = strength.round().clamp(0, cardsInHand);
@@ -214,12 +214,8 @@ class HardStrategy extends AIStrategy {
       if (currentWinner == null) return 22;
 
       if (currentWinner is TrumpCard) {
-        // Nombre d'atouts supérieurs au 22 déjà joués.
-        int strongerPlayed = playedTrumps.where((v) => v > 22).length;
-
-        // Si 22 gagne et qu'aucun 23+ (inexistant) n'est joué.
         if (currentWinner.value < 22) {
-          if (strongerPlayed == 0) return 22;
+          return 22; // Jouer Excuse=22 pour gagner
         }
       }
     }
@@ -333,7 +329,7 @@ class ExpertStrategy extends HardStrategy {
     }
 
     // Bonus si Excuse.
-    if (hasExcuse) expectedTricks += 0.4;
+    if (hasExcuse) expectedTricks += 0.6;
 
     // Si dernier joueur, attention au total à ne pas atteindre.
     int position = existingBids.length;

@@ -54,8 +54,7 @@ class AppStrings {
 
   static const bidDialogTitle = 'Faites votre annonce';
   static const bidDialogInstruction = 'Combien de plis pensez-vous remporter ?';
-  static const bidErrorInvalidSum =
-      'État invalide : la somme des annonces existantes ne peut pas égaler le total des cartes.';
+  static const bidErrorInvalidSum = 'État invalide : la somme des annonces existantes ne peut pas égaler le total des cartes.';
 
   // === DIFFICULTY SELECTOR ===
   static const difficultyTitle = 'Niveau de difficulté';
