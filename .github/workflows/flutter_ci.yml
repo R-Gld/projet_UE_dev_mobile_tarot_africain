@@ -195,8 +195,8 @@ jobs:
           PAYLOAD='{"ref": "${{ github.ref }}", "repository": "${{ github.repository }}", "commit": "${{ github.sha }}"}'
           SIGNATURE=$(echo -n "$PAYLOAD" | openssl dgst -sha256 -hmac '${{ secrets.WEBHOOK_SECRET }}' | sed 's/^.*= //')
           
-          curl -v -o /tmp/response.txt -w "%{http_code}" -X POST \
+          curl -o /tmp/response.txt -w "%{http_code}" -X POST \
             -H "Content-Type: application/json" \
             -H "X-Hub-Signature-256: sha256=$SIGNATURE" \
             -d "$PAYLOAD" \
-            ${{ secrets.DEPLOY_WEBHOOK_URL }} 2>&1
+            ${{ secrets.DEPLOY_WEBHOOK_URL }}
