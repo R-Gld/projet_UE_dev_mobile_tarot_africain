@@ -18,29 +18,21 @@ class ThemeService extends ChangeNotifier {
 
   /// Charge le mode de thème depuis les préférences
   Future<void> _loadThemeMode() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      final savedIndex = prefs.getInt(_themeKey);
+    final prefs = await SharedPreferences.getInstance();
+    final savedIndex = prefs.getInt(_themeKey);
 
-      if (savedIndex != null &&
-          savedIndex >= 0 &&
-          savedIndex < ThemeMode.values.length) {
-        _themeMode = ThemeMode.values[savedIndex];
-        notifyListeners();
-      }
-    } catch (e) {
-      debugPrint('Erreur lors du chargement du thème: $e');
+    if (savedIndex != null &&
+        savedIndex >= 0 &&
+        savedIndex < ThemeMode.values.length) {
+      _themeMode = ThemeMode.values[savedIndex];
+      notifyListeners();
     }
   }
 
   /// Sauvegarde le mode de thème dans les préférences
   Future<void> _saveThemeMode() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setInt(_themeKey, _themeMode.index);
-    } catch (e) {
-      debugPrint('Erreur lors de la sauvegarde du thème: $e');
-    }
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(_themeKey, _themeMode.index);
   }
 
   /// Change le mode de thème
