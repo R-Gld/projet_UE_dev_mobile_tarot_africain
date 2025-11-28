@@ -84,26 +84,28 @@ class WebhookHandler(BaseHTTPRequestHandler):
                     timeout=300
                 )
 
-                if result.returncode == 0:
-                    try:
+                # Try to send response, but don't fail if connection is closed
+                try:
+                    if result.returncode == 0:
                         self.send_response(200)
                         self.send_header('Content-Type', 'text/plain')
                         self.end_headers()
                         self.wfile.write(b'Deployment triggered successfully')
                         self.wfile.flush()
-                    except (BrokenPipeError, ConnectionResetError):
-                        pass
-                    log("Deployment successful!")
-                    log(f"Output: {result.stdout}")
-                else:
-                    try:
+                    else:
                         self.send_response(500)
                         self.send_header('Content-Type', 'text/plain')
                         self.end_headers()
                         self.wfile.write(b'Deployment failed')
                         self.wfile.flush()
-                    except (BrokenPipeError, ConnectionResetError):
-                        pass
+                except (BrokenPipeError, ConnectionResetError, OSError):
+                    log("Client disconnected before receiving response (this is normal)")
+
+                # Log after attempting to send response
+                if result.returncode == 0:
+                    log("Deployment successful!")
+                    log(f"Output: {result.stdout}")
+                else:
                     log(f"Deployment failed with code {result.returncode}")
                     log(f"Error: {result.stderr}")
 
