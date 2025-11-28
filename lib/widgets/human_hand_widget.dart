@@ -99,6 +99,8 @@ class HumanHandWidget extends StatelessWidget {
                         card: card,
                         width: GameConstants.cardWidth,
                         showBack: shouldHideCard,
+                        isGrayed: biddingPhase,
+                        isDark: isDark,
                       ),
                     ),
                   );
