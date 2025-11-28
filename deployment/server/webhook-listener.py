@@ -53,71 +53,92 @@ class WebhookHandler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         """Handle POST requests from GitHub Actions"""
-        content_length = int(self.headers.get('Content-Length', 0))
-        payload = self.rfile.read(content_length)
-        signature = self.headers.get('X-Hub-Signature-256', '')
-
-        log(f"Received webhook request from {self.client_address[0]}")
-
-        if not verify_signature(payload, signature):
-            self.send_response(401)
-            self.send_header('Content-Type', 'text/plain')
-            self.end_headers()
-            self.wfile.write(b'Invalid signature')
-            self.wfile.flush()
-            log("ERROR: Invalid signature!")
-            return
-
         try:
-            data = json.loads(payload.decode('utf-8'))
-            log(f"Webhook data: {json.dumps(data, indent=2)}")
+            content_length = int(self.headers.get('Content-Length', 0))
+            payload = self.rfile.read(content_length)
+            signature = self.headers.get('X-Hub-Signature-256', '')
 
-            log("Triggering deployment script...")
-            result = subprocess.run(
-                ['/bin/bash', DEPLOY_SCRIPT],
-                capture_output=True,
-                text=True,
-                timeout=300
-            )
+            log(f"Received webhook request from {self.client_address[0]}")
 
-            if result.returncode == 0:
-                self.send_response(200)
-                self.send_header('Content-Type', 'text/plain')
-                self.end_headers()
-                self.wfile.write(b'Deployment triggered successfully')
-                self.wfile.flush()
-                log("Deployment successful!")
-                log(f"Output: {result.stdout}")
-            else:
-                self.send_response(500)
-                self.send_header('Content-Type', 'text/plain')
-                self.end_headers()
-                self.wfile.write(b'Deployment failed')
-                self.wfile.flush()
-                log(f"Deployment failed with code {result.returncode}")
-                log(f"Error: {result.stderr}")
+            if not verify_signature(payload, signature):
+                try:
+                    self.send_response(401)
+                    self.send_header('Content-Type', 'text/plain')
+                    self.end_headers()
+                    self.wfile.write(b'Invalid signature')
+                    self.wfile.flush()
+                except (BrokenPipeError, ConnectionResetError):
+                    pass
+                log("ERROR: Invalid signature!")
+                return
 
-        except json.JSONDecodeError:
-            self.send_response(400)
-            self.send_header('Content-Type', 'text/plain')
-            self.end_headers()
-            self.wfile.write(b'Invalid JSON')
-            self.wfile.flush()
-            log("ERROR: Invalid JSON payload")
-        except subprocess.TimeoutExpired:
-            self.send_response(500)
-            self.send_header('Content-Type', 'text/plain')
-            self.end_headers()
-            self.wfile.write(b'Deployment timeout')
-            self.wfile.flush()
-            log("ERROR: Deployment script timeout")
-        except Exception as e:
-            self.send_response(500)
-            self.send_header('Content-Type', 'text/plain')
-            self.end_headers()
-            self.wfile.write(f'Error: {str(e)}'.encode())
-            self.wfile.flush()
-            log(f"ERROR: {str(e)}")
+            try:
+                data = json.loads(payload.decode('utf-8'))
+                log(f"Webhook data: {json.dumps(data, indent=2)}")
+
+                log("Triggering deployment script...")
+                result = subprocess.run(
+                    ['/bin/bash', DEPLOY_SCRIPT],
+                    capture_output=True,
+                    text=True,
+                    timeout=300
+                )
+
+                if result.returncode == 0:
+                    try:
+                        self.send_response(200)
+                        self.send_header('Content-Type', 'text/plain')
+                        self.end_headers()
+                        self.wfile.write(b'Deployment triggered successfully')
+                        self.wfile.flush()
+                    except (BrokenPipeError, ConnectionResetError):
+                        pass
+                    log("Deployment successful!")
+                    log(f"Output: {result.stdout}")
+                else:
+                    try:
+                        self.send_response(500)
+                        self.send_header('Content-Type', 'text/plain')
+                        self.end_headers()
+                        self.wfile.write(b'Deployment failed')
+                        self.wfile.flush()
+                    except (BrokenPipeError, ConnectionResetError):
+                        pass
+                    log(f"Deployment failed with code {result.returncode}")
+                    log(f"Error: {result.stderr}")
+
+            except json.JSONDecodeError:
+                try:
+                    self.send_response(400)
+                    self.send_header('Content-Type', 'text/plain')
+                    self.end_headers()
+                    self.wfile.write(b'Invalid JSON')
+                    self.wfile.flush()
+                except (BrokenPipeError, ConnectionResetError):
+                    pass
+                log("ERROR: Invalid JSON payload")
+            except subprocess.TimeoutExpired:
+                try:
+                    self.send_response(500)
+                    self.send_header('Content-Type', 'text/plain')
+                    self.end_headers()
+                    self.wfile.write(b'Deployment timeout')
+                    self.wfile.flush()
+                except (BrokenPipeError, ConnectionResetError):
+                    pass
+                log("ERROR: Deployment script timeout")
+            except Exception as e:
+                try:
+                    self.send_response(500)
+                    self.send_header('Content-Type', 'text/plain')
+                    self.end_headers()
+                    self.wfile.write(f'Error: {str(e)}'.encode())
+                    self.wfile.flush()
+                except (BrokenPipeError, ConnectionResetError):
+                    pass
+                log(f"ERROR: {str(e)}")
+        except (BrokenPipeError, ConnectionResetError):
+            log("Connection closed by client (this is normal)")
 
     def do_GET(self):
         """Health check endpoint"""
