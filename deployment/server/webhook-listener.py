@@ -60,10 +60,12 @@ class WebhookHandler(BaseHTTPRequestHandler):
         log(f"Received webhook request from {self.client_address[0]}")
 
         if not verify_signature(payload, signature):
-            log("ERROR: Invalid signature!")
             self.send_response(401)
+            self.send_header('Content-Type', 'text/plain')
             self.end_headers()
             self.wfile.write(b'Invalid signature')
+            self.wfile.flush()
+            log("ERROR: Invalid signature!")
             return
 
         try:
@@ -79,39 +81,51 @@ class WebhookHandler(BaseHTTPRequestHandler):
             )
 
             if result.returncode == 0:
-                log("Deployment successful!")
-                log(f"Output: {result.stdout}")
                 self.send_response(200)
+                self.send_header('Content-Type', 'text/plain')
                 self.end_headers()
                 self.wfile.write(b'Deployment triggered successfully')
+                self.wfile.flush()
+                log("Deployment successful!")
+                log(f"Output: {result.stdout}")
             else:
-                log(f"Deployment failed with code {result.returncode}")
-                log(f"Error: {result.stderr}")
                 self.send_response(500)
+                self.send_header('Content-Type', 'text/plain')
                 self.end_headers()
                 self.wfile.write(b'Deployment failed')
+                self.wfile.flush()
+                log(f"Deployment failed with code {result.returncode}")
+                log(f"Error: {result.stderr}")
 
         except json.JSONDecodeError:
-            log("ERROR: Invalid JSON payload")
             self.send_response(400)
+            self.send_header('Content-Type', 'text/plain')
             self.end_headers()
             self.wfile.write(b'Invalid JSON')
+            self.wfile.flush()
+            log("ERROR: Invalid JSON payload")
         except subprocess.TimeoutExpired:
-            log("ERROR: Deployment script timeout")
             self.send_response(500)
+            self.send_header('Content-Type', 'text/plain')
             self.end_headers()
             self.wfile.write(b'Deployment timeout')
+            self.wfile.flush()
+            log("ERROR: Deployment script timeout")
         except Exception as e:
-            log(f"ERROR: {str(e)}")
             self.send_response(500)
+            self.send_header('Content-Type', 'text/plain')
             self.end_headers()
             self.wfile.write(f'Error: {str(e)}'.encode())
+            self.wfile.flush()
+            log(f"ERROR: {str(e)}")
 
     def do_GET(self):
         """Health check endpoint"""
         self.send_response(200)
+        self.send_header('Content-Type', 'text/plain')
         self.end_headers()
         self.wfile.write(b'Webhook listener is running')
+        self.wfile.flush()
 
 if __name__ == '__main__':
     if not WEBHOOK_SECRET:
