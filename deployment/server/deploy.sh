@@ -20,7 +20,7 @@ log "Pulling latest changes from git..."
 git pull origin main
 
 log "Building Flutter web application..."
-flutter build web --release
+/opt/flutter/bin/flutter build web --release
 
 log "Setting proper permissions..."
 sudo chown -R Rgld_:Rgld_ build/web
