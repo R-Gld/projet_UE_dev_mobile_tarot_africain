@@ -16,6 +16,7 @@ class BlindRoundPreviewWidget extends StatelessWidget {
   final int currentTrick;
   final int cardsPerRound;
 
+  /// TODO Check on apple IOS / blind round is not responsive (playing_card_view is under this)
   const BlindRoundPreviewWidget({
     super.key,
     required this.opponents,

@@ -90,7 +90,7 @@ class GameConstants {
 
   /// Taille d'icône petite
   static const double iconSizeSmall = 20.0;
-
+ 
   /// Taille d'icône moyenne
   static const double iconSizeMedium = 28.0;
 

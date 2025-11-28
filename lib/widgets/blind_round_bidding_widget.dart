@@ -18,6 +18,7 @@ class BlindRoundBiddingWidget extends StatelessWidget {
   final bool biddingPhase;
   final int biddingPlayerIndex;
 
+  /// TODO Check on apple IOS / blind round is not responsive (playing_card_view is under this)
   const BlindRoundBiddingWidget({
     super.key,
     required this.opponents,
