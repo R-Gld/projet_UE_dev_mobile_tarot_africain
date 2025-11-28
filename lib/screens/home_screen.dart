@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'game_screen.dart';
@@ -44,23 +45,27 @@ class _HomeScreenState extends State<HomeScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       // Bouton PDF des consignes en haut à gauche
-                      IconButton(
-                        onPressed: () {
-                          showDialog(
-                            context: context,
-                            builder: (context) => const PdfViewerDialog(
-                              assetPath: 'assets/pdf/consignes.pdf',
-                              title: 'Consignes du projet',
-                            ),
-                          );
-                        },
-                        icon: const Icon(
-                          Icons.description,
-                          color: Colors.white,
-                          size: 28,
+                      // Uniquement disponible pour mobile pour une raison qui m'échappe (le pdf s'affiche pas sur web browser)
+                      // pas tester sur IOS
+                      // TODO fix ça
+                      if (!kIsWeb)
+                        IconButton(
+                          onPressed: () {
+                            showDialog(
+                              context: context,
+                              builder: (context) => const PdfViewerDialog(
+                                assetPath: 'assets/pdf/consignes.pdf',
+                                title: 'Consignes du projet',
+                              ),
+                            );
+                          },
+                          icon: const Icon(
+                            Icons.description,
+                            color: Colors.white,
+                            size: 28,
+                          ),
+                          tooltip: 'Consignes du projet',
                         ),
-                        tooltip: 'Consignes du projet',
-                      ),
                       // Bouton de thème en haut à droite
                       IconButton(
                         onPressed: () {
