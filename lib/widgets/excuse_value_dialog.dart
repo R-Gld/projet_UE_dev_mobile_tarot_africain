@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../constants/app_strings.dart';
 
 /// Dialogue pour choisir la valeur de l'Excuse (0 ou 22)
 /// Appelé lorsque le joueur joue l'Excuse
@@ -11,11 +12,11 @@ class ExcuseValueDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text("Choisissez la valeur de l'Excuse"),
+      title: const Text(AppStrings.excuseValueTitle),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text("L'Excuse peut valoir :", style: TextStyle(fontSize: 16)),
+          const Text(AppStrings.excuseValueInstruction, style: TextStyle(fontSize: 16)),
           const SizedBox(height: 20),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -41,7 +42,7 @@ class ExcuseValueDialog extends StatelessWidget {
                         ),
                       ),
                       SizedBox(height: 5),
-                      Text('Perdre le pli', style: TextStyle(fontSize: 12)),
+                      Text(AppStrings.excuseLoseTrick, style: TextStyle(fontSize: 12)),
                     ],
                   ),
                 ),
@@ -68,7 +69,7 @@ class ExcuseValueDialog extends StatelessWidget {
                         ),
                       ),
                       SizedBox(height: 5),
-                      Text('Gagner le pli', style: TextStyle(fontSize: 12)),
+                      Text(AppStrings.excuseWinTrick, style: TextStyle(fontSize: 12)),
                     ],
                   ),
                 ),

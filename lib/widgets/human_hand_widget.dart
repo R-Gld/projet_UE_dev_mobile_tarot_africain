@@ -4,6 +4,7 @@ import '../models/card.dart';
 import '../themes/app_themes.dart';
 import '../widgets/playing_card_view.dart';
 import '../constants/game_constants.dart';
+import '../constants/app_strings.dart';
 
 /// Widget affichant la main du joueur humain et permettant la sélection de cartes
 class HumanHandWidget extends StatelessWidget {
@@ -50,7 +51,7 @@ class HumanHandWidget extends StatelessWidget {
         children: [
           if (!biddingPhase)
             Text(
-              'Votre annonce: ${human.currentBid ?? "?"} - Plis: ${human.tricksWon}',
+              AppStrings.yourBidAndTricks(human.currentBid, human.tricksWon),
               style: TextStyle(
                 fontSize: GameConstants.fontSizeRegular,
                 fontWeight: FontWeight.bold,
@@ -59,7 +60,7 @@ class HumanHandWidget extends StatelessWidget {
             ),
           if (!biddingPhase && shouldHideCard)
             Text(
-              'Votre carte (cachée)',
+              AppStrings.yourHiddenCard,
               style: TextStyle(
                 fontSize: GameConstants.fontSizeSmall,
                 fontStyle: FontStyle.italic,
@@ -121,7 +122,7 @@ class HumanHandWidget extends StatelessWidget {
                     size: GameConstants.iconSizeSmall,
                   ),
                   label: const Text(
-                    'Jouer la carte',
+                    AppStrings.playCardButton,
                     style: TextStyle(fontSize: GameConstants.fontSizeRegular),
                   ),
                   style: ElevatedButton.styleFrom(

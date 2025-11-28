@@ -3,6 +3,7 @@ import '../models/card.dart';
 import '../models/player.dart';
 import '../widgets/playing_card_view.dart';
 import '../constants/game_constants.dart';
+import '../constants/app_strings.dart';
 
 /// Widget affichant la zone de jeu avec les cartes jouées dans le pli actuel
 class GamePlayWidget extends StatelessWidget {
@@ -46,7 +47,7 @@ class GamePlayWidget extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
-            'Pli ${currentTrick + 1}/$cardsPerRound',
+            AppStrings.trickCounter(currentTrick + 1, cardsPerRound),
             style: TextStyle(
               fontSize: GameConstants.fontSizeXLarge,
               fontWeight: FontWeight.bold,

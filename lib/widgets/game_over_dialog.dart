@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/player.dart';
+import '../constants/app_strings.dart';
 
 /// Dialog affiché à la fin de la partie
 class GameOverDialog extends StatelessWidget {
@@ -17,19 +18,19 @@ class GameOverDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Partie terminée !'),
+      title: const Text(AppStrings.gameOverTitle),
       content: Text(
-        '${winner.name} gagne avec ${winner.score} points !',
+        AppStrings.winnerMessage(winner.name, winner.score),
         style: const TextStyle(fontSize: 18),
       ),
       actions: [
         TextButton(
           onPressed: onBackToMenu,
-          child: const Text('Retour au menu'),
+          child: const Text(AppStrings.backToMenuButton),
         ),
         ElevatedButton(
           onPressed: onNewGame,
-          child: const Text('Nouvelle partie'),
+          child: const Text(AppStrings.newGameButton),
         ),
       ],
     );

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../services/theme_service.dart' as own_theme_service;
 import '../themes/app_themes.dart';
+import '../constants/app_strings.dart';
 
 class ThemeSelector extends StatelessWidget {
   const ThemeSelector({super.key});
@@ -12,15 +13,15 @@ class ThemeSelector extends StatelessWidget {
     final isDark = themeService.isDarkMode(context);
 
     return AlertDialog(
-      title: const Text("Thème de l'application"),
+      title: const Text(AppStrings.themeTitle),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           _buildThemeOption(
             context,
             icon: Icons.brightness_auto,
-            title: 'Système',
-            subtitle: 'Suit les paramètres du système',
+            title: AppStrings.themeSystem,
+            subtitle: AppStrings.themeSystemDesc,
             mode: own_theme_service.ThemeMode.system,
             currentMode: themeService.themeMode,
             isDark: isDark,
@@ -29,8 +30,8 @@ class ThemeSelector extends StatelessWidget {
           _buildThemeOption(
             context,
             icon: Icons.light_mode,
-            title: 'Clair',
-            subtitle: 'Thème lumineux',
+            title: AppStrings.themeLight,
+            subtitle: AppStrings.themeLightDesc,
             mode: own_theme_service.ThemeMode.light,
             currentMode: themeService.themeMode,
             isDark: isDark,
@@ -39,8 +40,8 @@ class ThemeSelector extends StatelessWidget {
           _buildThemeOption(
             context,
             icon: Icons.dark_mode,
-            title: 'Sombre',
-            subtitle: 'Thème sombre',
+            title: AppStrings.themeDark,
+            subtitle: AppStrings.themeDarkDesc,
             mode: own_theme_service.ThemeMode.dark,
             currentMode: themeService.themeMode,
             isDark: isDark,
@@ -50,7 +51,7 @@ class ThemeSelector extends StatelessWidget {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Fermer'),
+          child: const Text(AppStrings.closeButton),
         ),
       ],
     );

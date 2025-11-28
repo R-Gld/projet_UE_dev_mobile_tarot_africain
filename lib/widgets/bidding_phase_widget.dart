@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/player.dart';
 import '../themes/app_themes.dart';
 import '../constants/game_constants.dart';
+import '../constants/app_strings.dart';
 
 /// Widget affichant la phase d'annonces au centre de l'écran
 class BiddingPhaseDisplay extends StatelessWidget {
@@ -23,7 +24,7 @@ class BiddingPhaseDisplay extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
-            'Phase d\'annonces',
+            AppStrings.biddingPhaseTitle,
             style: TextStyle(
               fontSize: GameConstants.fontSizeTitle,
               fontWeight: FontWeight.bold,
@@ -37,7 +38,7 @@ class BiddingPhaseDisplay extends StatelessWidget {
             return Padding(
               padding: const EdgeInsets.all(GameConstants.spacingSmall),
               child: Text(
-                '${player.name}: ${player.currentBid ?? "..."}',
+                AppStrings.playerBid(player.name, player.currentBid),
                 style: TextStyle(
                   fontSize: GameConstants.fontSizeLarge,
                   fontWeight: idx == biddingPlayerIndex
@@ -99,7 +100,7 @@ class BidArea extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            'Faites votre annonce',
+            AppStrings.makeYourBid,
             style: TextStyle(
               fontSize: GameConstants.fontSizeLarge,
               fontWeight: FontWeight.bold,
@@ -108,7 +109,7 @@ class BidArea extends StatelessWidget {
           ),
           const SizedBox(height: GameConstants.spacingSmall),
           Text(
-            'Annonces actuelles: ${bids.isEmpty ? "Aucune" : bids.join(", ")}',
+            AppStrings.currentBids(bids),
             style: TextStyle(
               fontSize: GameConstants.fontSizeMedium,
               color: isDark ? Colors.white70 : Colors.black87,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/strategy/ai_strategy.dart';
+import '../constants/app_strings.dart';
 
 /// Widget pour sélectionner le niveau de difficulté
 class DifficultySelector extends StatelessWidget {
@@ -18,7 +19,7 @@ class DifficultySelector extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         const Text(
-          'Niveau de difficulté',
+          AppStrings.difficultyTitle,
           style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.bold,
@@ -29,8 +30,8 @@ class DifficultySelector extends StatelessWidget {
         _buildDifficultyButton(
           context,
           level: DifficultyLevel.easy,
-          title: 'Facile',
-          description: 'Joue aléatoirement',
+          title: AppStrings.difficultyEasy,
+          description: AppStrings.difficultyEasyDesc,
           icon: Icons.sentiment_very_satisfied,
           color: Colors.green.shade400,
         ),
@@ -38,8 +39,8 @@ class DifficultySelector extends StatelessWidget {
         _buildDifficultyButton(
           context,
           level: DifficultyLevel.hard,
-          title: 'Difficile',
-          description: 'Compte les cartes',
+          title: AppStrings.difficultyHard,
+          description: AppStrings.difficultyHardDesc,
           icon: Icons.sentiment_neutral,
           color: Colors.orange.shade400,
         ),
@@ -47,8 +48,8 @@ class DifficultySelector extends StatelessWidget {
         _buildDifficultyButton(
           context,
           level: DifficultyLevel.expert,
-          title: 'Expert',
-          description: 'Stratégie avancée',
+          title: AppStrings.difficultyExpert,
+          description: AppStrings.difficultyExpertDesc,
           icon: Icons.sentiment_dissatisfied_outlined,
           color: Colors.red.shade400,
         ),

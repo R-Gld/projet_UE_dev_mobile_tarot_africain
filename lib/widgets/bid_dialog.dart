@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../constants/app_strings.dart';
 
 /// Dialogue pour faire une annonce
 /// Affiche les annonces existantes et propose des boutons pour chaque annonce possible
@@ -28,22 +29,22 @@ class BidDialog extends StatelessWidget {
 
     if (sumBids == totalCards) {
       throw Exception(
-        'État invalide : la somme des annonces existantes ne peut pas égaler le total des cartes.',
+        AppStrings.bidErrorInvalidSum,
       );
     }
 
     return AlertDialog(
-      title: const Text('Faites votre annonce'),
+      title: const Text(AppStrings.bidDialogTitle),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            'Annonces actuelles: ${existingBids.join(", ")}',
+            AppStrings.currentBids(existingBids),
             style: const TextStyle(fontSize: 14),
           ),
           const SizedBox(height: 10),
           const Text(
-            'Combien de plis pensez-vous remporter ?',
+            AppStrings.bidDialogInstruction,
             style: TextStyle(fontSize: 16),
           ),
           const SizedBox(height: 20),

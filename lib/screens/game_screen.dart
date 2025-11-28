@@ -16,6 +16,7 @@ import '../widgets/human_hand_widget.dart';
 import '../widgets/blind_round_bidding_widget.dart';
 import '../services/theme_service.dart';
 import '../constants/game_constants.dart';
+import '../constants/app_strings.dart';
 
 class GameScreen extends StatefulWidget {
   final int numberOfPlayers;
@@ -268,11 +269,11 @@ class _GameScreenState extends State<GameScreen> {
   String _getDifficultyLabel() {
     switch (widget.difficulty) {
       case DifficultyLevel.easy:
-        return 'Facile';
+        return AppStrings.difficultyEasy;
       case DifficultyLevel.hard:
-        return 'Difficile';
+        return AppStrings.difficultyHard;
       case DifficultyLevel.expert:
-        return 'Expert';
+        return AppStrings.difficultyExpert;
     }
   }
 
@@ -292,19 +293,17 @@ class _GameScreenState extends State<GameScreen> {
           context: context,
           builder: (BuildContext context) {
             return AlertDialog(
-              title: const Text('Quitter la partie ?'),
-              content: const Text(
-                'Êtes-vous sûr de vouloir quitter la partie en cours ?',
-              ),
+              title: const Text(AppStrings.quitDialogTitle),
+              content: const Text(AppStrings.quitDialogMessage),
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(context, false),
-                  child: const Text('Annuler'),
+                  child: const Text(AppStrings.cancelButton),
                 ),
                 ElevatedButton(
                   onPressed: () => Navigator.pop(context, true),
                   style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
-                  child: const Text('Quitter'),
+                  child: const Text(AppStrings.quitButton),
                 ),
               ],
             );
@@ -320,7 +319,10 @@ class _GameScreenState extends State<GameScreen> {
           title: Row(
             children: [
               Text(
-                'Tour ${gameState.currentRound}/${GameConstants.totalRounds}',
+                AppStrings.roundCounter(
+                  gameState.currentRound,
+                  GameConstants.totalRounds,
+                ),
               ),
               const Spacer(),
               Container(

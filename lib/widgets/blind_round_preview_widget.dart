@@ -3,6 +3,7 @@ import '../models/card.dart';
 import '../models/player.dart';
 import '../widgets/playing_card_view.dart';
 import '../constants/game_constants.dart';
+import '../constants/app_strings.dart';
 
 /// Widget affichant les cartes des adversaires pendant le tour à l'aveugle
 /// ainsi que les cartes jouées dans le pli actuel
@@ -66,7 +67,7 @@ class BlindRoundPreviewWidget extends StatelessWidget {
                 ),
               ),
               child: Text(
-                'Dernier tour - Cartes des adversaires',
+                AppStrings.blindRoundTitle,
                 style: TextStyle(
                   fontSize: GameConstants.fontSizeLarge,
                   fontWeight: FontWeight.bold,
@@ -132,7 +133,7 @@ class BlindRoundPreviewWidget extends StatelessWidget {
                               ),
                               child: const Center(
                                 child: Text(
-                                  'Aucune carte',
+                                  AppStrings.noCards,
                                   textAlign: TextAlign.center,
                                 ),
                               ),
@@ -156,7 +157,7 @@ class BlindRoundPreviewWidget extends StatelessWidget {
 
               // Pli actuel (section inférieure - similaire à GamePlayWidget)
               Text(
-                'Pli ${currentTrick + 1}/$cardsPerRound',
+                AppStrings.trickCounter(currentTrick + 1, cardsPerRound),
                 style: TextStyle(
                   fontSize: GameConstants.fontSizeXLarge,
                   fontWeight: FontWeight.bold,

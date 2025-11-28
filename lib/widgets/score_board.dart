@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../models/player.dart';
 import '../services/theme_service.dart';
 import '../themes/app_themes.dart';
+import '../constants/app_strings.dart';
 
 class ScoreBoard extends StatelessWidget {
   final List<Player> players;
@@ -18,10 +19,10 @@ class ScoreBoard extends StatelessWidget {
   /// Prends en paramètre [score] : le score du joueur
   /// Retourne le texte du rang
   String _rankText(int score) {
-    if (score == 13) return "K"; // Roi
-    if (score == 12) return "C"; // Cavalier
-    if (score == 11) return "V"; // Valet
-    if (score == 1) return "A"; // As
+    if (score == 13) return AppStrings.rankKing;
+    if (score == 12) return AppStrings.rankKnight;
+    if (score == 11) return AppStrings.rankJack;
+    if (score == 1) return AppStrings.rankAce;
     return score.toString();
   }
 

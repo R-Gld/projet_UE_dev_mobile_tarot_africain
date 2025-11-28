@@ -6,6 +6,7 @@ import '../widgets/difficulty_selector.dart';
 import '../widgets/theme_selector.dart';
 import '../services/theme_service.dart';
 import '../themes/app_themes.dart';
+import '../constants/app_strings.dart';
 
 /// Écran d'accueil pour choisir le nombre de joueurs et la difficulté
 class HomeScreen extends StatefulWidget {
@@ -52,12 +53,12 @@ class _HomeScreenState extends State<HomeScreen> {
                         color: Colors.white,
                         size: 28,
                       ),
-                      tooltip: 'Changer le thème',
+                      tooltip: AppStrings.themeTooltip,
                     ),
                   ),
 
                   const Text(
-                    'Tarot Africain',
+                    AppStrings.appTitle,
                     style: TextStyle(
                       fontSize: 48,
                       fontWeight: FontWeight.bold,
@@ -74,7 +75,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   const SizedBox(height: 20),
 
                   const Text(
-                    'Projet Développement Mobile - Master 1 ISL',
+                    AppStrings.appSubtitle,
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w400,
@@ -86,7 +87,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                   // Sélection du nombre de joueurs
                   const Text(
-                    'Nombre de joueurs',
+                    AppStrings.numberOfPlayers,
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
@@ -107,7 +108,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                   // Sélection du nombre de vies
                   const Text(
-                    'Nombre de vies',
+                    AppStrings.numberOfLives,
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
@@ -152,7 +153,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           : null,
                       icon: const Icon(Icons.play_arrow, size: 28),
                       label: const Text(
-                        'Jouer',
+                        AppStrings.playButton,
                         style: TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
@@ -232,7 +233,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
             Text(
-              'joueurs',
+              AppStrings.playersLabel,
               style: TextStyle(fontSize: 14, color: Colors.grey.shade700),
             ),
           ],
@@ -337,18 +338,18 @@ class _HomeScreenState extends State<HomeScreen> {
 
   /// Retourne le texte d'affichage pour le nombre de vies
   String _getLivesDisplayText(int lives) {
-    if (lives == 13) return 'K'; // Roi
-    if (lives == 12) return 'C'; // Cavalier
-    if (lives == 11) return 'V'; // Valet
-    if (lives == 1) return 'A'; // As
+    if (lives == 13) return AppStrings.rankKing; // Roi
+    if (lives == 12) return AppStrings.rankKnight; // Cavalier
+    if (lives == 11) return AppStrings.rankJack; // Valet
+    if (lives == 1) return AppStrings.rankAce; // As
     return lives.toString();
   }
 
   /// Retourne une description pour le nombre de vies
   String _getLivesDescription(int lives) {
-    if (lives >= 11) return 'Partie longue - Plus de stratégie';
-    if (lives >= 7) return 'Partie équilibrée';
-    if (lives >= 4) return 'Partie rapide - Plus intense';
-    return 'Partie très rapide - Risque maximal';
+    if (lives >= 11) return AppStrings.livesLong;
+    if (lives >= 7) return AppStrings.livesBalanced;
+    if (lives >= 4) return AppStrings.livesFast;
+    return AppStrings.livesVeryFast;
   }
 }
