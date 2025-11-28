@@ -16,7 +16,10 @@ class ExcuseValueDialog extends StatelessWidget {
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text(AppStrings.excuseValueInstruction, style: TextStyle(fontSize: 16)),
+          const Text(
+            AppStrings.excuseValueInstruction,
+            style: TextStyle(fontSize: 16),
+          ),
           const SizedBox(height: 20),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -42,7 +45,10 @@ class ExcuseValueDialog extends StatelessWidget {
                         ),
                       ),
                       SizedBox(height: 5),
-                      Text(AppStrings.excuseLoseTrick, style: TextStyle(fontSize: 12)),
+                      Text(
+                        AppStrings.excuseLoseTrick,
+                        style: TextStyle(fontSize: 12),
+                      ),
                     ],
                   ),
                 ),
@@ -69,7 +75,10 @@ class ExcuseValueDialog extends StatelessWidget {
                         ),
                       ),
                       SizedBox(height: 5),
-                      Text(AppStrings.excuseWinTrick, style: TextStyle(fontSize: 12)),
+                      Text(
+                        AppStrings.excuseWinTrick,
+                        style: TextStyle(fontSize: 12),
+                      ),
                     ],
                   ),
                 ),

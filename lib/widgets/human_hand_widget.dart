@@ -39,9 +39,7 @@ class HumanHandWidget extends StatelessWidget {
     return Container(
       width: double.infinity,
       color: biddingPhase
-          ? (isDark
-                ? Colors.grey.shade800
-                : Colors.grey.shade300)
+          ? (isDark ? Colors.grey.shade800 : Colors.grey.shade300)
           : (waitingForHumanPlay
                 ? (isDark
                       ? AppThemes.primaryColor.shade800

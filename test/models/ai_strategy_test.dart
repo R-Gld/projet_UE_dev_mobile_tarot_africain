@@ -112,18 +112,20 @@ void main() {
       );
     });
 
-    test('chooseCard gère correctement le cas d\'une main avec une seule carte',
-        () {
-      // Crée un joueur avec une seule carte
-      aiPlayer.hand.clear();
-      aiPlayer.hand.add(TrumpCard(10));
+    test(
+      'chooseCard gère correctement le cas d\'une main avec une seule carte',
+      () {
+        // Crée un joueur avec une seule carte
+        aiPlayer.hand.clear();
+        aiPlayer.hand.add(TrumpCard(10));
 
-      final card = strategy.chooseCard(aiPlayer, gameState);
+        final card = strategy.chooseCard(aiPlayer, gameState);
 
-      expect(card, isNotNull);
-      expect(card, isA<TrumpCard>());
-      expect((card as TrumpCard).value, equals(10));
-    });
+        expect(card, isNotNull);
+        expect(card, isA<TrumpCard>());
+        expect((card as TrumpCard).value, equals(10));
+      },
+    );
   });
 
   group('HardStrategy', () {

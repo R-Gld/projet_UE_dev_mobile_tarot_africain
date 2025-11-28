@@ -28,9 +28,7 @@ class BidDialog extends StatelessWidget {
     int sumBids = existingBids.fold(0, (a, b) => a + b);
 
     if (sumBids == totalCards) {
-      throw Exception(
-        AppStrings.bidErrorInvalidSum,
-      );
+      throw Exception(AppStrings.bidErrorInvalidSum);
     }
 
     return AlertDialog(
