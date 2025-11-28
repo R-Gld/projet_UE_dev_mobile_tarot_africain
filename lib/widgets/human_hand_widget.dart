@@ -38,13 +38,17 @@ class HumanHandWidget extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      color: waitingForHumanPlay
+      color: biddingPhase
           ? (isDark
-                ? AppThemes.primaryColor.shade800
-                : AppThemes.primaryColor.shade300)
-          : (isDark
-                ? AppThemes.primaryColor.shade900
-                : AppThemes.primaryColor.shade200),
+                ? Colors.grey.shade800
+                : Colors.grey.shade300)
+          : (waitingForHumanPlay
+                ? (isDark
+                      ? AppThemes.primaryColor.shade800
+                      : AppThemes.primaryColor.shade300)
+                : (isDark
+                      ? AppThemes.primaryColor.shade900
+                      : AppThemes.primaryColor.shade200)),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -99,8 +103,6 @@ class HumanHandWidget extends StatelessWidget {
                         card: card,
                         width: GameConstants.cardWidth,
                         showBack: shouldHideCard,
-                        isGrayed: biddingPhase,
-                        isDark: isDark,
                       ),
                     ),
                   );

@@ -7,22 +7,16 @@ import '../models/card.dart';
 /// - [card] : la carte à afficher
 /// - [width] : la largeur de la carte (la hauteur est calculée automatiquement)
 /// - [showBack] : si true, affiche le dos de la carte au lieu de sa face (défaut: false)
-/// - [isGrayed] : si true, assombrit la carte avec un overlay gris (défaut: false)
-/// - [isDark] : indique si le mode sombre est actif (pour ajuster l'overlay)
 class PlayingCardView extends StatelessWidget {
   final Card card;
   final double width;
   final bool showBack;
-  final bool isGrayed;
-  final bool isDark;
 
   const PlayingCardView({
     super.key,
     required this.card,
     this.width = 80,
     this.showBack = false,
-    this.isGrayed = false,
-    this.isDark = false,
   });
 
   @override
@@ -44,25 +38,12 @@ class PlayingCardView extends StatelessWidget {
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(8),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            Image.asset(
-              showBack ? card.backImagePath : card.imagePath,
-              fit: BoxFit.contain,
-              errorBuilder: (context, error, stackTrace) {
-                return _buildCardPlaceholder();
-              },
-            ),
-            if (isGrayed)
-              Container(
-                decoration: BoxDecoration(
-                  color: isDark
-                      ? Colors.black.withAlpha(115) // 45% opacity en dark mode
-                      : Colors.white.withAlpha(140), // 55% opacity en light mode
-                ),
-              ),
-          ],
+        child: Image.asset(
+          showBack ? card.backImagePath : card.imagePath,
+          fit: BoxFit.contain,
+          errorBuilder: (context, error, stackTrace) {
+            return _buildCardPlaceholder();
+          },
         ),
       ),
     );
