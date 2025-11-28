@@ -76,6 +76,14 @@ class WebhookHandler(BaseHTTPRequestHandler):
                 data = json.loads(payload.decode('utf-8'))
                 log(f"Webhook data: {json.dumps(data, indent=2)}")
 
+                # Send response immediately before starting deployment
+                self.send_response(200)
+                self.send_header('Content-Type', 'text/plain')
+                self.end_headers()
+                self.wfile.write(b'Deployment triggered successfully')
+                self.wfile.flush()
+
+                # Now run deployment in foreground (response already sent)
                 log("Triggering deployment script...")
                 result = subprocess.run(
                     ['/bin/bash', DEPLOY_SCRIPT],
@@ -84,24 +92,7 @@ class WebhookHandler(BaseHTTPRequestHandler):
                     timeout=300
                 )
 
-                # Try to send response, but don't fail if connection is closed
-                try:
-                    if result.returncode == 0:
-                        self.send_response(200)
-                        self.send_header('Content-Type', 'text/plain')
-                        self.end_headers()
-                        self.wfile.write(b'Deployment triggered successfully')
-                        self.wfile.flush()
-                    else:
-                        self.send_response(500)
-                        self.send_header('Content-Type', 'text/plain')
-                        self.end_headers()
-                        self.wfile.write(b'Deployment failed')
-                        self.wfile.flush()
-                except (BrokenPipeError, ConnectionResetError, OSError):
-                    log("Client disconnected before receiving response (this is normal)")
-
-                # Log after attempting to send response
+                # Log result
                 if result.returncode == 0:
                     log("Deployment successful!")
                     log(f"Output: {result.stdout}")
