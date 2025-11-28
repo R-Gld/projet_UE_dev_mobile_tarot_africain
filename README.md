@@ -3,6 +3,7 @@
 ![Flutter CI](https://github.com/R-Gld/projet_UE_dev_mobile_tarot_africain/workflows/Flutter%20CI/badge.svg)
 [![Flutter](https://img.shields.io/badge/Flutter-3.24.0-blue.svg)](https://flutter.dev/)
 [![Tests](https://img.shields.io/badge/tests-78%20passing-success.svg)](https://github.com/VOTRE_USERNAME/projet_dev_mobile/actions)
+[![codecov](https://codecov.io/gh/R-Gld/projet_UE_dev_mobile_tarot_africain/graph/badge.svg?token=8ePSPrgHDg)](https://codecov.io/gh/R-Gld/projet_UE_dev_mobile_tarot_africain)
 
 Jeu de Tarot Africain développé en Flutter avec IA multi-niveaux.
 
