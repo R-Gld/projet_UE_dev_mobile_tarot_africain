@@ -1,10 +1,3 @@
-enum CardSuit {
-  hearts, // Coeurs ♥
-  diamonds, // Carreaux ♦
-  clubs, // Trèfles ♣
-  spades, // Piques ♠
-}
-
 /// Classe abstraite de base pour toutes les cartes
 abstract class Card {
   /// Indique si c'est un atout
@@ -31,63 +24,6 @@ abstract class Card {
   /// Nom d'affichage de la carte
   String get displayName;
 }
-
-// Carte ordinaire (non atout, non Excuse)
-// Ce type de carte n'est pas actuellement utilisé dans le jeu de tarot africain,
-// Il peut être utilisé pour afficher les points des joueurs mais pas activer
-// ici car ça prends trop de place dans l'UI.
-// class OrdinaryCard extends Card {
-//   final CardSuit suit;
-//   final int rank; // 1 à 13 (As = 1, Roi = 13)
-//
-//   OrdinaryCard(this.suit, this.rank);
-//
-//  @override
-//  bool get isTrump => false;
-//
-//  @override
-// bool get isFool => false;
-//
-// @override
-// String get imagePath {
-//   String colorLetter = switch(suit) {
-//     CardSuit.hearts => 'C',    // Coeur
-//    CardSuit.diamonds => 'K',  // Carreau
-//    CardSuit.clubs => 'T',     // Trèfle
-//    CardSuit.spades => 'P',    // Pique
-//  };
-//
-//  String valueLetter = switch(rank) {
-//    13 => 'R',  // Roi
-//    12 => 'C',  // Cavalier (la dame dans un jeu normal)
-//    11 => 'V',  // Valet
-//    _ => rank.toString(),
-//  };
-//
-//  return 'assets/images/cards/CaJ-TaroTv1-$valueLetter$colorLetter.png';
-// }
-//
-// @override
-// int compareTo(Card other) {
-//   if (other.isFool) return 1;
-//  if (other.isTrump) return -1;
-//
-//  return -1;
-// }
-//
-// @override
-// String get displayName {
-//   String rankName =
-//  rank == 11 ? 'Valet' :
-//  rank == 12 ? 'Cavalier' :
-//  rank == 13 ? 'Roi' :
-//  rank.toString();
-//  String suitSymbol = suit == CardSuit.hearts ? '♥' :
-//  suit == CardSuit.diamonds ? '♦' :
-//  suit == CardSuit.clubs ? '♣' : '♠';
-//  return '$rankName$suitSymbol';
-// }
-// }
 
 /// Atout
 /// Valeur de 1 à 21

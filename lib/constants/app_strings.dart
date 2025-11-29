@@ -40,7 +40,6 @@ class AppStrings {
   // === BIDDING PHASE ===
   static const biddingPhaseTitle = 'Phase d\'annonces';
   static const makeYourBid = 'Faites votre annonce';
-  static const noBids = 'Aucune';
 
   // === DIALOGS ===
   static const gameOverTitle = 'Partie terminée !';
@@ -51,11 +50,6 @@ class AppStrings {
   static const excuseValueInstruction = 'L\'Excuse peut valoir :';
   static const excuseLoseTrick = 'Perdre le pli';
   static const excuseWinTrick = 'Gagner le pli';
-
-  static const bidDialogTitle = 'Faites votre annonce';
-  static const bidDialogInstruction = 'Combien de plis pensez-vous remporter ?';
-  static const bidErrorInvalidSum =
-      'État invalide : la somme des annonces existantes ne peut pas égaler le total des cartes.';
 
   // === DIFFICULTY SELECTOR ===
   static const difficultyTitle = 'Niveau de difficulté';
@@ -100,5 +94,5 @@ class AppStrings {
 
   /// Retourne "Annonces actuelles: X, Y, Z" ou "Aucune"
   static String currentBids(List<int> bids) =>
-      'Annonces actuelles: ${bids.isEmpty ? noBids : bids.join(", ")}';
+      'Annonces actuelles: ${bids.isEmpty ? "Aucune" : bids.join(", ")}';
 }

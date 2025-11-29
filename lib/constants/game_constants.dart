@@ -5,20 +5,8 @@ import 'package:flutter/material.dart';
 class GameConstants {
   // ========== RÈGLES DU JEU ========== //
 
-  /// Nombre minimum de joueurs autorisé
-  static const int minPlayers = 3;
-
-  /// Nombre maximum de joueurs autorisé
-  static const int maxPlayers = 4;
-
   /// Nombre total de tours dans une partie
   static const int totalRounds = 5;
-
-  /// Nombre minimum de vies par joueur
-  static const int minLives = 1;
-
-  /// Nombre maximum de vies par joueur (Roi)
-  static const int maxLives = 13;
 
   /// Nombre de vies par défaut (Roi)
   static const int defaultLives = 13;
@@ -34,9 +22,6 @@ class GameConstants {
   /// Durée d'animation courte (transitions UI)
   static const Duration shortAnimationDuration = Duration(milliseconds: 200);
 
-  /// Durée d'animation moyenne (transitions de page)
-  static const Duration mediumAnimationDuration = Duration(milliseconds: 300);
-
   /// Délai avant qu'une IA fasse son annonce
   static const Duration aiBidDelay = Duration(milliseconds: 500);
 
@@ -45,9 +30,6 @@ class GameConstants {
 
   /// Délai avant de passer au plis suivant (pour voir les cartes jouées)
   static const Duration trickCompletionDelay = Duration(seconds: 2);
-
-  /// Durée d'affichage des cartes au dernier tour avant les annonces
-  static const Duration lastRoundCardPreviewDuration = Duration(seconds: 3);
 
   /// Délai avant d'afficher le dialog de fin de partie
   static const Duration gameOverDialogDelay = Duration(milliseconds: 500);
@@ -83,9 +65,6 @@ class GameConstants {
   /// Espacement double extra large (30px)
   static const double spacingXXLarge = 30.0;
 
-  /// Espacement triple extra large (40px)
-  static const double spacingXXXLarge = 40.0;
-
   // ========== TAILLES D'ICÔNES ========== //
 
   /// Taille d'icône petite
@@ -120,9 +99,6 @@ class GameConstants {
   /// Taille de police titre
   static const double fontSizeTitle = 24.0;
 
-  /// Taille de police display
-  static const double fontSizeDisplay = 32.0;
-
   // ========== RAYONS DE BORDURE ========== //
 
   /// Rayon de bordure moyen
@@ -130,9 +106,6 @@ class GameConstants {
 
   /// Rayon de bordure large
   static const double borderRadiusLarge = 15.0;
-
-  /// Rayon de bordure extra large
-  static const double borderRadiusXLarge = 20.0;
 
   // ========== OPACITÉ ========== //
 
