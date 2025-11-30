@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
-        android:label="projet_dev_mobile"
+        android:label="Romain Galland - Projet UE Développement Mobile - Tarot Africain"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
