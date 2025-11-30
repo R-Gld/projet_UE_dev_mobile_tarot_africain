@@ -4,6 +4,7 @@ import 'package:projet_dev_mobile/models/player.dart';
 import 'package:projet_dev_mobile/models/card.dart';
 import 'package:projet_dev_mobile/models/strategy/basic_strategies.dart';
 import 'package:projet_dev_mobile/models/strategy/advanced_strategies.dart';
+import 'package:projet_dev_mobile/models/strategy/ai_strategy.dart';
 
 void main() {
   group('EasyStrategy', () {
@@ -361,6 +362,114 @@ void main() {
         expect(card, isA<Card>());
         expect(player.hand.length, initialHandSize);
       }
+    });
+  });
+
+  group('AIStrategy - Méthodes utilitaires', () {
+    late EasyStrategy strategy;
+    late GameState gameState;
+
+    setUp(() {
+      strategy = EasyStrategy();
+      gameState = GameState(numberOfPlayers: 3);
+      gameState.dealCards();
+    });
+
+    test('getCurrentWinningCard retourne null si aucune carte jouée', () {
+      gameState.currentTrickCards.clear();
+      final winner = strategy.getCurrentWinningCard(gameState);
+      expect(winner, isNull);
+    });
+
+    test('getCurrentWinningCard retourne la carte gagnante', () {
+      gameState.currentTrickCards = [
+        TrumpCard(5),
+        TrumpCard(15),
+        TrumpCard(3),
+      ];
+
+      final winner = strategy.getCurrentWinningCard(gameState);
+      expect(winner, isNotNull);
+      expect((winner as TrumpCard).value, 15);
+    });
+
+    test('compareCards compare correctement deux TrumpCard', () {
+      final card1 = TrumpCard(10);
+      final card2 = TrumpCard(20);
+
+      expect(strategy.compareCards(card1, card2), lessThan(0));
+      expect(strategy.compareCards(card2, card1), greaterThan(0));
+      expect(strategy.compareCards(card1, card1), 0);
+    });
+
+    test('compareCards - TrumpCard bat non-Trump', () {
+      final trump = TrumpCard(5);
+      final fool = FoolCard();
+
+      expect(strategy.compareCards(trump, fool), greaterThan(0));
+      expect(strategy.compareCards(fool, trump), lessThan(0));
+    });
+
+    test('compareCards - FoolCard perd toujours', () {
+      final fool = FoolCard();
+      final trump = TrumpCard(1);
+
+      expect(strategy.compareCards(fool, trump), lessThan(0));
+    });
+
+    test('canWinTrick retourne true si pas de carte jouée', () {
+      gameState.currentTrickCards.clear();
+      final card = TrumpCard(5);
+
+      expect(strategy.canWinTrick(card, gameState), isTrue);
+    });
+
+    test('canWinTrick retourne true si la carte peut gagner', () {
+      gameState.currentTrickCards = [TrumpCard(5), TrumpCard(10)];
+      final card = TrumpCard(15);
+
+      expect(strategy.canWinTrick(card, gameState), isTrue);
+    });
+
+    test('canWinTrick retourne false si la carte ne peut pas gagner', () {
+      gameState.currentTrickCards = [TrumpCard(15), TrumpCard(20)];
+      final card = TrumpCard(5);
+
+      expect(strategy.canWinTrick(card, gameState), isFalse);
+    });
+
+    test('getOpponentCards retourne les cartes des adversaires', () {
+      final player = gameState.players[0];
+      final opponentCards = strategy.getOpponentCards(player, gameState);
+
+      // Devrait retourner les cartes des autres joueurs
+      expect(opponentCards, isNotEmpty);
+
+      // Le nombre de cartes devrait être la somme des cartes des autres joueurs
+      int expectedCount = 0;
+      for (var p in gameState.players) {
+        if (p != player) {
+          expectedCount += p.hand.length;
+        }
+      }
+      expect(opponentCards.length, expectedCount);
+    });
+  });
+
+  group('AIStrategyFactory', () {
+    test('create retourne EasyStrategy pour DifficultyLevel.easy', () {
+      final strategy = AIStrategyFactory.create(DifficultyLevel.easy);
+      expect(strategy, isA<EasyStrategy>());
+    });
+
+    test('create retourne HardStrategy pour DifficultyLevel.hard', () {
+      final strategy = AIStrategyFactory.create(DifficultyLevel.hard);
+      expect(strategy, isA<HardStrategy>());
+    });
+
+    test('create retourne ExpertStrategy pour DifficultyLevel.expert', () {
+      final strategy = AIStrategyFactory.create(DifficultyLevel.expert);
+      expect(strategy, isA<ExpertStrategy>());
     });
   });
 }
