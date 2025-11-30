@@ -5,7 +5,7 @@
 // 'flutter create' template.
 
 // The application's name. By default this is also the title of the Flutter window.
-PRODUCT_NAME = Romain Galland - Projet UE Développement Mobile - Tarot Africain
+PRODUCT_NAME = Tarot Africain
 
 // The application's bundle identifier
 PRODUCT_BUNDLE_IDENTIFIER = fr.Rgld.projetDevMobile
