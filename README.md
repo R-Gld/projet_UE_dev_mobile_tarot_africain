@@ -16,7 +16,7 @@ Ce projet a été réalisé dans le cadre de l'**UE Développement Mobile** du *
 
 ### Objectifs pédagogiques
 
-- **Développement mobile cross-platform** : Maîtrise de Flutter pour créer une application fonctionnant sur Android, iOS et Web
+- **Développement mobile cross-platform** : Maîtrise de Flutter pour créer une application fonctionnant sur Android, iOS, Web, Windows, Linux et macOS
 - **Architecture logicielle** : Utilisation de patterns (Provider pour la gestion d'état, Strategy pattern pour les différents niveaux d'IA)
 - **Tests et qualité de code** : Tests unitaires avec couverture de code suivie sur Codecov
 - **CI/CD** : Intégration continue avec GitHub Actions (tests automatiques, builds multi-plateformes)
@@ -59,6 +59,33 @@ flutter pub get
 
 # Lancer l'application
 flutter run
+
+# Lancer sur une plateforme spécifique
+flutter run -d windows    # Windows
+flutter run -d linux      # Linux
+flutter run -d macos      # macOS
+flutter run -d chrome     # Web
+flutter run -d android    # Android
+flutter run -d ios        # iOS
+```
+
+### Plateformes supportées
+
+- 📱 **Android** : Application mobile native
+- 🍎 **iOS** : Application mobile native
+- 🖥️ **macOS** : Application desktop native
+- 🪟 **Windows** : Application desktop native
+- 🐧 **Linux** : Application desktop native
+- 🌐 **Web** : Application web accessible via navigateur
+
+```bash
+# Compiler pour une plateforme spécifique
+flutter build windows
+flutter build linux
+flutter build macos
+flutter build web
+flutter build apk      # Android
+flutter build ios
 ```
 
 ## Tests
