@@ -2,7 +2,7 @@
 
 ![Flutter CI](https://github.com/R-Gld/projet_UE_dev_mobile_tarot_africain/workflows/Flutter%20CI/badge.svg)
 [![Flutter](https://img.shields.io/badge/Flutter-3.24.0-blue.svg)](https://flutter.dev/)
-[![Tests](https://img.shields.io/badge/tests-78%20passing-success.svg)](https://github.com/VOTRE_USERNAME/projet_dev_mobile/actions)
+[![Tests](https://img.shields.io/badge/tests-78%20passing-success.svg)](https://github.com/R-Gld/projet_UE_dev_mobile_tarot_africain/actions)
 [![codecov](https://codecov.io/gh/R-Gld/projet_UE_dev_mobile_tarot_africain/graph/badge.svg?token=8ePSPrgHDg)](https://codecov.io/gh/R-Gld/projet_UE_dev_mobile_tarot_africain)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
@@ -51,8 +51,8 @@ Ce projet a été réalisé dans le cadre de l'**UE Développement Mobile** du *
 
 ```bash
 # Cloner le repository
-git clone https://github.com/VOTRE_USERNAME/projet_dev_mobile.git
-cd projet_dev_mobile
+git clone https://github.com/R-Gld/projet_UE_dev_mobile_tarot_africain.git
+cd projet_UE_dev_mobile_tarot_africain
 
 # Installer les dépendances
 flutter pub get
