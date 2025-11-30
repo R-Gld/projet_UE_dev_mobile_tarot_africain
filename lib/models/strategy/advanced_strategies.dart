@@ -37,7 +37,11 @@ class HardStrategy extends AIStrategy {
       if (visibleTrumps.length == 2) {
         // L'IA a forcément l'Excuse
         int maxVisibleTrump = visibleTrumps.map((t) => t.value).reduce(max);
-        estimate = (maxVisibleTrump >= AIStrategyConstants.blindRoundHighTrumpThreshold) ? 0 : 1;
+        estimate =
+            (maxVisibleTrump >=
+                AIStrategyConstants.blindRoundHighTrumpThreshold)
+            ? 0
+            : 1;
       } else if (visibleTrumps.length == 1 && visibleExcuse) {
         // L'IA a 1 atout - calcul moyenne des atouts possibles
         int visibleTrumpValue = visibleTrumps[0].value;
@@ -139,7 +143,10 @@ class HardStrategy extends AIStrategy {
       if (needsToWin) {
         List<TrumpCard> trumps = hand.whereType<TrumpCard>().toList();
         if (trumps.isNotEmpty) {
-          int idx = (trumps.length * AIStrategyConstants.defensiveCardPositionRatio).round().clamp(0, trumps.length - 1);
+          int idx =
+              (trumps.length * AIStrategyConstants.defensiveCardPositionRatio)
+                  .round()
+                  .clamp(0, trumps.length - 1);
           return trumps[idx];
         }
       }
@@ -254,8 +261,14 @@ class ExpertStrategy extends HardStrategy {
   // Historique par tour des atouts joués.
   Map<int, Set<int>> playedTrumpsByRound = {};
 
-  // Historique par tour de la présence de l’Excuse.
+  // Historique par tour de la présence de l'Excuse.
   Map<int, bool> excusePlayedByRound = {};
+
+  // Cache des probabilités de victoire pour éviter les recalculs
+  final Map<String, double> _winProbabilityCache = {};
+
+  // Compteur de plis pour détecter les changements et invalider le cache
+  int _lastTrickCount = -1;
 
   @override
   int makeBid(
@@ -278,7 +291,9 @@ class ExpertStrategy extends HardStrategy {
       if (visibleTrumps.length == 2) {
         // L'IA a l'Excuse - calcul probabiliste
         int sumBids = existingBids.fold(0, (a, b) => a + b);
-        expectedTricks = (sumBids == 0) ? AIStrategyConstants.firstToPlayNoBidsProbability : AIStrategyConstants.firstToPlayWithBidsProbability;
+        expectedTricks = (sumBids == 0)
+            ? AIStrategyConstants.firstToPlayNoBidsProbability
+            : AIStrategyConstants.firstToPlayWithBidsProbability;
       } else if (visibleTrumps.length == 1 && visibleExcuse) {
         // L'IA a 1 atout - calcul probabiliste pour chaque atout possible
         int visibleTrumpValue = visibleTrumps[0].value;
@@ -287,12 +302,17 @@ class ExpertStrategy extends HardStrategy {
 
         double totalProb = 0.0;
         for (int trumpValue in possibleTrumps) {
-          if (trumpValue > visibleTrumpValue) totalProb += AIStrategyConstants.firstToPlayNoBidsProbability;
-          totalProb += AIStrategyConstants.neutralProbability; // Contre Excuse (50/50 pour 0 ou 22)
+          if (trumpValue > visibleTrumpValue)
+            totalProb += AIStrategyConstants.firstToPlayNoBidsProbability;
+          totalProb += AIStrategyConstants
+              .neutralProbability; // Contre Excuse (50/50 pour 0 ou 22)
         }
 
         expectedTricks = totalProb / (possibleTrumps.length * 2);
-        expectedTricks = (expectedTricks >= AIStrategyConstants.blindRoundPlayThreshold) ? AIStrategyConstants.firstToPlayNoBidsProbability : 0.0;
+        expectedTricks =
+            (expectedTricks >= AIStrategyConstants.blindRoundPlayThreshold)
+            ? AIStrategyConstants.firstToPlayNoBidsProbability
+            : 0.0;
       } else {
         expectedTricks = AIStrategyConstants.neutralProbability;
       }
@@ -399,7 +419,10 @@ class ExpertStrategy extends HardStrategy {
             }
           }
           // Sinon joue un atout intermédiaire.
-          int idx = (trumps.length * AIStrategyConstants.aggressiveCardPositionRatio).round().clamp(0, trumps.length - 1);
+          int idx =
+              (trumps.length * AIStrategyConstants.aggressiveCardPositionRatio)
+                  .round()
+                  .clamp(0, trumps.length - 1);
           return trumps[idx];
         }
       }
@@ -471,12 +494,36 @@ class ExpertStrategy extends HardStrategy {
     return hand[hand.length ~/ 3];
   }
 
+  /// Invalide le cache si le pli actuel a changé
+  void _invalidateCacheIfNeeded(GameState gameState) {
+    int currentTrickCount = gameState.currentTrickCards.length;
+    if (currentTrickCount != _lastTrickCount) {
+      _winProbabilityCache.clear();
+      _lastTrickCount = currentTrickCount;
+    }
+  }
+
+  /// Génère une clé unique pour le cache basée sur les paramètres
+  String _getCacheKey(int trumpValue, int trumpsInHand) {
+    return '$trumpValue-$trumpsInHand-${playedTrumps.length}';
+  }
+
   // Calcule la probabilité que l'atout "trumpValue" gagne un pli.
   double _calculateWinProbability(
     int trumpValue,
     int trumpsInHand,
     GameState gameState,
   ) {
+    // Invalide le cache si nécessaire
+    _invalidateCacheIfNeeded(gameState);
+
+    // Vérifie si le résultat est déjà en cache
+    String cacheKey = _getCacheKey(trumpValue, trumpsInHand);
+    if (_winProbabilityCache.containsKey(cacheKey)) {
+      return _winProbabilityCache[cacheKey]!;
+    }
+
+    // Calcul de la probabilité
     // Atouts plus forts restants (non joués)
     int strongerTrumpsRemaining = _countStrongerTrumpsRemaining(trumpValue);
 
@@ -502,11 +549,15 @@ class ExpertStrategy extends HardStrategy {
 
     // Ajustement selon le nombre d'adversaires
     double probOneOpponentHasStronger =
-        baseProbStronger * (opponentsCount / 2.0).clamp(
+        baseProbStronger *
+        (opponentsCount / 2.0).clamp(
           AIStrategyConstants.opponentProbabilityClampMin,
           AIStrategyConstants.opponentProbabilityClampMax,
         );
-    probOneOpponentHasStronger = probOneOpponentHasStronger.clamp(0.0, AIStrategyConstants.veryHighProbability);
+    probOneOpponentHasStronger = probOneOpponentHasStronger.clamp(
+      0.0,
+      AIStrategyConstants.veryHighProbability,
+    );
 
     // Probabilité qu'aucun adversaire n'ait d'atout fort
     double probNoOpponentHasStronger = pow(
@@ -519,7 +570,8 @@ class ExpertStrategy extends HardStrategy {
     // Bonus pour contrôle
     if (trumpsInHand >= AIStrategyConstants.richTrumpsHandThreshold) {
       winProbability += AIStrategyConstants.fourOrMoreTrumpsBonus;
-    } else if (trumpsInHand >= AIStrategyConstants.moderateTrumpsHandThreshold) {
+    } else if (trumpsInHand >=
+        AIStrategyConstants.moderateTrumpsHandThreshold) {
       winProbability += AIStrategyConstants.threeTrumpsBonus;
     }
 
@@ -539,9 +591,14 @@ class ExpertStrategy extends HardStrategy {
       winProbability -= AIStrategyConstants.lowTrumpPenalty;
     }
 
-    return winProbability.clamp(
+    double result = winProbability.clamp(
       AIStrategyConstants.minimumWinProbability,
       AIStrategyConstants.veryHighProbability,
     );
+
+    // Met en cache le résultat pour les futurs appels
+    _winProbabilityCache[cacheKey] = result;
+
+    return result;
   }
 }

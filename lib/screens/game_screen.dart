@@ -17,6 +17,8 @@ import '../widgets/bidding/blind_round_bidding_widget.dart';
 import '../services/theme_service.dart';
 import '../constants/game_constants.dart';
 import '../constants/app_strings.dart';
+import '../managers/bidding_phase_manager.dart';
+import '../managers/playing_phase_manager.dart';
 
 class GameScreen extends StatefulWidget {
   final int numberOfPlayers;
@@ -37,9 +39,10 @@ class GameScreen extends StatefulWidget {
 class _GameScreenState extends State<GameScreen> {
   late GameState gameState;
   late AIPlayer aiPlayer;
+  late BiddingPhaseManager biddingManager;
+  late PlayingPhaseManager playingManager;
+
   bool biddingPhase = true;
-  int biddingPlayerIndex = 0;
-  List<int> bids = [];
   bool waitingForHumanPlay = false;
   Card? selectedCard;
 
@@ -51,6 +54,14 @@ class _GameScreenState extends State<GameScreen> {
       initialLives: widget.initialLives,
     );
     aiPlayer = AIPlayer(difficulty: widget.difficulty);
+    biddingManager = BiddingPhaseManager(
+      gameState: gameState,
+      aiPlayer: aiPlayer,
+    );
+    playingManager = PlayingPhaseManager(
+      gameState: gameState,
+      aiPlayer: aiPlayer,
+    );
     _startNewRound();
   }
 
@@ -58,9 +69,7 @@ class _GameScreenState extends State<GameScreen> {
     setState(() {
       gameState.dealCards();
       biddingPhase = true;
-      biddingPlayerIndex =
-          (gameState.dealerIndex + 1) % gameState.numberOfPlayers;
-      bids = [];
+      biddingManager.startBidding();
       waitingForHumanPlay = false;
       selectedCard = null;
     });
@@ -73,8 +82,8 @@ class _GameScreenState extends State<GameScreen> {
     _processBidding();
   }
 
-  void _processBidding() {
-    if (bids.length == gameState.numberOfPlayers) {
+  void _processBidding() async {
+    if (biddingManager.isComplete) {
       setState(() {
         biddingPhase = false;
         gameState.currentPlayerIndex =
@@ -84,104 +93,61 @@ class _GameScreenState extends State<GameScreen> {
       return;
     }
 
-    Player currentPlayer = gameState.players[biddingPlayerIndex];
-
-    if (currentPlayer.isHuman) {
-      // On ne montre plus le dialog immédiatement, on attend que l'UI soit prête
+    if (biddingManager.isHumanTurn) {
       setState(() {
         // Le widget va détecter que c'est le tour du joueur humain
       });
     } else {
-      Future.delayed(GameConstants.aiBidDelay, () {
-        if (!mounted) return;
-        int bid = aiPlayer.makeBid(
-          currentPlayer,
-          gameState.getCardsPerRound(),
-          bids,
-          gameState.getCardsPerRound(),
-          gameState,
-        );
-
-        setState(() {
-          currentPlayer.currentBid = bid;
-          bids.add(bid);
-          biddingPlayerIndex =
-              (biddingPlayerIndex + 1) % gameState.numberOfPlayers;
-        });
-
-        _processBidding();
-      });
+      await biddingManager.processAIBid();
+      if (!mounted) return;
+      setState(() {});
+      _processBidding();
     }
   }
 
   void _onBidSelected(int bid) {
     setState(() {
-      gameState.players[biddingPlayerIndex].currentBid = bid;
-      bids.add(bid);
-      biddingPlayerIndex = (biddingPlayerIndex + 1) % gameState.numberOfPlayers;
-      SoundService.playBid();
+      biddingManager.handleHumanBid(bid);
     });
     _processBidding();
   }
 
-  void _processNextPlay() {
-    if (gameState.currentTrick >= gameState.getCardsPerRound()) {
-      gameState.updateScores();
-      gameState.evaluateGameEnd();
+  void _processNextPlay() async {
+    if (playingManager.isRoundComplete) {
+      playingManager.updateScores();
 
       if (gameState.gameOver) {
-        Future.delayed(GameConstants.gameOverDialogDelay, () {
-          if (!mounted) return;
-          _showGameOverDialog();
-        });
+        await Future.delayed(GameConstants.gameOverDialogDelay);
+        if (!mounted) return;
+        _showGameOverDialog();
         return;
       }
 
-      gameState.dealerIndex =
-          (gameState.dealerIndex + 1) % gameState.numberOfPlayers;
-      gameState.nextRound();
+      playingManager.nextRound();
       _startNewRound();
       return;
     }
 
-    if (gameState.currentTrickCards.length == gameState.numberOfPlayers) {
-      Future.delayed(GameConstants.trickCompletionDelay, () {
-        if (!mounted) return;
-        setState(() {
-          gameState.completeTrick();
-        });
-        _processNextPlay();
+    if (playingManager.isTrickComplete) {
+      await Future.delayed(GameConstants.trickCompletionDelay);
+      if (!mounted) return;
+      setState(() {
+        playingManager.completeTrick();
       });
+      _processNextPlay();
       return;
     }
 
-    Player currentPlayer = gameState.players[gameState.currentPlayerIndex];
-
-    if (currentPlayer.isHuman) {
+    if (playingManager.isHumanTurn) {
       setState(() {
         waitingForHumanPlay = true;
         selectedCard = null;
       });
     } else {
-      Future.delayed(GameConstants.aiPlayDelay, () {
-        if (!mounted) return;
-        Card card = aiPlayer.chooseCard(currentPlayer, gameState);
-
-        if (card.isFool && card is FoolCard) {
-          int excuseValue = aiPlayer.chooseExcuseValue(
-            currentPlayer,
-            gameState,
-          );
-          card.setValue(excuseValue);
-        }
-
-        setState(() {
-          gameState.playCard(currentPlayer, card);
-          gameState.currentPlayerIndex =
-              (gameState.currentPlayerIndex + 1) % gameState.numberOfPlayers;
-        });
-        _processNextPlay();
-      });
+      await playingManager.processAIPlay();
+      if (!mounted) return;
+      setState(() {});
+      _processNextPlay();
     }
   }
 
@@ -202,9 +168,7 @@ class _GameScreenState extends State<GameScreen> {
       _showExcuseValueDialog(human, selectedCard as FoolCard);
     } else {
       setState(() {
-        gameState.playCard(human, selectedCard!);
-        gameState.currentPlayerIndex =
-            (gameState.currentPlayerIndex + 1) % gameState.numberOfPlayers;
+        playingManager.playHumanCard(human, selectedCard!);
         waitingForHumanPlay = false;
         selectedCard = null;
       });
@@ -222,10 +186,7 @@ class _GameScreenState extends State<GameScreen> {
           onValueSelected: (value) {
             foolCard.setValue(value);
             setState(() {
-              gameState.playCard(human, foolCard);
-              gameState.currentPlayerIndex =
-                  (gameState.currentPlayerIndex + 1) %
-                  gameState.numberOfPlayers;
+              playingManager.playHumanCard(human, foolCard);
               waitingForHumanPlay = false;
               selectedCard = null;
             });
@@ -281,8 +242,7 @@ class _GameScreenState extends State<GameScreen> {
   Widget build(BuildContext context) {
     final isDark = Provider.of<ThemeService>(context).isDarkMode(context);
     Player human = gameState.players.firstWhere((p) => p.isHuman);
-    bool isHumanTurnToBid =
-        biddingPhase && gameState.players[biddingPlayerIndex].isHuman;
+    bool isHumanTurnToBid = biddingPhase && biddingManager.isHumanTurn;
 
     return PopScope(
       canPop: false,
@@ -368,12 +328,12 @@ class _GameScreenState extends State<GameScreen> {
                         currentTrick: gameState.currentTrick,
                         cardsPerRound: gameState.getCardsPerRound(),
                         biddingPhase: biddingPhase,
-                        biddingPlayerIndex: biddingPlayerIndex,
+                        biddingPlayerIndex: biddingManager.biddingPlayerIndex,
                       )
                     : biddingPhase
                     ? BiddingPhaseDisplay(
                         players: gameState.players,
-                        biddingPlayerIndex: biddingPlayerIndex,
+                        biddingPlayerIndex: biddingManager.biddingPlayerIndex,
                         isDark: isDark,
                       )
                     : GamePlayWidget(
@@ -401,7 +361,7 @@ class _GameScreenState extends State<GameScreen> {
               // Zone d'annonce qui s'affiche AU-DESSUS des cartes
               if (isHumanTurnToBid)
                 BidArea(
-                  bids: bids,
+                  bids: biddingManager.bids,
                   totalCards: gameState.getCardsPerRound(),
                   isDark: isDark,
                   onBidSelected: _onBidSelected,
