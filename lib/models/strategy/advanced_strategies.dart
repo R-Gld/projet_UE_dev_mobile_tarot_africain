@@ -302,8 +302,9 @@ class ExpertStrategy extends HardStrategy {
 
         double totalProb = 0.0;
         for (int trumpValue in possibleTrumps) {
-          if (trumpValue > visibleTrumpValue)
+          if (trumpValue > visibleTrumpValue) {
             totalProb += AIStrategyConstants.firstToPlayNoBidsProbability;
+          }
           totalProb += AIStrategyConstants
               .neutralProbability; // Contre Excuse (50/50 pour 0 ou 22)
         }
