@@ -21,11 +21,17 @@ void main() {
     });
 
     test('durées d\'animation sont définies', () {
-      expect(GameConstants.shortAnimationDuration, const Duration(milliseconds: 200));
+      expect(
+        GameConstants.shortAnimationDuration,
+        const Duration(milliseconds: 200),
+      );
       expect(GameConstants.aiBidDelay, const Duration(milliseconds: 500));
       expect(GameConstants.aiPlayDelay, const Duration(milliseconds: 800));
       expect(GameConstants.trickCompletionDelay, const Duration(seconds: 2));
-      expect(GameConstants.gameOverDialogDelay, const Duration(milliseconds: 500));
+      expect(
+        GameConstants.gameOverDialogDelay,
+        const Duration(milliseconds: 500),
+      );
     });
 
     test('dimensions UI sont définies', () {

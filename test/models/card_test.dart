@@ -90,13 +90,16 @@ void main() {
       expect(fool.displayName, 'Excuse');
     });
 
-    test('displayName retourne "Excuse (valeur)" quand chosenValue est défini', () {
-      final fool0 = FoolCard(chosenValue: 0);
-      expect(fool0.displayName, 'Excuse (0)');
+    test(
+      'displayName retourne "Excuse (valeur)" quand chosenValue est défini',
+      () {
+        final fool0 = FoolCard(chosenValue: 0);
+        expect(fool0.displayName, 'Excuse (0)');
 
-      final fool22 = FoolCard(chosenValue: 22);
-      expect(fool22.displayName, 'Excuse (22)');
-    });
+        final fool22 = FoolCard(chosenValue: 22);
+        expect(fool22.displayName, 'Excuse (22)');
+      },
+    );
 
     test('backImagePath retourne le bon chemin', () {
       final fool = FoolCard();

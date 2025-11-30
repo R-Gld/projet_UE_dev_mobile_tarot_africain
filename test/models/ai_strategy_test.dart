@@ -382,11 +382,7 @@ void main() {
     });
 
     test('getCurrentWinningCard retourne la carte gagnante', () {
-      gameState.currentTrickCards = [
-        TrumpCard(5),
-        TrumpCard(15),
-        TrumpCard(3),
-      ];
+      gameState.currentTrickCards = [TrumpCard(5), TrumpCard(15), TrumpCard(3)];
 
       final winner = strategy.getCurrentWinningCard(gameState);
       expect(winner, isNotNull);
