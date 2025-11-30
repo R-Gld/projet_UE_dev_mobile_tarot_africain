@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import '../models/player.dart';
-import '../themes/app_themes.dart';
-import '../constants/game_constants.dart';
-import '../constants/app_strings.dart';
+import '../../models/player.dart';
+import '../../themes/app_themes.dart';
+import '../../constants/game_constants.dart';
+import '../../constants/app_strings.dart';
 
 /// Widget affichant la phase d'annonces au centre de l'écran
 class BiddingPhaseDisplay extends StatelessWidget {

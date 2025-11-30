@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart' hide Card;
-import '../models/card.dart';
+import '../../models/card.dart';
 
 /// Widget pour afficher une carte de jeu
 /// Affiche l'image de la carte avec une ombre et un arrondi des coins

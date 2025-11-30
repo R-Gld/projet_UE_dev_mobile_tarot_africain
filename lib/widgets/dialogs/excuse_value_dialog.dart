@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../constants/app_strings.dart';
+import '../../constants/app_strings.dart';
 
 /// Dialogue pour choisir la valeur de l'Excuse (0 ou 22)
 /// Appelé lorsque le joueur joue l'Excuse

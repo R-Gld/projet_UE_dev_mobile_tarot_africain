@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart' hide Card;
-import '../models/card.dart';
-import '../models/player.dart';
-import '../widgets/playing_card_view.dart';
-import '../constants/game_constants.dart';
-import '../constants/app_strings.dart';
+import '../../models/card.dart';
+import '../../models/player.dart';
+import 'playing_card_view.dart';
+import '../../constants/game_constants.dart';
+import '../../constants/app_strings.dart';
 
 /// Widget affichant la zone de jeu avec les cartes jouées dans le pli actuel
 class GamePlayWidget extends StatelessWidget {

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart' hide Card;
-import '../models/player.dart';
-import '../models/card.dart';
-import '../themes/app_themes.dart';
-import '../widgets/playing_card_view.dart';
-import '../constants/game_constants.dart';
-import '../constants/app_strings.dart';
+import '../../models/player.dart';
+import '../../models/card.dart';
+import '../../themes/app_themes.dart';
+import 'playing_card_view.dart';
+import '../../constants/game_constants.dart';
+import '../../constants/app_strings.dart';
 
 /// Widget affichant la main du joueur humain et permettant la sélection de cartes
 class HumanHandWidget extends StatelessWidget {

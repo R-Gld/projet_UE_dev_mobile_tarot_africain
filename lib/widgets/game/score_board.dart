@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart' hide Card;
 import 'package:provider/provider.dart';
-import '../models/player.dart';
-import '../services/theme_service.dart';
-import '../themes/app_themes.dart';
-import '../constants/app_strings.dart';
+import '../../models/player.dart';
+import '../../services/theme_service.dart';
+import '../../themes/app_themes.dart';
+import '../../constants/app_strings.dart';
 
 class ScoreBoard extends StatelessWidget {
   final List<Player> players;

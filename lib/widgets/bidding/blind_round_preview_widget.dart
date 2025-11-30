@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart' hide Card;
-import '../models/card.dart';
-import '../models/player.dart';
-import '../widgets/playing_card_view.dart';
-import '../constants/game_constants.dart';
-import '../constants/app_strings.dart';
+import '../../models/card.dart';
+import '../../models/player.dart';
+import '../game/playing_card_view.dart';
+import '../../constants/game_constants.dart';
+import '../../constants/app_strings.dart';
 
 /// Widget affichant les cartes des adversaires pendant le tour à l'aveugle
 /// ainsi que les cartes jouées dans le pli actuel

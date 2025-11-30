@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../services/theme_service.dart' as own_theme_service;
-import '../themes/app_themes.dart';
-import '../constants/app_strings.dart';
+import '../../services/theme_service.dart' as own_theme_service;
+import '../../themes/app_themes.dart';
+import '../../constants/app_strings.dart';
 
 class ThemeSelector extends StatelessWidget {
   const ThemeSelector({super.key});

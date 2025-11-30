@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:projet_dev_mobile/widgets/game_over_dialog.dart';
+import 'package:projet_dev_mobile/widgets/dialogs/game_over_dialog.dart';
 import 'package:projet_dev_mobile/models/player.dart';
 
 void main() {

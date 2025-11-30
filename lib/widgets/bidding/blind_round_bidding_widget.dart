@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart' hide Card;
-import '../models/card.dart';
-import '../models/player.dart';
-import '../widgets/blind_round_preview_widget.dart';
-import '../themes/app_themes.dart';
-import '../constants/game_constants.dart';
+import '../../models/card.dart';
+import '../../models/player.dart';
+import 'blind_round_preview_widget.dart';
+import '../../themes/app_themes.dart';
+import '../../constants/game_constants.dart';
 
 /// Widget composite pour le tour à l'aveugle
 /// Affiche les cartes adverses + liste compacte des annonces pendant biddingPhase

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../models/strategy/ai_strategy.dart';
-import '../constants/app_strings.dart';
+import '../../models/strategy/ai_strategy.dart';
+import '../../constants/app_strings.dart';
 
 /// Widget pour sélectionner le niveau de difficulté
 class DifficultySelector extends StatelessWidget {

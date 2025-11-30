@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../models/player.dart';
-import '../constants/app_strings.dart';
+import '../../models/player.dart';
+import '../../constants/app_strings.dart';
 
 /// Dialog affiché à la fin de la partie
 class GameOverDialog extends StatelessWidget {
