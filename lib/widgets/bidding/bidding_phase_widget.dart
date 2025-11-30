@@ -108,14 +108,6 @@ class BidArea extends StatelessWidget {
             ),
           ),
           const SizedBox(height: GameConstants.spacingSmall),
-          Text(
-            AppStrings.currentBids(bids),
-            style: TextStyle(
-              fontSize: GameConstants.fontSizeMedium,
-              color: isDark ? Colors.white70 : Colors.black87,
-            ),
-          ),
-          const SizedBox(height: GameConstants.spacingMedium),
           Wrap(
             spacing: GameConstants.spacingSmall,
             runSpacing: GameConstants.spacingSmall,

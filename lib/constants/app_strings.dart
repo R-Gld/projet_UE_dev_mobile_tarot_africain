@@ -91,8 +91,4 @@ class AppStrings {
 
   /// Retourne "Pli X/Y"
   static String trickCounter(int current, int total) => 'Pli $current/$total';
-
-  /// Retourne "Annonces actuelles: X, Y, Z" ou "Aucune"
-  static String currentBids(List<int> bids) =>
-      'Annonces actuelles: ${bids.isEmpty ? "Aucune" : bids.join(", ")}';
 }
