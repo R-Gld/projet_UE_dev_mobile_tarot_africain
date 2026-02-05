@@ -14,6 +14,12 @@ Jeu de Tarot Africain développé en Flutter avec IA multi-niveaux.
 
 Ce projet a été réalisé dans le cadre de l'**UE Développement Mobile** du **Master 1 Ingénierie Système et Logiciel (ISL)** de l'Université de Franche-Comté à Besançon (année universitaire 2025-2026, semestre 1).
 
+### Note obtenu
+
+- Note obtenu sur le projet: **19,5/20** (97.5%)
+
+- Moyenne de promotion: **13,28/20** (66,4%)
+
 ### Objectifs pédagogiques
 
 - **Développement mobile cross-platform** : Maîtrise de Flutter pour créer une application fonctionnant sur Android, iOS, Web, Windows, Linux et macOS
