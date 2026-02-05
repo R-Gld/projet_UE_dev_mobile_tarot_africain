@@ -1,4 +1,4 @@
-# Tarot Africain
+# African Tarot
 
 ![Flutter CI](https://github.com/R-Gld/projet_UE_dev_mobile_tarot_africain/workflows/Flutter%20CI/badge.svg)
 [![Flutter](https://img.shields.io/badge/Flutter-3.24.0-blue.svg)](https://flutter.dev/)
@@ -6,49 +6,49 @@
 [![codecov](https://codecov.io/gh/R-Gld/projet_UE_dev_mobile_tarot_africain/graph/badge.svg?token=8ePSPrgHDg)](https://codecov.io/gh/R-Gld/projet_UE_dev_mobile_tarot_africain)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
-Jeu de Tarot Africain développé en Flutter avec IA multi-niveaux.
+African Tarot game developed in Flutter with multi-level AI.
 
-**🎮 [Jouer en ligne](https://tarot-africain.rgld.fr)**
+**🎮 [Play Online](https://tarot-africain.rgld.fr)**
 
-## À propos du projet
+## About the Project
 
-Ce projet a été réalisé dans le cadre de l'**UE Développement Mobile** du **Master 1 Ingénierie Système et Logiciel (ISL)** de l'Université de Franche-Comté à Besançon (année universitaire 2025-2026, semestre 1).
+This project was developed as part of the **Mobile Development course** for the **Master 1 in System and Software Engineering (ISL)** at the University of Franche-Comté in Besançon (academic year 2025-2026, semester 1).
 
-### Note obtenu
+### Grade Achieved
 
-- Note obtenu sur le projet: **19,5/20** (97.5%)
+- Project grade: **19.5/20** (97.5%)
 
-- Moyenne de promotion: **13,28/20** (66,4%)
+- Class average: **13.28/20** (66.4%)
 
-### Objectifs pédagogiques
+### Educational Objectives
 
-- **Développement mobile cross-platform** : Maîtrise de Flutter pour créer une application fonctionnant sur Android, iOS, Web, Windows, Linux et macOS
-- **Architecture logicielle** : Utilisation de patterns (Provider pour la gestion d'état, Strategy pattern pour les différents niveaux d'IA)
-- **Tests et qualité de code** : Tests unitaires avec couverture de code suivie sur Codecov
-- **CI/CD** : Intégration continue avec GitHub Actions (tests automatiques, builds multi-plateformes)
-- **Déploiement automatisé** : Pipeline de déploiement vers la production avec webhook
+- **Cross-platform mobile development**: Mastering Flutter to create an application running on Android, iOS, Web, Windows, Linux, and macOS
+- **Software architecture**: Using patterns (Provider for state management, Strategy pattern for different AI levels)
+- **Testing and code quality**: Unit tests with code coverage tracked on Codecov
+- **CI/CD**: Continuous integration with GitHub Actions (automated tests, multi-platform builds)
+- **Automated deployment**: Production deployment pipeline with webhook
 
-## Fonctionnalités
+## Features
 
-- 🎮 **Jeu complet de Tarot Africain** : 5 tours de jeu avec cartes décroissantes (5→1)
-- 🤖 **3 niveaux d'IA** : Easy, Hard, Expert avec stratégies distinctes
-- 👥 **3-4 joueurs** : 1 humain + 2-3 IA
-- 🎯 **Système d'annonces** : Avec contrainte de somme interdite
-- 🏆 **Système de vies** : Configurable de 1 à 13 vies (Roi)
-- 🌓 **Thème clair/sombre** : Basculement avec persistance
-- 🔊 **Effets sonores** : Sons de cartes et feedback audio
-- 📊 **Tableau des scores** : Suivi en temps réel
+- 🎮 **Complete African Tarot game**: 5 game rounds with decreasing cards (5→1)
+- 🤖 **3 AI levels**: Easy, Hard, Expert with distinct strategies
+- 👥 **3-4 players**: 1 human + 2-3 AI
+- 🎯 **Bidding system**: With forbidden sum constraint
+- 🏆 **Lives system**: Configurable from 1 to 13 lives (King)
+- 🌓 **Light/Dark theme**: Toggle with persistence
+- 🔊 **Sound effects**: Card sounds and audio feedback
+- 📊 **Score board**: Real-time tracking
 
 ## Technologies
 
-- **Flutter** : Framework UI cross-platform
-- **Provider** : Gestion d'état
-- **SharedPreferences** : Persistance locale
-- **AudioPlayers** : Gestion audio
+- **Flutter**: Cross-platform UI framework
+- **Provider**: State management
+- **SharedPreferences**: Local persistence
+- **AudioPlayers**: Audio management
 
 ## Installation
 
-### Prérequis
+### Prerequisites
 
 - Flutter SDK
 - Dart
@@ -56,17 +56,17 @@ Ce projet a été réalisé dans le cadre de l'**UE Développement Mobile** du *
 ### Installation
 
 ```bash
-# Cloner le repository
+# Clone the repository
 git clone https://github.com/R-Gld/projet_UE_dev_mobile_tarot_africain.git
 cd projet_UE_dev_mobile_tarot_africain
 
-# Installer les dépendances
+# Install dependencies
 flutter pub get
 
-# Lancer l'application
+# Run the application
 flutter run
 
-# Lancer sur une plateforme spécifique
+# Run on a specific platform
 flutter run -d windows    # Windows
 flutter run -d linux      # Linux
 flutter run -d macos      # macOS
@@ -75,17 +75,17 @@ flutter run -d android    # Android
 flutter run -d ios        # iOS
 ```
 
-### Plateformes supportées
+### Supported Platforms
 
-- 📱 **Android** : Application mobile native
-- 🍎 **iOS** : Application mobile native
-- 🖥️ **macOS** : Application desktop native
-- 🪟 **Windows** : Application desktop native
-- 🐧 **Linux** : Application desktop native
-- 🌐 **Web** : Application web accessible via navigateur
+- 📱 **Android**: Native mobile application
+- 🍎 **iOS**: Native mobile application
+- 🖥️ **macOS**: Native desktop application
+- 🪟 **Windows**: Native desktop application
+- 🐧 **Linux**: Native desktop application
+- 🌐 **Web**: Web application accessible via browser
 
 ```bash
-# Compiler pour une plateforme spécifique
+# Build for a specific platform
 flutter build windows
 flutter build linux
 flutter build macos
@@ -97,18 +97,18 @@ flutter build ios
 ## Tests
 
 ```bash
-# Lancer tous les tests
+# Run all tests
 flutter test
 
-# Tests avec couverture
+# Tests with coverage
 flutter test --coverage
 ```
 
-Le rapport de couverture de code détaillé est disponible sur **[Codecov](https://codecov.io/gh/R-Gld/projet_UE_dev_mobile_tarot_africain)**.
+The detailed code coverage report is available on **[Codecov](https://codecov.io/gh/R-Gld/projet_UE_dev_mobile_tarot_africain)**.
 
-Pour consulter le rapport localement :
+To view the report locally:
 ```bash
-# Générer le rapport HTML
+# Generate HTML report
 genhtml coverage/lcov.info -o coverage/html
 open coverage/html/index.html
 ```
@@ -117,24 +117,24 @@ open coverage/html/index.html
 
 ```
 lib/
-├── constants/           # Constantes du jeu
-├── models/             # Modèles de données
+├── constants/           # Game constants
+├── models/             # Data models
 │   ├── card.dart
 │   ├── player.dart
 │   ├── game_state.dart
-│   └── strategy/       # Stratégies IA
-├── screens/            # Écrans principaux
-├── widgets/            # Widgets réutilisables
-├── services/           # Services (son, thème)
-└── themes/             # Thèmes de l'app
+│   └── strategy/       # AI strategies
+├── screens/            # Main screens
+├── widgets/            # Reusable widgets
+├── services/           # Services (sound, theme)
+└── themes/             # App themes
 ```
 
-## Auteur
+## Author
 
-Développé par **[R-Gld](https://github.com/R-Gld)**
+Developed by **[R-Gld](https://github.com/R-Gld)**
 
-## Licence
+## License
 
 **GPL-3.0 License**
 
-Ce projet est sous licence GNU General Public License v3.0. Toute modification ou distribution de ce projet doit être partagée sous la même licence.
+This project is licensed under the GNU General Public License v3.0. Any modification or distribution of this project must be shared under the same license.
